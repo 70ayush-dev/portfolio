@@ -64,7 +64,7 @@ for (const path of routes) {
     : isMascot
       ? "Make Your Own Animated Mascot in 20 Minutes — Ayush Singh Lab"
       : isEmailGuide
-        ? "Free Custom Domain Email with Cloudflare & Gmail Guide — Ayush Singh Lab"
+        ? "Free Custom Domain Email with Cloudflare & Gmail ($0/mo)"
         : path === "/404.html"
           ? "Page not found — Ayush404"
           : "Ayush Singh — Web Platform Engineer | TYPO3, PHP, Vue, SEO & AI";
@@ -73,7 +73,7 @@ for (const path of routes) {
     (isMascot
       ? "Step-by-step guide to building interactive, procedural SVG animated mascots for web platforms with Cloudflare Workers AI companion integration."
       : isEmailGuide
-        ? "Step-by-step fieldguide to set up professional custom domain email (hello@yourdomain.com) for $0/mo forever using Cloudflare Email Routing, SPF/DMARC and Gmail."
+        ? "Set up a free custom domain email (hello@yourdomain.com) for $0/mo using Cloudflare Email Routing & Gmail SMTP. Complete DNS, SPF, and DMARC guide."
         : "Ayush Singh is a Web Platform Engineer specializing in TYPO3, PHP, Vue/Nuxt, SEO, AEO, GEO, AI integrations and web automation.");
   const graph = [
     person,
@@ -317,6 +317,43 @@ for (const path of routes) {
           name: "Step 5: Enforce Combined SPF & DMARC DNS Records",
           text: "Publish combined SPF TXT record allowing both Cloudflare routing and Google SMTP, plus a DMARC policy record for 10/10 inbox deliverability.",
           url: `${identity.url}${path}#step-5`,
+        },
+      ],
+    });
+    graph.push({
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "Does Cloudflare offer free email hosting?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Cloudflare does not offer traditional mailbox hosting, but it provides Cloudflare Email Routing for free. It receives emails at your custom domain and forwards them to your existing Gmail inbox.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "How can I send email from a custom domain with Gmail for free?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Enable 2-Step Verification on your Google account, generate a 16-character App Password, and add your custom domain address in Gmail Settings -> Accounts and Import -> Send mail as using smtp.gmail.com on port 587.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Will my personal Gmail address leak?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "When sending via Google SMTP with App Passwords, the From: header displays your custom domain (e.g. hello@yourdomain.com), so recipients see your professional domain address.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Can I have multiple custom email aliases?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Yes. You can configure unlimited aliases in Cloudflare Email Routing (such as contact@, billing@, or jobs@) or enable a Catch-all rule to route all incoming mail to your Gmail.",
+          },
         },
       ],
     });

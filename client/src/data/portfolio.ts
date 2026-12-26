@@ -30,7 +30,7 @@ export const projects: Project[] = [
     searchArchitecture:
       "Reusable TYPO3 Content Blocks and Nuxt components connect structured content with the frontend. SEO is part of the project scope. This content model supports search-friendly page architecture; project-specific metadata, routing, performance, image optimization and AEO/GEO implementation details are not yet documented here.",
     slug: "der-autoputzer",
-    title: "Der Autoputzer",
+    title: "TYPO3 + Nuxt Platform Rebuild",
     subtitle: "Modern TYPO3 + Nuxt platform rebuild",
     description:
       "A large-scale website modernization project combining TYPO3 content architecture with a modern Nuxt/Tailwind frontend.",
@@ -406,7 +406,7 @@ export const faqs = [
   ],
   [
     "What projects has Ayush worked on?",
-    "Selected work includes Fit with Nishika, an end-to-end Next.js and Firebase platform; Der Autoputzer; a TYPO3 AI Chatbot; a TYPO3 Migration Assistant experiment; a TYPO3 CRM System; and a reusable Content Block System.",
+    "Selected work includes Fit with Nishika, an end-to-end Next.js and Firebase platform; a TYPO3 + Nuxt Platform Rebuild; a TYPO3 AI Chatbot; a TYPO3 Migration Assistant experiment; a TYPO3 CRM System; and a reusable Content Block System.",
   ],
   [
     "What AI work is Ayush exploring?",

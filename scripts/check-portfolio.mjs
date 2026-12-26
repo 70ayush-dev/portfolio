@@ -93,7 +93,7 @@ try {
     .first()
     .click({ noWaitAfter: true });
   await page
-    .getByRole("heading", { level: 1, name: /Der Autoputzer/ })
+    .getByRole("heading", { level: 1, name: /TYPO3 \+ Nuxt Platform Rebuild/ })
     .waitFor();
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({

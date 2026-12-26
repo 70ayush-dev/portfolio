@@ -17,7 +17,7 @@
 - AI Automation & Data: Real estate AI email assistant automation, ETL data transformation pipelines (300k+ records), RAG assistants.
 
 ## Case Studies & Engineering Architecture
-### Der Autoputzer
+### TYPO3 + Nuxt Platform Rebuild
 - Subtitle: Modern TYPO3 + Nuxt platform rebuild
 - URL: https://ayush404.in/work/der-autoputzer/
 - Live Demo: Client platform
@@ -132,7 +132,7 @@ A: Ayush works with PHP, Python, Node.js, TYPO3, Laravel, WordPress, Joomla, Sho
 A: His TYPO3 work spans v11 through v14, including custom extensions, Content Blocks, Fluid, Composer, upgrade wizards, backend modules, site packages, APIs and migrations.
 
 ### Q: What projects has Ayush worked on?
-A: Selected work includes Fit with Nishika, an end-to-end Next.js and Firebase platform; Der Autoputzer; a TYPO3 AI Chatbot; a TYPO3 Migration Assistant experiment; a TYPO3 CRM System; and a reusable Content Block System.
+A: Selected work includes Fit with Nishika, an end-to-end Next.js and Firebase platform; a TYPO3 + Nuxt Platform Rebuild; a TYPO3 AI Chatbot; a TYPO3 Migration Assistant experiment; a TYPO3 CRM System; and a reusable Content Block System.
 
 ### Q: What AI work is Ayush exploring?
 A: Ayush is exploring RAG-based content retrieval, conversational CMS interfaces, AI-assisted migration, content workflows and developer automation.

@@ -401,6 +401,13 @@ export default function CloudflareEmailGuide() {
 
           <div className="specs-grid">
             <div className="spec-item">
+              <BitsText as="h3">Does Cloudflare offer free email hosting?</BitsText>
+              <p>
+                Cloudflare does not host traditional mailboxes, but <strong>Cloudflare Email Routing</strong> is 100% free. It receives mail on your custom domain and forwards it straight to your Gmail inbox, while Gmail SMTP handles outbound replies.
+              </p>
+            </div>
+
+            <div className="spec-item">
               <BitsText as="h3">Will my personal Gmail leak?</BitsText>
               <p>
                 When sending via Google SMTP with App Passwords, the <code>From:</code> header displays your custom domain (e.g. <code>hello@yourdomain.com</code>). Most recipients only see your professional domain address.

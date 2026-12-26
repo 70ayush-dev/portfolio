@@ -37,7 +37,7 @@ export default function ProjectVisual({
       {featured ? (
         <>
           <div className="visual-title">
-            <span>Der Autoputzer</span>
+            <span>{project.title}</span>
             <span>TYPO3 + Nuxt</span>
           </div>
           <div className="featured-architecture">

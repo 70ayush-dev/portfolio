@@ -17,7 +17,7 @@ interface MascotChatProps {
 
 const SUGGESTIONS = [
   "What is Ayush's main tech stack?",
-  "Tell me about Der Autoputzer project",
+  "Tell me about the TYPO3 + Nuxt Platform Rebuild",
   "How was the Bonafinca AI assistant built?",
   "How can I contact Ayush?",
 ];

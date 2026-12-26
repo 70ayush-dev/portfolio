@@ -21,7 +21,7 @@ interface MascotTip {
 const SECTION_TIPS: MascotTip[] = [
   { section: "hero", text: "Hi there! I'm Strobi, Ayush's interactive site companion." },
   { section: "build", text: "Systems, not just websites: backend CMS to modern Nuxt & Vue." },
-  { section: "work", text: "Check out real case studies like Fit with Nishika and Der Autoputzer!" },
+  { section: "work", text: "Check out real case studies like Fit with Nishika and the TYPO3 + Nuxt Platform Rebuild!" },
   { section: "experience", text: "3+ years of enterprise scale, 300k+ records ETL & AI automation." },
   { section: "engineering", text: "Deep TYPO3 v11–v14, PHP, Python, Node, Vue, and Next.js." },
   { section: "search", text: "Search & AI Visibility: SEO, AEO, and GEO engineered right in." },
