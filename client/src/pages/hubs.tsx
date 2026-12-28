@@ -65,7 +65,7 @@ export function LabHub() {
         </BitsText>
         <BitsText as="p" className="case-subtitle">
           Hands-on experiments and step-by-step guides by Ayush Singh —
-          procedural animation, Cloudflare tooling and practical platform
+          procedural animation, Cloudflare tooling, AI model routing and practical platform
           engineering you can follow yourself.
         </BitsText>
         {guides.map(([title, text, label, tech, href]) => (

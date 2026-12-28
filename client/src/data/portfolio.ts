@@ -445,6 +445,13 @@ export const experiments = [
     "/lab/custom-domain-email/",
   ],
   [
+    "Free LLM Models in Antigravity",
+    "Verified setup: official Gemini API key route, plus unofficial FreeLLMAPI + agy-byom free models in the picker — limits, risks and copy-paste commands.",
+    "FEATURED GUIDE",
+    "Antigravity / LLM APIs / Free Tier",
+    "/lab/antigravity-free-llm-models/",
+  ],
+  [
     "TYPO3 × AI Migration Assistant",
     "AI-assisted legacy content analysis and mapping.",
     "EXPERIMENT",

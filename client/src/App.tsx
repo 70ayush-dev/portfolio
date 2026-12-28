@@ -2,6 +2,7 @@ import Portfolio from "./pages/portfolio";
 import CaseStudy from "./pages/case-study";
 import MascotGuide from "./pages/mascot-guide";
 import CloudflareEmailGuide from "./pages/cloudflare-email-guide";
+import AntigravityFreeLlmGuide from "./pages/antigravity-free-llm-guide";
 import NotFound from "./pages/not-found";
 import { WorkHub, LabHub } from "./pages/hubs";
 import { projects } from "./data/portfolio";
@@ -11,6 +12,8 @@ export default function App({ path = "/" }: { path?: string }) {
   if (normalized === "/work") return <WorkHub />;
   if (normalized === "/lab") return <LabHub />;
   if (normalized === "/lab/mascot") return <MascotGuide />;
+  if (normalized === "/lab/antigravity-free-llm-models")
+    return <AntigravityFreeLlmGuide />;
   if (
     normalized === "/lab/custom-domain-email" ||
     normalized === "/lab/free-domain-email" ||
