@@ -87,7 +87,7 @@ for (const path of routes) {
       ? "Step-by-step guide to building interactive, procedural SVG animated mascots for web platforms with Cloudflare Workers AI companion integration."
       : isEmailGuide
         ? "Set up a free custom domain email (hello@yourdomain.com) for $0/mo using Cloudflare Email Routing & Gmail SMTP. Complete DNS, SPF, and DMARC guide."
-        : "Ayush Singh is a Web Platform Engineer specializing in TYPO3, PHP, Vue/Nuxt, SEO, AEO, GEO, AI integrations and web automation.");
+        : "Ayush Singh is a Web Platform Engineer specialising in TYPO3, PHP, Vue/Nuxt, technical SEO, AEO, GEO, AI integrations and web automation for global teams.");
   const graph = [
     person,
     {
