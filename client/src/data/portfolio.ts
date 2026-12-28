@@ -13,6 +13,7 @@ export interface Project {
   title: string;
   subtitle: string;
   description: string;
+  seoDescription?: string;
   technologies: string[];
   flow: string[];
   challenge: string;
@@ -30,6 +31,8 @@ export const projects: Project[] = [
     searchArchitecture:
       "Reusable TYPO3 Content Blocks and Nuxt components connect structured content with the frontend. SEO is part of the project scope. This content model supports search-friendly page architecture; project-specific metadata, routing, performance, image optimization and AEO/GEO implementation details are not yet documented here.",
     slug: "der-autoputzer",
+    seoDescription:
+      "TYPO3 and Nuxt platform rebuild by Ayush Singh: reusable Content Blocks, Vue components, Tailwind layouts and search-ready architecture for a large website.",
     title: "TYPO3 + Nuxt Platform Rebuild",
     subtitle: "Modern TYPO3 + Nuxt platform rebuild",
     description:
@@ -42,9 +45,28 @@ export const projects: Project[] = [
       "Create reusable TYPO3 content structures and map them to reusable Nuxt components across seminar pages, reviews, pricing and responsive layouts.",
     result:
       "A modern frontend architecture with reusable content components and a stronger foundation for future development.",
+    decisions: [
+      {
+        title: "Reusable blocks over one-off pages",
+        description:
+          "Seminar pages, reviews, pricing and responsive layouts are built from reusable TYPO3 Content Blocks mapped to Nuxt components, so new pages are assembled from proven parts instead of rebuilt each time.",
+      },
+      {
+        title: "Editors keep a manageable CMS",
+        description:
+          "Modernising the frontend did not mean taking control away from editors. TYPO3 remains where content is structured and maintained, while Nuxt and Tailwind handle presentation.",
+      },
+      {
+        title: "Search architecture from the start",
+        description:
+          "Structured content and reusable components support search-friendly page architecture. SEO was part of the project scope rather than a layer added after launch.",
+      },
+    ],
   },
   {
     slug: "fit-with-nishika",
+    seoDescription:
+      "End-to-end Next.js platform for an Ottawa physiotherapist: service journeys, resources, Body Pattern Check, custom Firebase admin CMS and SEO architecture.",
     title: "Fit with Nishika",
     subtitle: "End-to-end practitioner website & content platform",
     description:
@@ -106,6 +128,8 @@ export const projects: Project[] = [
   },
   {
     slug: "typo3-ai-chatbot",
+    seoDescription:
+      "TYPO3 AI chatbot by Ayush Singh using RAG, content indexing and vector search so visitors can ask questions and get answers grounded in CMS content.",
     title: "TYPO3 AI Chatbot",
     subtitle: "RAG-powered AI assistant for TYPO3",
     description:
@@ -125,9 +149,28 @@ export const projects: Project[] = [
       "Connect TYPO3 content indexing and retrieval with an AI provider and a frontend chat interface, allowing questions in natural language.",
     result:
       "A retrieval-based approach to conversational access to CMS content.",
+    decisions: [
+      {
+        title: "Retrieval before generation",
+        description:
+          "Answers are grounded in indexed TYPO3 content rather than generated from the model alone. The flow first retrieves relevant CMS material, then passes that context to the LLM, so responses stay tied to what the website actually publishes.",
+      },
+      {
+        title: "Natural-language access",
+        description:
+          "Visitors do not need to guess the exact keywords an editor used. They can describe their problem in their own words and still reach the right page, which is where classic keyword search usually breaks down.",
+      },
+      {
+        title: "CMS stays the source of truth",
+        description:
+          "Content indexing starts from TYPO3 itself, so updating a page in the CMS is what updates the assistant's knowledge. Editors keep working in the tool they already know instead of maintaining a separate knowledge base.",
+      },
+    ],
   },
   {
     slug: "migration-assistant",
+    seoDescription:
+      "TYPO3 migration assistant experiment: scrape a legacy URL, analyse its content, map it to a target layout and preview the structured page before approval.",
     title: "TYPO3 Migration Assistant",
     subtitle: "From legacy pages to structured content",
     description:
@@ -149,9 +192,28 @@ export const projects: Project[] = [
       "Explore a workflow in which editors enter a URL, analyze the content, select a target layout, map content and preview a page before creation.",
     result:
       "An experiment in AI-assisted migration with editor review built into the proposed workflow.",
+    decisions: [
+      {
+        title: "Editor review before creation",
+        description:
+          "The proposed workflow never writes a page directly. Editors preview the mapped result first and decide whether it is correct, because automated content mapping is a starting point for human judgement, not a replacement for it.",
+      },
+      {
+        title: "Layout selection as a separate step",
+        description:
+          "Analysing legacy content and choosing the target layout are treated as two decisions. That separation makes it possible to reuse the same analysis for different page types instead of hard-coding one migration path.",
+      },
+      {
+        title: "Structured output, not copied HTML",
+        description:
+          "The goal is mapping old content into the new CMS structure — headings, text, media and components in their proper fields — rather than pasting legacy markup into a new template.",
+      },
+    ],
   },
   {
     slug: "crm-system",
+    seoDescription:
+      "Custom TYPO3 v14 CRM system by Ayush Singh: authentication, custom backend modules, Fluid templates and database-backed dashboards for data and user management.",
     title: "TYPO3 CRM System",
     subtitle: "Custom modules. Connected operations.",
     description: "A custom CRM platform built around TYPO3 v14.",
@@ -170,11 +232,30 @@ export const projects: Project[] = [
       "Build around TYPO3 v14 with authentication, custom backend modules, Fluid and database-backed workflows.",
     result:
       "A TYPO3-based architecture for login, dashboards, data management and user management.",
+    decisions: [
+      {
+        title: "Built inside TYPO3, not beside it",
+        description:
+          "Authentication, backend modules and permissions reuse TYPO3 v14 itself instead of a separate application. That keeps one login, one permission model and one platform for administrators to maintain.",
+      },
+      {
+        title: "Custom modules for the actual workflows",
+        description:
+          "Data management and user management get purpose-built backend modules with Fluid templates, shaped around how the team works rather than generic record editing screens.",
+      },
+      {
+        title: "Database-backed dashboards",
+        description:
+          "Dashboards read from the same database the modules write to, so operational views reflect current records instead of exported or manually updated reports.",
+      },
+    ],
   },
   {
     searchArchitecture:
       "Structured TYPO3 content is mapped through an API/data layer into reusable Nuxt components. This makes the relationship between CMS content and visible page structure explicit. AEO and GEO are architectural considerations, rather than documented visibility results for this project.",
     slug: "content-block-system",
+    seoDescription:
+      "Reusable TYPO3 Content Block system mapping structured CMS content through an API layer to Nuxt and Vue components, keeping editors and frontend teams in sync.",
     title: "TYPO3 Content Block System",
     subtitle: "One content model. Reusable interfaces.",
     description:
@@ -193,6 +274,23 @@ export const projects: Project[] = [
       "Define structured content in TYPO3 Content Blocks and map the data layer to Nuxt components.",
     result:
       "A shared content model connecting editor workflows with reusable responsive interfaces.",
+    decisions: [
+      {
+        title: "One content model, many pages",
+        description:
+          "Each Content Block defines its fields once in TYPO3. Editors reuse that structure across pages, and the frontend renders it consistently, so a design change happens in one component instead of page by page.",
+      },
+      {
+        title: "API layer as the contract",
+        description:
+          "Structured content crosses to Nuxt through an explicit data layer. That contract lets backend and frontend work evolve independently as long as the shape of the content stays stable.",
+      },
+      {
+        title: "Editor experience as a feature",
+        description:
+          "Manageable fields with clear labels matter as much as the rendered output. If editors cannot predict what a block will look like, they work around the system instead of with it.",
+      },
+    ],
   },
 ];
 export const searchSkills = [

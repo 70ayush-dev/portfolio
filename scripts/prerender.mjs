@@ -14,6 +14,8 @@ const escape = (text) =>
     .replaceAll(">", "&gt;");
 const routes = [
   "/",
+  "/work/",
+  "/lab/",
   "/lab/mascot/",
   "/lab/custom-domain-email/",
   ...projects.map((p) => `/work/${p.slug}/`),
@@ -59,18 +61,29 @@ for (const path of routes) {
   const project = projects.find((p) => path === `/work/${p.slug}/`);
   const isMascot = path === "/lab/mascot/";
   const isEmailGuide = path === "/lab/custom-domain-email/";
+  const isWorkHub = path === "/work/";
+  const isLabHub = path === "/lab/";
   const title = project
-    ? `${project.title} — Ayush Singh | Engineering Case Study`
-    : isMascot
-      ? "Make Your Own Animated Mascot in 20 Minutes — Ayush Singh Lab"
+    ? `${project.title} — Ayush Singh`
+    : isWorkHub
+      ? "Selected Work — Ayush Singh, Web Platform Engineer"
+      : isLabHub
+        ? "Lab & Guides — Ayush Singh, Web Platform Engineer"
+        : isMascot
+          ? "Animated Mascot in 20 Minutes — Ayush Singh Lab"
       : isEmailGuide
         ? "Free Custom Domain Email with Cloudflare & Gmail ($0/mo)"
         : path === "/404.html"
           ? "Page not found — Ayush404"
-          : "Ayush Singh — Web Platform Engineer | TYPO3, PHP, Vue, SEO & AI";
+          : "Ayush Singh — Web Platform Engineer | TYPO3, PHP & AI";
   const description =
+    project?.seoDescription ||
     project?.description ||
-    (isMascot
+    (isWorkHub
+      ? "Selected engineering case studies by Ayush Singh: TYPO3 platforms, Nuxt frontends, AI/RAG tools, CRM systems and an end-to-end Next.js practitioner platform."
+      : isLabHub
+        ? "Hands-on lab guides by Ayush Singh: build a procedural animated mascot and set up free custom-domain email with Cloudflare routing and Gmail, step by step."
+        : isMascot
       ? "Step-by-step guide to building interactive, procedural SVG animated mascots for web platforms with Cloudflare Workers AI companion integration."
       : isEmailGuide
         ? "Set up a free custom domain email (hello@yourdomain.com) for $0/mo using Cloudflare Email Routing & Gmail SMTP. Complete DNS, SPF, and DMARC guide."
@@ -108,10 +121,36 @@ for (const path of routes) {
         {
           "@type": "ListItem",
           position: 2,
+          name: "Work",
+          item: identity.url + "/work/",
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
           name: project.title,
           item: identity.url + path,
         },
       ],
+    });
+  if (isWorkHub || isLabHub)
+    graph.push({
+      "@type": "CollectionPage",
+      "@id": identity.url + path + "#collection",
+      url: identity.url + path,
+      name: title,
+      description,
+      isPartOf: { "@id": identity.url + "/#website" },
+      about: { "@id": person["@id"] },
+    });
+  if (isWorkHub)
+    graph.push({
+      "@type": "ItemList",
+      itemListElement: projects.map((p, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: p.title,
+        url: `${identity.url}/work/${p.slug}/`,
+      })),
     });
   if (project)
     graph.push({
@@ -154,7 +193,7 @@ for (const path of routes) {
           "@type": "ListItem",
           position: 2,
           name: "Lab",
-          item: identity.url + "/#lab",
+          item: identity.url + "/lab/",
         },
         {
           "@type": "ListItem",
@@ -242,7 +281,7 @@ for (const path of routes) {
           "@type": "ListItem",
           position: 2,
           name: "Lab",
-          item: identity.url + "/#lab",
+          item: identity.url + "/lab/",
         },
         {
           "@type": "ListItem",
@@ -358,7 +397,13 @@ for (const path of routes) {
       ],
     });
   }
-  const seo = `<title>${escape(title)}</title>\n<meta name="description" content="${escape(description)}" />\n<link rel="canonical" href="${identity.url + path}" />\n<meta name="robots" content="${path === "/404.html" ? "noindex" : "index, follow, max-image-preview:large"}" />\n<meta property="og:title" content="${escape(title)}" />\n<meta property="og:description" content="${escape(description)}" />\n<meta property="og:type" content="website" />\n<meta property="og:url" content="${identity.url + path}" />\n<meta property="og:image" content="${identity.url}/og-image.png" />\n<meta property="og:image:width" content="1200" />\n<meta property="og:image:height" content="630" />\n<meta property="og:image:type" content="image/png" />\n<meta property="og:image:alt" content="Ayush Singh — Web Platform Engineer. TYPO3, PHP, Vue, Nuxt, SEO, AEO, GEO and AI." />\n<meta name="twitter:card" content="summary_large_image" />\n<meta name="twitter:title" content="${escape(title)}" />\n<meta name="twitter:description" content="${escape(description)}" />\n<meta name="twitter:image" content="${identity.url}/og-image.png" />\n<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replaceAll("<", "\\u003c")}</script>`;
+  const ogImage = project?.image
+    ? identity.url + project.image
+    : identity.url + "/og-image.png";
+  const ogImageMeta = project?.image
+    ? ""
+    : `<meta property="og:image:width" content="1200" />\n<meta property="og:image:height" content="630" />\n<meta property="og:image:type" content="image/png" />\n`;
+  const seo = `<title>${escape(title)}</title>\n<meta name="description" content="${escape(description)}" />\n<link rel="canonical" href="${identity.url + path}" />\n<meta name="robots" content="${path === "/404.html" ? "noindex" : "index, follow, max-image-preview:large"}" />\n<meta property="og:title" content="${escape(title)}" />\n<meta property="og:description" content="${escape(description)}" />\n<meta property="og:type" content="website" />\n<meta property="og:url" content="${identity.url + path}" />\n<meta property="og:image" content="${ogImage}" />\n${ogImageMeta}<meta property="og:image:alt" content="Ayush Singh — Web Platform Engineer. TYPO3, PHP, Vue, Nuxt, SEO, AEO, GEO and AI." />\n<meta name="twitter:card" content="summary_large_image" />\n<meta name="twitter:title" content="${escape(title)}" />\n<meta name="twitter:description" content="${escape(description)}" />\n<meta name="twitter:image" content="${ogImage}" />\n<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replaceAll("<", "\\u003c")}</script>`;
   const html = template
     .replace(/<!--seo-start-->[\s\S]*?<!--seo-end-->/, seo)
     .replace(
@@ -374,12 +419,11 @@ for (const path of routes) {
   await mkdir(output.slice(0, output.lastIndexOf("/")), { recursive: true });
   await writeFile(output, html);
 }
-const today = new Date().toISOString().split("T")[0];
 await writeFile(
   "dist/sitemap.xml",
   `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routes
     .filter((r) => r !== "/404.html")
-    .map((r) => `<url><loc>${identity.url + r}</loc><lastmod>${today}</lastmod></url>`)
+    .map((r) => `<url><loc>${identity.url + r}</loc></url>`)
     .join("")}</urlset>`,
 );
 await writeFile(
@@ -393,6 +437,8 @@ This is Ayush's professional portfolio. Project pages describe engineering work 
 ## Portfolio
 
 - [Homepage](${identity.url}/): Professional identity, capabilities, selected work and contact information.
+- [Selected Work](${identity.url}/work/): Engineering case studies index.
+- [Lab & Guides](${identity.url}/lab/): Hands-on guides and experiments index.
 - [Engineering](${identity.url}/#engineering): Technical skills and platform engineering expertise.
 - [Search & AI Visibility](${identity.url}/#search): Technical SEO, AEO and GEO capabilities and services.
 - [Animated Mascot Lab](${identity.url}/lab/mascot/): Step-by-step 20-minute guide, procedural SVG character engine with 23 animated moods, and free Cloudflare Workers AI companion integration.

@@ -18,7 +18,7 @@ export default function CaseStudy({ slug }: { slug: string }) {
       </a>
       <Navigation />
       <main id="main" className="case-study section">
-        <BitsControl as="a" className="text-link back-link" href="/#work">
+        <BitsControl as="a" className="text-link back-link" href="/work/">
           <ArrowLeft size={18} aria-hidden="true" /> Back to selected work
         </BitsControl>
         <BitsText as="h1">

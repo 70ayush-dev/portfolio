@@ -3,10 +3,13 @@ import CaseStudy from "./pages/case-study";
 import MascotGuide from "./pages/mascot-guide";
 import CloudflareEmailGuide from "./pages/cloudflare-email-guide";
 import NotFound from "./pages/not-found";
+import { WorkHub, LabHub } from "./pages/hubs";
 import { projects } from "./data/portfolio";
 export default function App({ path = "/" }: { path?: string }) {
   const normalized = path.replace(/\/$/, "") || "/";
   if (normalized === "/") return <Portfolio />;
+  if (normalized === "/work") return <WorkHub />;
+  if (normalized === "/lab") return <LabHub />;
   if (normalized === "/lab/mascot") return <MascotGuide />;
   if (
     normalized === "/lab/custom-domain-email" ||
