@@ -3033,3 +3033,17 @@ body,
 .guide-section{scroll-margin-top:24px}
 .blog-share-btn{min-width:40px;height:40px}
 }
+
+/* Mobile horizontal-overflow guard: contain TOC/code/cards within viewport */
+html,body{overflow-x:clip;max-width:100%}
+.guide-page,.guide-hero,.guide-section,.guide-body,.blog-toc,.blog-share,.guide-paths-grid,.guide-path-card,.guide-steps-list,.guide-step-item,.code-block-card{min-width:0;max-width:100%}
+.blog-toc{box-sizing:border-box}
+.code-block-content{max-width:100%;overflow-x:auto;overflow-wrap:anywhere;word-break:break-word}
+.code-block-content code{overflow-wrap:anywhere;word-break:break-word}
+.inline-code,.guide-body code,.guide-step-item code{overflow-wrap:anywhere;word-break:break-word}
+.guide-page img,.guide-page table{max-width:100%}
+.guide-step-item>* ,.guide-path-card>*{min-width:0}
+@media (max-width:900px){
+.blog-toc{width:calc(100% - 40px);max-width:calc(100% - 40px)}
+.guide-callout,.blog-callout{max-width:100%}
+}
