@@ -3025,4 +3025,11 @@ body,
 .blog-toc a:hover{background:var(--color-accent);color:var(--color-on-accent)}
 .blog-callout{margin-top:28px;padding:22px 26px;border-radius:var(--radius-card);border:1px solid var(--color-accent);background:var(--color-accent-soft);font-size:1.0625rem;line-height:1.65;max-width:75ch}
 .guide-section{scroll-margin-top:150px}
-@media (max-width:719px){.blog-toc{width:calc(100% - 40px);top:64px;padding:12px}.blog-share-btn{min-width:40px;height:40px}}
+@media (max-width:900px){
+.blog-toc{position:static;top:auto;z-index:auto;width:calc(100% - 40px);flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding:10px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.blog-toc::-webkit-scrollbar{display:none}
+.blog-toc span{flex:0 0 auto;margin-right:2px}
+.blog-toc a{flex:0 0 auto;white-space:nowrap;padding:6px 12px}
+.guide-section{scroll-margin-top:24px}
+.blog-share-btn{min-width:40px;height:40px}
+}
