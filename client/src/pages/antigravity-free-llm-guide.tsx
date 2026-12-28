@@ -72,6 +72,7 @@ function ReadingProgress() {
 }
 
 const TOC = [
+  ["ai-prompt", "Fast way: AI prompt"],
   ["how-it-works", "How it works"],
   ["gemini-key", "Option 1: Gemini API key"],
   ["free-models", "Option 2: Free models setup"],
@@ -80,6 +81,19 @@ const TOC = [
   ["tips", "Tips & good practice"],
   ["faq", "FAQ"],
 ] as const;
+
+const AI_PROMPT = `Read this guide first: https://ayush404.in/lab/antigravity-free-llm-models/
+
+Then set up free LLM models in my Google Antigravity for me, following the guide step by step.
+
+1. Detect my OS and check my Antigravity, Node.js and port setup.
+2. Ask me which route I want: (A) my own Gemini API key, or (B) FreeLLMAPI + agy-byom for the full free model list. If I don't reply, choose B.
+3. Ask me for the provider API keys you need (e.g. Google AI Studio, Groq, OpenRouter). I will create them myself and paste them only when you ask. Never print my keys back, never commit them to git, never put them in shell history — store them in environment variables or the app's local key store, localhost only.
+4. Run the install and setup commands from the guide for my OS. Explain each command in one line before running it.
+5. Verify everything: test the local endpoint, run the doctor/verify checks, restart Antigravity, and confirm the free models appear in the model picker and answer a small test task.
+6. If something fails, troubleshoot using the guide's troubleshooting section before asking me.
+7. Stop and ask me before anything destructive, paid, or account-changing. Free tiers only.
+8. When done, summarise what you installed, which models I can pick, and how to remove it all later.`;
 
 const COMMANDS = {
   testFreeLlm: `# Desktop app (default local endpoint)
@@ -148,6 +162,18 @@ export default function AntigravityFreeLlmGuide() {
           <span>On this page</span>
           {TOC.map(([id, label]) => (<a key={id} href={`#${id}`}>{label}</a>))}
         </nav>
+
+        <section className="section guide-section" id="ai-prompt">
+          <div className="guide-step-tag">⚡ FAST WAY</div>
+          <BitsText as="h2">Paste this prompt to your AI.</BitsText>
+          <p className="guide-body">
+            Don’t want to read the whole guide? Copy this prompt into Antigravity’s agent — or any
+            AI coding assistant — and it will read this page, review the steps, ask you for your
+            free API keys, and set everything up for you. Prefer doing it yourself? The full manual
+            guide is right below.
+          </p>
+          <CodeBlock title="Copy-paste prompt for your AI" code={AI_PROMPT} />
+        </section>
 
         <section className="section guide-section" id="how-it-works">
           <div className="guide-step-tag">01 / HOW IT WORKS</div>
