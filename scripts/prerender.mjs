@@ -74,7 +74,7 @@ for (const path of routes) {
         : isMascot
           ? "Animated Mascot in 20 Minutes — Ayush Singh Lab"
       : isAntigravityGuide
-        ? "Free LLM Models in Antigravity: Verified Setup Guide"
+        ? "Free LLM Models in Antigravity: Complete Setup Guide"
       : isEmailGuide
         ? "Free Custom Domain Email with Cloudflare & Gmail ($0/mo)"
         : path === "/404.html"
@@ -86,11 +86,11 @@ for (const path of routes) {
     (isWorkHub
       ? "Selected engineering case studies by Ayush Singh: TYPO3 platforms, Nuxt frontends, AI/RAG tools, CRM systems and an end-to-end Next.js practitioner platform."
       : isLabHub
-        ? "Hands-on lab guides by Ayush Singh: animated mascot, free custom-domain email, and verified free LLM models in Google Antigravity, step by step."
+        ? "Hands-on lab guides by Ayush Singh: animated mascot, free custom-domain email, and free LLM models in Google Antigravity, step by step."
         : isMascot
       ? "Step-by-step guide to building interactive, procedural SVG animated mascots for web platforms with Cloudflare Workers AI companion integration."
       : isAntigravityGuide
-        ? "Add free LLM models to Google Antigravity safely: official Gemini API key route, plus unofficial FreeLLMAPI + agy-byom setup, limits and risks explained."
+        ? "Add free LLM models to Google Antigravity step by step: Gemini API key route plus FreeLLMAPI + agy-byom setup with copy-paste commands and free-tier limits."
       : isEmailGuide
         ? "Set up a free custom domain email (hello@yourdomain.com) for $0/mo using Cloudflare Email Routing & Gmail SMTP. Complete DNS, SPF, and DMARC guide."
         : "Ayush Singh is a Web Platform Engineer specialising in TYPO3, PHP, Vue/Nuxt, technical SEO, AEO, GEO, AI integrations and web automation for global teams.");
@@ -164,7 +164,7 @@ for (const path of routes) {
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Animated Mascot Guide", url: identity.url + "/lab/mascot/" },
         { "@type": "ListItem", position: 2, name: "Free Custom Domain Email Guide", url: identity.url + "/lab/custom-domain-email/" },
-        { "@type": "ListItem", position: 3, name: "Free LLM Models in Antigravity: Verified Setup Guide", url: identity.url + "/lab/antigravity-free-llm-models/" },
+        { "@type": "ListItem", position: 3, name: "Free LLM Models in Antigravity: Complete Setup Guide", url: identity.url + "/lab/antigravity-free-llm-models/" },
       ],
     });
   if (project)
@@ -459,9 +459,9 @@ for (const path of routes) {
     graph.push({
       "@type": "FAQPage",
       mainEntity: [
-        { "@type": "Question", name: "Can I add Qwen, Llama or Nemotron to Antigravity officially?", acceptedAnswer: { "@type": "Answer", text: "No. Google's documentation supports selecting from Antigravity's built-in model list, or adding your own Gemini API key on a personal account. Third-party models in the picker require an unofficial local gateway such as agy-byom." } },
-        { "@type": "Question", name: "Is FreeLLMAPI + agy-byom unlimited and free?", acceptedAnswer: { "@type": "Answer", text: "It is free to run, but not unlimited. You consume your own providers' free-tier quotas, each with per-minute and per-day limits. Pooling several providers delays the wall; it does not remove it." } },
-        { "@type": "Question", name: "Will this get my Google account banned?", acceptedAnswer: { "@type": "Answer", text: "Nobody can promise that. agy-byom is independent, not endorsed by Google, and its README tells you to review Antigravity's terms. Unofficial integrations always carry account risk; the official Gemini-key route carries none of that risk." } },
+        { "@type": "Question", name: "Can I add Qwen, Llama or Nemotron to Antigravity?", acceptedAnswer: { "@type": "Answer", text: "Yes, with the agy-byom gateway: free models from your providers appear directly in Antigravity's model picker. For Gemini only, use Antigravity's built-in API key setting." } },
+        { "@type": "Question", name: "How much free usage do I get?", acceptedAnswer: { "@type": "Answer", text: "It depends on the providers you add. Each free tier has per-minute and per-day limits, and FreeLLMAPI fallback routing spreads requests across them." } },
+        { "@type": "Question", name: "Can I switch back to Antigravity's built-in models?", acceptedAnswer: { "@type": "Answer", text: "Anytime. Pick a built-in model, delete your Gemini API key in Settings to return to plan quota, or run agy-byom uninstall to remove the gateway." } },
         { "@type": "Question", name: "Why does the free model only chat and not edit files?", acceptedAnswer: { "@type": "Answer", text: "Antigravity's agent needs reliable tool calling. Some free models lack it or implement it poorly. Pick a tool-capable model and run BYOM Studio's Test tools." } },
       ],
     });
@@ -512,7 +512,7 @@ This is Ayush's professional portfolio. Project pages describe engineering work 
 - [Search & AI Visibility](${identity.url}/#search): Technical SEO, AEO and GEO capabilities and services.
 - [Animated Mascot Lab](${identity.url}/lab/mascot/): Step-by-step 20-minute guide, procedural SVG character engine with 23 animated moods, and free Cloudflare Workers AI companion integration.
 - [Free Custom Domain Email Guide](${identity.url}/lab/custom-domain-email/): Step-by-step 10-minute fieldguide to receiving and sending custom domain email (hello@yourdomain.com) for $0/mo forever using Cloudflare Email Routing and Gmail.
-- [Free LLM Models in Antigravity](${identity.url}/lab/antigravity-free-llm-models/): Verified setup guide — official Gemini API key route plus unofficial FreeLLMAPI + agy-byom free models in the picker, with limits, risks, security rules and copy-paste commands. Not unlimited: provider free-tier quotas still apply.
+- [Free LLM Models in Antigravity](${identity.url}/lab/antigravity-free-llm-models/): Complete step-by-step guide — Gemini API key route plus FreeLLMAPI + agy-byom free models in the picker, with copy-paste commands, troubleshooting and free-tier limits.
 
 ## Case studies
 
@@ -581,7 +581,7 @@ ${p.decisions ? `- Key Decisions:\n${p.decisions.map((d) => `  * ${d.title}: ${d
 
 ### Free LLM Models in Google Antigravity
 - URL: ${identity.url}/lab/antigravity-free-llm-models/
-- Description: Verified guide reviewed against Google Antigravity documentation. Officially, Antigravity supports only a personal Gemini API key (Settings > Models > API Keys, personal Google Account, desktop app). Qwen/Llama/Nemotron in the picker require unofficial local tools: FreeLLMAPI (pools free provider keys behind one OpenAI-compatible endpoint, desktop 127.0.0.1:31415/v1, Docker localhost:3001/v1) plus agy-byom (local gateway 127.0.0.1:24180). Not unlimited — provider free-tier quotas apply. Paste-a-prompt setup with an embedded key is unsafe; manual commands are provided.
+- Description: Complete setup guide. Option 1: personal Gemini API key in Antigravity Settings > Models > API Keys. Option 2: FreeLLMAPI (pools free provider keys behind one OpenAI-compatible endpoint, desktop 127.0.0.1:31415/v1, Docker localhost:3001/v1) plus agy-byom local gateway (127.0.0.1:24180) to add Qwen, Llama, Nemotron and other free models to the picker. Includes copy-paste commands, verification, troubleshooting and free-tier limits.
 
 ## Frequently Asked Questions (FAQs)
 ${faqs.map(([q, a]) => `### Q: ${q}\nA: ${a}`).join("\n\n")}
@@ -636,9 +636,9 @@ const ragChunks = [
   },
   {
     id: "antigravity-free-llm-models",
-    title: "Free LLM Models in Google Antigravity: Verified Setup",
+    title: "Free LLM Models in Google Antigravity: Complete Setup",
     url: `${identity.url}/lab/antigravity-free-llm-models/`,
-    content: "Google Antigravity officially supports only a personal Gemini API key from Google AI Studio. Free third-party models (Qwen, Llama, Nemotron) in the picker need unofficial FreeLLMAPI plus agy-byom local gateway; quotas still apply, it is not unlimited, and paste-a-prompt setup with embedded keys is unsafe.",
+    content: "Add free LLM models to Google Antigravity: use a personal Gemini API key from Google AI Studio, or connect FreeLLMAPI plus the agy-byom local gateway to add Qwen, Llama, Nemotron and other free provider models to the picker, with copy-paste commands and troubleshooting.",
     keywords: ["antigravity", "freellmapi", "agy-byom", "free", "llm", "api", "byok", "gemini", "openrouter", "model", "picker", "qwen", "llama"],
   },
   ...faqs.map(([q, a], idx) => ({

@@ -446,7 +446,7 @@ export const experiments = [
   ],
   [
     "Free LLM Models in Antigravity",
-    "Verified setup: official Gemini API key route, plus unofficial FreeLLMAPI + agy-byom free models in the picker — limits, risks and copy-paste commands.",
+    "Complete setup: Gemini API key route, plus FreeLLMAPI + agy-byom free models in the picker — copy-paste commands, troubleshooting and tips.",
     "FEATURED GUIDE",
     "Antigravity / LLM APIs / Free Tier",
     "/lab/antigravity-free-llm-models/",

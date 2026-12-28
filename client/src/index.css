@@ -3011,3 +3011,18 @@ body,
   }
 }
 
+
+/* Blog share, TOC, progress, callout */
+.blog-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;background:transparent}
+.blog-progress span{display:block;height:100%;background:var(--color-accent);transition:width .15s ease-out}
+.blog-share{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:8px}
+.blog-share-label{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-display);font-weight:600;font-size:var(--text-caption);color:var(--color-ink-secondary);margin-right:4px}
+.blog-share-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:42px;height:42px;padding:0 14px;border-radius:999px;border:1px solid var(--color-border-control);background:var(--color-surface);color:var(--color-ink);font-family:var(--font-display);font-weight:600;font-size:var(--text-caption);cursor:pointer;text-decoration:none;transition:all .2s}
+.blog-share-btn:hover{background:var(--color-accent);color:var(--color-on-accent);border-color:var(--color-accent);transform:translateY(-1px)}
+.blog-toc{position:sticky;top:76px;z-index:40;width:min(calc(100% - 96px),var(--content-width));margin:0 auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 18px;border:1px solid var(--color-border);border-radius:var(--radius-card);background:var(--color-surface);box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.blog-toc span{font-family:var(--font-display);font-weight:700;font-size:var(--text-label);letter-spacing:.06em;text-transform:uppercase;color:var(--color-accent);margin-right:6px}
+.blog-toc a{padding:7px 13px;border-radius:999px;background:var(--color-surface-soft);color:var(--color-ink);font-size:var(--text-caption);font-weight:500;text-decoration:none;transition:all .2s}
+.blog-toc a:hover{background:var(--color-accent);color:var(--color-on-accent)}
+.blog-callout{margin-top:28px;padding:22px 26px;border-radius:var(--radius-card);border:1px solid var(--color-accent);background:var(--color-accent-soft);font-size:1.0625rem;line-height:1.65;max-width:75ch}
+.guide-section{scroll-margin-top:150px}
+@media (max-width:719px){.blog-toc{width:calc(100% - 40px);top:64px;padding:12px}.blog-share-btn{min-width:40px;height:40px}}

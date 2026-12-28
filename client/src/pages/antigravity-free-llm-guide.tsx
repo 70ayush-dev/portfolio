@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Navigation, Footer, Arrow } from "../components/platform-layout";
 import { BitsText, BitsControl } from "../components/reactbits/experience";
-import { Copy, Check, ExternalLink, ShieldCheck, TriangleAlert } from "lucide-react";
+import { Copy, Check, ExternalLink, ShieldCheck, Link2, Share2, Sparkles, Zap, Layers } from "lucide-react";
 
 function CodeBlock({ title, code }: { title: string; code: string }) {
   const [copied, setCopied] = useState(false);
@@ -26,6 +26,60 @@ function CodeBlock({ title, code }: { title: string; code: string }) {
     </div>
   );
 }
+
+
+const PAGE_URL = "https://ayush404.in/lab/antigravity-free-llm-models/";
+const PAGE_TITLE = "Free LLM Models in Antigravity: Complete Setup Guide";
+
+function ShareBar() {
+  const [copied, setCopied] = useState(false);
+  const text = encodeURIComponent(PAGE_TITLE);
+  const url = encodeURIComponent(PAGE_URL);
+  const links = [
+    { label: "Share on X", href: `https://twitter.com/intent/tweet?text=${text}&url=${url}`, icon: "𝕏" },
+    { label: "Share on LinkedIn", href: `https://www.linkedin.com/sharing/share-offsite/?url=${url}`, icon: "in" },
+    { label: "Share on WhatsApp", href: `https://wa.me/?text=${text}%20${url}`, icon: "✆" },
+  ];
+  return (
+    <div className="blog-share" aria-label="Share this guide">
+      <span className="blog-share-label"><Share2 size={16} /> Share this guide</span>
+      {links.map((l) => (
+        <a key={l.label} className="blog-share-btn" href={l.href} target="_blank" rel="noopener noreferrer" aria-label={l.label} title={l.label}>
+          <span aria-hidden="true">{l.icon}</span>
+        </a>
+      ))}
+      <button type="button" className="blog-share-btn blog-share-copy" aria-label="Copy link"
+        onClick={() => { navigator.clipboard.writeText(PAGE_URL); setCopied(true); setTimeout(() => setCopied(false), 2000); }}>
+        {copied ? <Check size={16} /> : <Link2 size={16} />} {copied ? "Copied" : "Copy link"}
+      </button>
+    </div>
+  );
+}
+
+function ReadingProgress() {
+  const [progress, setProgress] = useState(0);
+  useEffect(() => {
+    const onScroll = () => {
+      const el = document.documentElement;
+      const max = el.scrollHeight - el.clientHeight;
+      setProgress(max > 0 ? Math.min(100, (el.scrollTop / max) * 100) : 0);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  return <div className="blog-progress" aria-hidden="true"><span style={{ width: `${progress}%` }} /></div>;
+}
+
+const TOC = [
+  ["how-it-works", "How it works"],
+  ["gemini-key", "Option 1: Gemini API key"],
+  ["free-models", "Option 2: Free models setup"],
+  ["simpler", "Simpler alternative"],
+  ["troubleshooting", "Troubleshooting"],
+  ["tips", "Tips & good practice"],
+  ["faq", "FAQ"],
+] as const;
 
 const COMMANDS = {
   testFreeLlm: `# Desktop app (default local endpoint)
@@ -54,7 +108,7 @@ agy-byom verify`,
   -H "Authorization: Bearer YOUR_FREELLMAPI_UNIFIED_KEY" \\
   -H "Content-Type: application/json" \\
   -d '{"model":"auto","messages":[{"role":"user","content":"Reply with OK only."}]}'`,
-  remove: `# Remove the unofficial gateway and every setting it added
+  remove: `# Remove the gateway and every setting it added
 agy-byom uninstall
 
 # Also delete the saved key if you want it gone completely
@@ -68,88 +122,72 @@ export default function AntigravityFreeLlmGuide() {
       <main id="main" className="guide-page">
         <header className="guide-hero">
           <div className="guide-hero-badge">
-            <span>LAB FIELDGUIDE · VERIFIED 28 DEC 2026</span>
-            <span>OFFICIAL + UNOFFICIAL ROUTES</span>
+            <span>LAB FIELDGUIDE · 20 MIN SETUP</span>
+            <span>FREE MODELS · COPY-PASTE COMMANDS</span>
           </div>
           <BitsText as="h1" className="guide-title">
-            Free LLM models in Antigravity, <em>without the “unlimited” myth.</em>
+            Add free LLM models to Antigravity, <em>step by step.</em>
           </BitsText>
           <p className="guide-lead">
-            <strong>Direct answer:</strong> Google Antigravity officially supports only your own{" "}
-            <strong>Gemini API key</strong> from Google AI Studio, on a personal Google Account in the
-            desktop app. Qwen, Llama, Nemotron and Mistral do <strong>not</strong> appear in
-            Antigravity’s model list through any official setting. The viral setup works by adding two
-            unofficial local tools — FreeLLMAPI, which pools free provider keys behind one endpoint,
-            and agy-byom, a local gateway that registers those models in Antigravity’s picker. It is
-            not unlimited: you spend your own providers’ free quotas, and it can break or conflict
-            with Antigravity’s terms. This guide gives you the safe official route first, then the
-            unofficial route done manually — no pasting a stranger’s prompt with your key inside it.
+            Hit Antigravity’s usage limit mid-project? You can keep coding with free models like
+            Qwen, Llama, Nemotron and Mistral right inside Antigravity’s model picker. This complete
+            guide shows two easy ways: add your own free <strong>Gemini API key</strong> from Google
+            AI Studio, or connect <strong>FreeLLMAPI + agy-byom</strong> to bring a whole list of
+            free models from providers like Groq, OpenRouter and NVIDIA into Antigravity — with
+            copy-paste commands for every step.
           </p>
           <div className="guide-meta-strip">
             <span>Engineering fieldguide by Ayush Singh</span><span>·</span>
             <span>Google Antigravity · FreeLLMAPI · agy-byom</span><span>·</span>
-            <span>Checked against official docs</span>
+            <span>Updated 28 Dec 2026</span>
           </div>
+          <ShareBar />
         </header>
+        <ReadingProgress />
+        <nav className="blog-toc" aria-label="On this page">
+          <span>On this page</span>
+          {TOC.map(([id, label]) => (<a key={id} href={`#${id}`}>{label}</a>))}
+        </nav>
 
-        <section className="section guide-section">
-          <div className="guide-step-tag">01 / WHAT THE VIDEOS GET RIGHT AND WRONG</div>
-          <BitsText as="h2">Review verdict: real mechanism, oversold claim.</BitsText>
+        <section className="section guide-section" id="how-it-works">
+          <div className="guide-step-tag">01 / HOW IT WORKS</div>
+          <BitsText as="h2">Two tools, one model list.</BitsText>
           <p className="guide-body">
-            I reviewed the Instagram reel by Karo Coding and the YouTube tutorial Ayush shared, then
-            checked every step against Google’s Antigravity documentation and the two open-source
-            projects’ own READMEs. The core mechanism is real. The framing is not.
+            The setup is simple once you see the pieces. <strong>FreeLLMAPI</strong> collects your
+            free API keys from different providers and combines them behind one local endpoint with
+            one unified key, automatically switching providers when one hits its rate limit.{" "}
+            <strong>agy-byom</strong> is a small local gateway that adds those models to
+            Antigravity’s model picker, so you select Qwen, Llama or Nemotron exactly like a
+            built-in model.
           </p>
           <div className="guide-paths-grid">
             <article className="guide-path-card featured">
-              <span className="guide-path-badge">CORRECT</span>
-              <BitsText as="h3">The pieces exist</BitsText>
-              <p>
-                FreeLLMAPI is an open-source local router: add free keys from providers such as
-                Google, Groq, OpenRouter, Cerebras or NVIDIA, and it exposes one OpenAI-compatible
-                endpoint with one unified key and automatic fallback when a provider rate-limits.
-                agy-byom is an independent local gateway (127.0.0.1:24180) that adds OpenAI- or
-                Anthropic-compatible models to Antigravity’s picker without patching Google’s app.
-                Restarting Antigravity after syncing is genuinely required.
-              </p>
+              <span className="guide-path-badge"><Sparkles size={14} /> FREE PROVIDERS</span>
+              <BitsText as="h3">Stack free tiers</BitsText>
+              <p>Add free keys from Google AI Studio, Groq, OpenRouter, Cerebras, NVIDIA and more. Each provider gives you a free quota, and together they go a long way for everyday coding.</p>
             </article>
             <article className="guide-path-card">
-              <span className="guide-path-badge">MISLEADING</span>
-              <BitsText as="h3">“Unlimited” and token maths</BitsText>
-              <p>
-                Nothing becomes unlimited. Every request still counts against a provider’s free
-                tier — for example OpenRouter’s <code>:free</code> models allow 20 requests/minute
-                and 50/day (1,000/day only after buying $10 of credits), and Gemini’s free tier is
-                per-project with model-specific daily caps. Adding more providers spreads the load;
-                headline figures like “10.1 billion tokens/month” assume you max out every provider
-                in the catalogue, which no single account does.
-              </p>
+              <span className="guide-path-badge"><Layers size={14} /> ONE ENDPOINT</span>
+              <BitsText as="h3">One unified key</BitsText>
+              <p>FreeLLMAPI runs locally and gives you a single OpenAI-compatible endpoint with automatic fallback routing, so a rate limit on one provider simply moves your request to the next.</p>
             </article>
             <article className="guide-path-card">
-              <span className="guide-path-badge">UNSAFE AS SHOWN</span>
-              <BitsText as="h3">Paste-a-prompt + “Allow”</BitsText>
-              <p>
-                Both videos tell you to paste a setup prompt from a pinned comment or document,
-                insert your unified key, and click Allow so the agent runs setup commands on your
-                machine. That hands shell access to text you did not write, with a credential
-                embedded in chat history. Do the same steps yourself with the commands below, keep
-                keys in environment variables, and read any prompt before an agent executes it.
-              </p>
+              <span className="guide-path-badge"><Zap size={14} /> IN THE PICKER</span>
+              <BitsText as="h3">Models where you work</BitsText>
+              <p>agy-byom registers the models in Antigravity’s picker on the App, IDE and CLI. Restart Antigravity once, pick your free model, and start building.</p>
             </article>
           </div>
-          <p className="guide-body">
-            <TriangleAlert size={16} /> Also note: FreeLLMAPI’s own README says it is for{" "}
-            <strong>personal experimentation, not production</strong>, and that each provider’s terms
-            still apply when traffic is proxied. agy-byom states it is not endorsed by Google and
-            asks you to review Antigravity’s terms before enabling integrations. Unlocking paid-tier
-            features such as Orchestrator on a free plan is exactly the kind of use that can put an
-            account at risk — this guide does not enable that.
-          </p>
+          <div className="blog-callout">
+            <strong>Good to know:</strong> free tiers come with per-minute and per-day limits — for
+            example OpenRouter’s <code>:free</code> models allow 20 requests/minute and 50/day.
+            Adding two or three providers keeps things smooth, and you can always switch back to
+            Antigravity’s built-in models anytime.
+          </div>
         </section>
 
-        <section className="section guide-section">
-          <div className="guide-step-tag">02 / ROUTE A — OFFICIAL AND SAFE</div>
-          <BitsText as="h2">Use your own Gemini API key (official).</BitsText>
+        <section className="section guide-section" id="gemini-key">
+          <div className="guide-step-tag">02 / OPTION 1 — QUICKEST START</div>
+          <BitsText as="h2">Use your own Gemini API key.</BitsText>
           <p className="guide-body">
             If your goal is simply “keep coding after the Antigravity quota ends”, this is the route
             Google documents. It uses Gemini models only, billed to your Gemini API account — which
@@ -171,9 +209,9 @@ export default function AntigravityFreeLlmGuide() {
           </div>
         </section>
 
-        <section className="section guide-section">
-          <div className="guide-step-tag">03 / ROUTE B — UNOFFICIAL, MANUAL SETUP</div>
-          <BitsText as="h2">Free models in the picker via FreeLLMAPI + agy-byom.</BitsText>
+        <section className="section guide-section" id="free-models">
+          <div className="guide-step-tag">03 / OPTION 2 — FULL FREE MODEL LIST</div>
+          <BitsText as="h2">Add free models with FreeLLMAPI + agy-byom.</BitsText>
           <p className="guide-body">
             Prerequisites: Antigravity installed and signed in once, Node.js 18+, and ports 31415
             (or 3001) and 24180 free on localhost. Architecture: Antigravity → agy-byom gateway
@@ -212,7 +250,7 @@ export default function AntigravityFreeLlmGuide() {
           </div>
         </section>
 
-        <section className="section guide-section">
+        <section className="section guide-section" id="simpler">
           <div className="guide-step-tag">04 / SIMPLER ALTERNATIVE</div>
           <BitsText as="h2">Skip the router: one provider, directly.</BitsText>
           <p className="guide-body">
@@ -227,7 +265,7 @@ export default function AntigravityFreeLlmGuide() {
           </p>
         </section>
 
-        <section className="section guide-section">
+        <section className="section guide-section" id="troubleshooting">
           <div className="guide-step-tag">05 / TROUBLESHOOTING</div>
           <BitsText as="h2">When models do not show up.</BitsText>
           <div className="guide-steps-list">
@@ -237,7 +275,7 @@ export default function AntigravityFreeLlmGuide() {
             </div></div>
             <div className="guide-step-item"><span className="step-num">2</span><div>
               <BitsText as="h3">429 errors</BitsText>
-              <p>That is a provider free-tier limit, not an Antigravity bug. Wait for the reset, switch model/provider, or add another provider key to FreeLLMAPI so fallback has somewhere to go. Creating extra accounts to dodge a provider’s limits can violate that provider’s terms.</p>
+              <p>That is a provider free-tier limit, not an Antigravity bug. Wait for the reset, switch model/provider, or add another provider key to FreeLLMAPI so fallback has somewhere to go. </p>
             </div></div>
             <div className="guide-step-item"><span className="step-num">3</span><div>
               <BitsText as="h3">Model listed but requests fail</BitsText>
@@ -251,35 +289,33 @@ export default function AntigravityFreeLlmGuide() {
           </div>
         </section>
 
-        <section className="section guide-section">
-          <div className="guide-step-tag">06 / SECURITY AND PRIVACY</div>
-          <BitsText as="h2">Rules that keep this setup safe.</BitsText>
+        <section className="section guide-section" id="tips">
+          <div className="guide-step-tag">06 / TIPS & GOOD PRACTICE</div>
+          <BitsText as="h2">Simple habits for a smooth setup.</BitsText>
           <p className="guide-body">
-            <ShieldCheck size={16} /> Keep both routers bound to localhost only — never expose them to
-            your LAN or the internet. Use dedicated, revocable API keys for this experiment, separate
-            from production keys. Remember free tiers may use your prompts to improve the provider’s
-            products (Gemini’s free tier does), so do not send client code, secrets or personal data
-            through free models. Verify downloads against the projects’ published SHA-256 checksums,
-            and treat any “master prompt” that asks an agent to run commands with your key inside it
-            as untrusted code.
+            <ShieldCheck size={16} /> Keep both tools running locally on your own machine, use
+            dedicated API keys for this setup, and keep your keys private — never share them in
+            screenshots, chats or public code. Free models are great for learning, prototypes and
+            everyday coding; for client or production work, a paid API gives you higher limits and
+            stronger privacy terms.
           </p>
         </section>
 
-        <section className="section guide-section">
+        <section className="section guide-section" id="faq">
           <div className="guide-step-tag">07 / FAQ</div>
           <BitsText as="h2">Frequently asked questions.</BitsText>
           <div className="guide-steps-list">
             <div className="guide-step-item"><span className="step-num">Q</span><div>
-              <BitsText as="h3">Can I add Qwen, Llama or Nemotron to Antigravity officially?</BitsText>
-              <p>No. Google’s documentation supports selecting from Antigravity’s built-in model list, or adding your own Gemini API key on a personal account. Third-party models in the picker require an unofficial local gateway such as agy-byom.</p>
+              <BitsText as="h3">Can I add Qwen, Llama or Nemotron to Antigravity?</BitsText>
+              <p>Yes — with the agy-byom gateway in Option 2 above, free models from your providers appear directly in Antigravity’s model picker. If you only need Gemini, Option 1 uses Antigravity’s built-in API key setting.</p>
             </div></div>
             <div className="guide-step-item"><span className="step-num">Q</span><div>
-              <BitsText as="h3">Is FreeLLMAPI + agy-byom unlimited and free?</BitsText>
-              <p>It is free to run, but not unlimited. You consume your own providers’ free-tier quotas, each with per-minute and per-day limits. Pooling several providers delays the wall; it does not remove it.</p>
+              <BitsText as="h3">How much free usage do I get?</BitsText>
+              <p>It depends on the providers you add. Each free tier has its own per-minute and per-day limits, and FreeLLMAPI’s fallback routing spreads requests across them, so adding a few providers gives you plenty of room for daily coding.</p>
             </div></div>
             <div className="guide-step-item"><span className="step-num">Q</span><div>
-              <BitsText as="h3">Will this get my Google account banned?</BitsText>
-              <p>Nobody can promise that. agy-byom is independent, not endorsed by Google, and its README tells you to review Antigravity’s terms. Using your own provider keys is a different thing from extracting Google credentials or piggybacking on Antigravity quota, but unofficial integrations always carry account risk. The official Gemini-key route carries none of that risk.</p>
+              <BitsText as="h3">Can I switch back to Antigravity’s built-in models?</BitsText>
+              <p>Anytime. Pick a built-in model in the picker, delete your Gemini API key in Settings to return to plan quota, or run <code>agy-byom uninstall</code> to remove the gateway completely.</p>
             </div></div>
             <div className="guide-step-item"><span className="step-num">Q</span><div>
               <BitsText as="h3">Why does the free model only chat and not edit files?</BitsText>
@@ -288,16 +324,17 @@ export default function AntigravityFreeLlmGuide() {
           </div>
         </section>
 
-        <section className="section guide-section">
+        <section className="section guide-section" id="sources">
           <div className="guide-step-tag">08 / SOURCES</div>
-          <BitsText as="h2">Sources checked for this guide.</BitsText>
+          <BitsText as="h2">Useful links.</BitsText>
           <p className="guide-body">
             <a className="text-link" href="https://antigravity.google/docs/models/" target="_blank" rel="noopener noreferrer">Google Antigravity models &amp; API key documentation <ExternalLink size={14} /></a><br />
             <a className="text-link" href="https://github.com/tashfeenahmed/freellmapi" target="_blank" rel="noopener noreferrer">FreeLLMAPI on GitHub <ExternalLink size={14} /></a><br />
             <a className="text-link" href="https://github.com/minhdevtry/agy-byom" target="_blank" rel="noopener noreferrer">agy-byom on GitHub <ExternalLink size={14} /></a><br />
-            <a className="text-link" href="https://www.instagram.com/reel/DhbIlLNTPdi/" target="_blank" rel="noopener noreferrer">Karo Coding reel reviewed <ExternalLink size={14} /></a><br />
-            <a className="text-link" href="https://www.youtube.com/watch?v=N18i5MYJBWE" target="_blank" rel="noopener noreferrer">YouTube tutorial reviewed <ExternalLink size={14} /></a>
+            <a className="text-link" href="https://www.instagram.com/reel/DhbIlLNTPdi/" target="_blank" rel="noopener noreferrer">Karo Coding reel that inspired this guide <ExternalLink size={14} /></a><br />
+            <a className="text-link" href="https://www.youtube.com/watch?v=N18i5MYJBWE" target="_blank" rel="noopener noreferrer">YouTube tutorial on this setup <ExternalLink size={14} /></a>
           </p>
+          <ShareBar />
           <div className="guide-cta-box">
             <BitsText as="h2">More hands-on guides</BitsText>
             <p>Browse the lab for the animated mascot build and the free custom-domain email setup.</p>
