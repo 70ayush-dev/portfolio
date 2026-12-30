@@ -61,6 +61,21 @@ export const projects: Project[] = [
         description:
           "Structured content and reusable components support search-friendly page architecture. SEO was part of the project scope rather than a layer added after launch.",
       },
+      {
+        title: "Many page types, one component system",
+        description:
+          "Seminar pages, review sections and pricing layouts look different to visitors, but they are assembled from the same block and component vocabulary. Keeping one system means a fix or improvement to a component reaches every page type that uses it, instead of being repeated in near-duplicate templates.",
+      },
+      {
+        title: "Responsive behaviour lives in the component",
+        description:
+          "Each Nuxt component owns how it adapts from desktop to mobile, paired with the Content Block that feeds it. Editors do not need separate mobile content, and layout problems can be traced to one component rather than hunted across individual pages.",
+      },
+      {
+        title: "Modernisation without a content freeze",
+        description:
+          "Rebuilding the frontend around TYPO3 structures editors already use means content work does not have to stop while the platform changes underneath it. The CMS remains the stable layer; presentation can keep evolving in Nuxt and Tailwind without re-entering or restructuring the content each time.",
+      },
     ],
   },
   {
@@ -120,6 +135,11 @@ export const projects: Project[] = [
         description:
           "Built responsive service and resource interfaces with React Bits components, GSAP and motion effects, including an interactive practitioner badge.",
       },
+      {
+        title: "Indexing and caching as engineering work",
+        description:
+          "After launch the platform was audited and tightened for search: the sitemap was cleaned to canonical, valuable URLs, articles and service pages were interlinked, titles and meta descriptions were brought into range, and pages moved to incremental static regeneration so public content is served from cache and refreshed in the background instead of being rebuilt on every visit.",
+      },
     ],
     searchArchitecture:
       "Implemented page-specific metadata, canonical URLs and social previews; JSON-LD for the practitioner, website, services, articles, breadcrumbs and visible FAQs; resource URLs and a dynamic XML sitemap; and robots directives. Consistent practitioner identity, author information, clear service relationships and question-based content give search and answer systems explicit context. These are implemented foundations for SEO, AEO and GEO, without claimed ranking or AI-citation gains.",
@@ -149,6 +169,8 @@ export const projects: Project[] = [
       "Connect TYPO3 content indexing and retrieval with an AI provider and a frontend chat interface, allowing questions in natural language.",
     result:
       "A retrieval-based approach to conversational access to CMS content.",
+    searchArchitecture:
+      "The same structured TYPO3 content that powers normal pages feeds the index, so the assistant and the website describe the same material in the same words. That consistency is an architectural property of the design; answer quality depends on indexing and retrieval tuning, and no accuracy figures are claimed here.",
     decisions: [
       {
         title: "Retrieval before generation",
@@ -164,6 +186,16 @@ export const projects: Project[] = [
         title: "CMS stays the source of truth",
         description:
           "Content indexing starts from TYPO3 itself, so updating a page in the CMS is what updates the assistant's knowledge. Editors keep working in the tool they already know instead of maintaining a separate knowledge base.",
+      },
+      {
+        title: "Indexing is a pipeline, not a prompt",
+        description:
+          "TYPO3 content is indexed into a knowledge base with vector search before any question is asked. That separation matters: indexing quality decides what can be retrieved, and retrieval quality decides what the LLM can truthfully answer, so each stage can be inspected and improved on its own.",
+      },
+      {
+        title: "Failure should look like search, not invention",
+        description:
+          "When retrieval finds nothing relevant, the honest behaviour is to say so and point visitors to the closest real pages, rather than letting the model fill the gap. A grounded assistant earns trust by staying inside the published content, including when that means not answering.",
       },
     ],
   },
@@ -192,6 +224,8 @@ export const projects: Project[] = [
       "Explore a workflow in which editors enter a URL, analyze the content, select a target layout, map content and preview a page before creation.",
     result:
       "An experiment in AI-assisted migration with editor review built into the proposed workflow.",
+    searchArchitecture:
+      "Migrating into structured fields instead of copied markup is also what makes the new pages maintainable for search: headings, metadata and components end up in the places templates and structured data expect. This is a design goal of the experiment, not a measured visibility result.",
     decisions: [
       {
         title: "Editor review before creation",
@@ -207,6 +241,16 @@ export const projects: Project[] = [
         title: "Structured output, not copied HTML",
         description:
           "The goal is mapping old content into the new CMS structure — headings, text, media and components in their proper fields — rather than pasting legacy markup into a new template.",
+      },
+      {
+        title: "Analysis before mapping",
+        description:
+          "The workflow starts by scraping and analysing the old page so its headings, text blocks and media are understood as content, not as one HTML blob. Only with that structure visible can an editor judge which target layout fits and what the mapping should preserve or drop.",
+      },
+      {
+        title: "The preview is where trust is built",
+        description:
+          "Migration tools fail when editors cannot see what will happen before it happens. Making the preview a first-class step — mapped content shown in the target layout before any TYPO3 page is created — keeps a human decision between automation and the live content tree.",
       },
     ],
   },
@@ -232,6 +276,8 @@ export const projects: Project[] = [
       "Build around TYPO3 v14 with authentication, custom backend modules, Fluid and database-backed workflows.",
     result:
       "A TYPO3-based architecture for login, dashboards, data management and user management.",
+    searchArchitecture:
+      "This is an internal operations system behind authentication, so public search visibility is deliberately not a goal. The relevant architecture decision is the opposite one: keeping operational data inside the authenticated TYPO3 backend rather than exposing it through public pages or endpoints.",
     decisions: [
       {
         title: "Built inside TYPO3, not beside it",
@@ -247,6 +293,21 @@ export const projects: Project[] = [
         title: "Database-backed dashboards",
         description:
           "Dashboards read from the same database the modules write to, so operational views reflect current records instead of exported or manually updated reports.",
+      },
+      {
+        title: "Permissions follow TYPO3 backend users",
+        description:
+          "Because the CRM lives inside TYPO3 v14, who can see and change records follows the same backend user and group model administrators already manage. There is no second account system to keep in sync, and access changes happen in one place.",
+      },
+      {
+        title: "Fluid templates for admin screens",
+        description:
+          "Custom modules use Fluid, TYPO3's own templating, so the CRM screens sit naturally inside the backend editors and administrators already know. Familiar patterns lower training cost compared with a separate tool with its own interface conventions.",
+      },
+      {
+        title: "One platform to upgrade and maintain",
+        description:
+          "Building on TYPO3 v14 means the CRM follows the same upgrade path as the CMS itself — security releases, PHP version support and extension maintenance are handled once, for one platform, instead of tracking a separate application with its own lifecycle alongside TYPO3.",
       },
     ],
   },
@@ -289,6 +350,21 @@ export const projects: Project[] = [
         title: "Editor experience as a feature",
         description:
           "Manageable fields with clear labels matter as much as the rendered output. If editors cannot predict what a block will look like, they work around the system instead of with it.",
+      },
+      {
+        title: "Field discipline keeps blocks reusable",
+        description:
+          "A block stays reusable only while its fields stay general: headline, text, media, link. The moment page-specific fields creep in, every page using the block inherits complexity it does not need, so new requirements are weighed against a new block instead of stretching an old one.",
+      },
+      {
+        title: "Components mirror blocks one to one",
+        description:
+          "Each TYPO3 Content Block has a corresponding Nuxt component with the same responsibility. That one-to-one mapping makes the system easy to reason about: find the block in the CMS, and you know exactly which component renders it and where its responsive behaviour lives.",
+      },
+      {
+        title: "Structured content outlives any one frontend",
+        description:
+          "Because content is stored as structured fields rather than presentation markup, the same blocks can feed a redesigned frontend, a new channel or an API consumer later. The investment is in the content model; interfaces can change around it without another content migration.",
       },
     ],
   },

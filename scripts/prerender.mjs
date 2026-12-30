@@ -173,11 +173,11 @@ for (const path of routes) {
           : isDeHire
             ? "TYPO3-Freelancer beauftragen — Ayush Singh, PHP-Entwickler"
             : isPrivacy
-              ? "Privacy Policy — Ayush Singh"
+              ? "Privacy Policy | ayush404.in — Ayush Singh"
               : isDatenschutz
                 ? "Datenschutzerklärung — Ayush Singh"
                 : isImpressum
-                  ? "Impressum — Ayush Singh"
+                  ? "Impressum | Ayush Singh, TYPO3-Entwickler"
                   : path === "/404.html"
           ? "Page not found — Ayush404"
           : "Ayush Singh — TYPO3 & PHP Developer in India";
@@ -211,9 +211,9 @@ for (const path of routes) {
             : isPrivacy
               ? "Privacy policy for ayush404.in: consent-based Google Analytics and Microsoft Clarity, essential local storage, self-hosted fonts, hosting and your rights."
               : isDatenschutz
-                ? "Datenschutzerklärung für ayush404.in: Google Analytics und Microsoft Clarity nur mit Einwilligung, notwendige lokale Speicherung, selbst gehostete Schriften und Ihre Rechte."
+                ? "Datenschutzerklärung für ayush404.in: Google Analytics und Microsoft Clarity nur mit Einwilligung, notwendige Speicherung, eigene Schriften, Ihre Rechte."
                 : isImpressum
-                  ? "Impressum von Ayush Singh, TYPO3- und PHP-Entwickler in Bhavnagar, Gujarat, Indien."
+                  ? "Impressum von Ayush Singh, TYPO3- und PHP-Entwickler in Bhavnagar, Gujarat, Indien — Kontakt, Verantwortlichkeit und Angaben zum Portfolio ayush404.in."
                   : "Ayush Singh, TYPO3 & PHP developer in Bhavnagar, India, remote for Germany and Europe: TYPO3 v11-v14, Vue/Nuxt, SEO, AEO, GEO, AI automation.");
   const graph = [
     person,
@@ -775,7 +775,7 @@ for (const path of routes) {
     "/de/datenschutz/": [["en", "/privacy/"], ["de", "/de/datenschutz/"], ["x-default", "/privacy/"]],
   }[path] || [];
   const hreflang = alternates.map(([l, u]) => `<link rel="alternate" hreflang="${l}" href="${identity.url + u}" />`).join("\n") + (alternates.length ? "\n" : "");
-  const seo = hreflang + `<title>${escape(title)}</title>\n<meta name="description" content="${escape(description)}" />\n<link rel="canonical" href="${identity.url + path}" />\n<meta name="robots" content="${path === "/404.html" ? "noindex" : "index, follow, max-image-preview:large"}" />\n<meta property="og:title" content="${escape(title)}" />\n<meta property="og:description" content="${escape(description)}" />\n<meta property="og:type" content="website" />\n<meta property="og:url" content="${identity.url + path}" />\n<meta property="og:image" content="${ogImage}" />\n${ogImageMeta}<meta property="og:image:alt" content="Ayush Singh — Web Platform Engineer. TYPO3, PHP, Vue, Nuxt, SEO, AEO, GEO and AI." />\n<meta name="twitter:card" content="summary_large_image" />\n<meta name="twitter:title" content="${escape(title)}" />\n<meta name="twitter:description" content="${escape(description)}" />\n<meta name="twitter:image" content="${ogImage}" />\n<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replaceAll("<", "\\u003c")}</script>`;
+  const seo = hreflang + `<title>${escape(title)}</title>\n<meta name="description" content="${escape(description)}" />\n<link rel="canonical" href="${identity.url + path}" />\n<meta name="robots" content="${path === "/404.html" ? "noindex" : "index, follow, max-image-preview:large"}" />\n<meta property="og:title" content="${escape(title)}" />\n<meta property="og:description" content="${escape(description)}" />\n<meta property="og:type" content="website" />\n<meta property="og:url" content="${identity.url + path}" />\n<meta property="og:image" content="${ogImage}" />\n${ogImageMeta}<meta property="og:image:alt" content="${escape(title)}" />\n<meta name="twitter:card" content="summary_large_image" />\n<meta name="twitter:title" content="${escape(title)}" />\n<meta name="twitter:description" content="${escape(description)}" />\n<meta name="twitter:image" content="${ogImage}" />\n<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replaceAll("<", "\\u003c")}</script>`;
   const html = template.replace('<html lang="en">', `<html lang="${isGerman ? "de" : "en"}">`)
     .replace(/<!--seo-start-->[\s\S]*?<!--seo-end-->/, seo)
     .replace(
@@ -791,6 +791,34 @@ for (const path of routes) {
   await mkdir(output.slice(0, output.lastIndexOf("/")), { recursive: true });
   await writeFile(output, html);
 }
+// Honest per-page lastmod: last content change per route (guide/case-study
+// source history), not build date. Update a route's date when its content
+// actually changes.
+const lastmod = {
+  "/": "2026-12-30",
+  "/work/": "2026-12-30",
+  "/lab/": "2026-12-28",
+  "/hire-typo3-developer/": "2026-12-30",
+  "/de/": "2026-12-30",
+  "/de/typo3-entwickler/": "2026-12-30",
+  "/privacy/": "2026-12-30",
+  "/de/datenschutz/": "2026-12-30",
+  "/impressum/": "2026-12-30",
+  "/lab/mascot/": "2026-10-10",
+  "/lab/custom-domain-email/": "2026-12-26",
+  "/lab/antigravity-free-llm-models/": "2026-12-28",
+  "/lab/typo3-crm-integration/": "2026-12-30",
+  "/de/typo3-crm-schnittstelle/": "2026-12-30",
+  "/lab/typo3-upgrade-migration/": "2026-12-30",
+  "/de/typo3-update-migration/": "2026-12-30",
+  "/lab/typo3-schema-json-ld/": "2026-12-30",
+  "/de/typo3-schema-json-ld/": "2026-12-30",
+  "/lab/typo3-seo-aeo-geo/": "2026-12-30",
+  "/de/typo3-seo-aeo-geo/": "2026-12-30",
+  "/lab/typo3-search-console-indexnow/": "2026-12-30",
+  "/de/typo3-search-console-indexnow/": "2026-12-30",
+  ...Object.fromEntries(projects.map((p) => [`/work/${p.slug}/`, "2026-12-30"])),
+};
 await writeFile(
   "dist/sitemap.xml",
   `<?xml version="1.0" encoding="UTF-8"?>
@@ -831,7 +859,7 @@ ${routes
         "/privacy/": [["en", "/privacy/"], ["de", "/de/datenschutz/"], ["x-default", "/privacy/"]],
         "/de/datenschutz/": [["en", "/privacy/"], ["de", "/de/datenschutz/"], ["x-default", "/privacy/"]],
       }[r] || [];
-      return `  <url>\n    <loc>${identity.url + r}</loc>${alts.map(([l, u]) => `\n    <xhtml:link rel="alternate" hreflang="${l}" href="${identity.url + u}"/>`).join("")}\n  </url>`;
+      return `  <url>\n    <loc>${identity.url + r}</loc>${lastmod[r] ? `\n    <lastmod>${lastmod[r]}</lastmod>` : ""}${alts.map(([l, u]) => `\n    <xhtml:link rel="alternate" hreflang="${l}" href="${identity.url + u}"/>`).join("")}\n  </url>`;
     })
     .join("\n")}
 </urlset>

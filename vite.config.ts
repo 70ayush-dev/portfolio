@@ -16,5 +16,23 @@ export default defineConfig({
   build: {
     outDir: path.resolve(import.meta.dirname, "dist"),
     emptyOutDir: true,
+    rollupOptions: {
+      output: {
+        // Split stable vendor code and the long-form guides into their own
+        // cacheable chunks so content edits do not bust the whole bundle.
+        manualChunks(id) {
+          if (
+            id.includes("node_modules/react/") ||
+            id.includes("node_modules/react-dom/") ||
+            id.includes("node_modules/scheduler/")
+          )
+            return "react-vendor";
+          if (id.includes("node_modules/gsap/")) return "gsap";
+          if (id.includes("/src/pages/") && id.includes("guide"))
+            return "guides";
+          return undefined;
+        },
+      },
+    },
   },
 });

@@ -22,7 +22,7 @@ export default function ProjectVisual({
           alt="Fit with Nishika homepage showing physiotherapy and movement coaching with the interactive practitioner badge"
           width={1440}
           height={1000}
-          loading="lazy"
+          loading="eager"
           decoding="async"
         />
         <figcaption>Live website · {project.title}</figcaption>
