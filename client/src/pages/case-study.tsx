@@ -39,7 +39,7 @@ export default function CaseStudy({ slug }: { slug: string }) {
         )}
         <ProjectVisual
           project={project}
-          featured={project.slug === "der-autoputzer"}
+          featured={project.slug === "typo3-nuxt-platform-rebuild"}
         />
         <AnimatedSection className="case-section">
           <BitsText as="h2">Overview</BitsText>

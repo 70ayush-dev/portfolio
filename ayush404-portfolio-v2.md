@@ -432,11 +432,11 @@ Use large editorial project cards.
 
 ---
 
-# 15. PROJECT 01 — DER AUTOPUTZER
+# 15. PROJECT 01 — TYPO3 + NUXT PLATFORM REBUILD
 
 Title:
 
-> Der Autoputzer
+> The TYPO3 + Nuxt platform rebuild
 
 Subtitle:
 
@@ -1018,7 +1018,7 @@ Desktop:
 │             PROJECT IMAGE                   │
 │                                             │
 ├─────────────────────────────────────────────┤
-│ DER AUTOPUTZER                              │
+│ TYPO3 + NUXT PLATFORM REBUILD                              │
 │ TYPO3 × NUXT                                │
 │                                             │
 │ Modern web platform rebuild                 │
@@ -1179,7 +1179,7 @@ Pages:
 pages/
 ├── index.vue
 ├── work/
-│   ├── der-autoputzer.vue
+│   ├── typo3-nuxt-platform-rebuild.vue
 │   ├── typo3-ai-chatbot.vue
 │   ├── migration-assistant.vue
 │   └── crm-system.vue
@@ -1534,7 +1534,7 @@ Everything on the website should support this statement.
 
 ## Phase 2
 
-- Der Autoputzer case study
+- The TYPO3 + Nuxt platform rebuild case study
 - TYPO3 AI Chatbot case study
 - Migration Assistant experiment
 
@@ -1718,7 +1718,7 @@ Architecture visual:
 
 ## Case-study accuracy and internal relationships
 
-Add **Search & AI Architecture** only where supporting material exists. Der Autoputzer documents reusable TYPO3 Content Blocks, Nuxt components and SEO in its scope. The Content Block System documents structured content and the API/component relationship. Do not retroactively claim specific metadata, routing, Core Web Vitals, image optimization, schema, AEO or GEO delivery without project evidence. Describe additional approaches as considerations only.
+Add **Search & AI Architecture** only where supporting material exists. The TYPO3 + Nuxt platform rebuild documents reusable TYPO3 Content Blocks, Nuxt components and SEO in its scope. The Content Block System documents structured content and the API/component relationship. Do not retroactively claim specific metadata, routing, Core Web Vitals, image optimization, schema, AEO or GEO delivery without project evidence. Describe additional approaches as considerations only.
 
 Project pages link to `/#engineering` for TYPO3 / Content Blocks / Nuxt and `/#search` for search visibility capabilities. The search service links to the Content Block System case study and the contact section. Avoid excessive links.
 

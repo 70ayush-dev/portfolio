@@ -10,6 +10,11 @@
         <meta charset="utf-8"/>
         <meta name="viewport" content="width=device-width, initial-scale=1"/>
         <title>Sitemap — ayush404.in</title>
+        <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48"/>
+        <link rel="icon" type="image/png" href="/favicon.png?v=2" sizes="96x96"/>
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" sizes="any"/>
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" sizes="360x360"/>
+        <meta name="theme-color" content="#F7F5EF"/>
         <style>
           body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#f7f5ef;color:#172126}
           main{max-width:920px;margin:0 auto;padding:48px 20px 64px}

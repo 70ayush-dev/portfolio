@@ -230,7 +230,7 @@ try {
   assert.ok(home.indexOf('id="search"') < home.indexOf('id="lab"'));
   for (const slug of [
     "fit-with-nishika",
-    "der-autoputzer",
+    "typo3-nuxt-platform-rebuild",
     "typo3-ai-chatbot",
     "migration-assistant",
     "crm-system",

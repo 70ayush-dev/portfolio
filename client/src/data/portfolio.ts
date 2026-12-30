@@ -30,7 +30,7 @@ export const projects: Project[] = [
   {
     searchArchitecture:
       "Reusable TYPO3 Content Blocks and Nuxt components connect structured content with the frontend. SEO is part of the project scope. This content model supports search-friendly page architecture; project-specific metadata, routing, performance, image optimization and AEO/GEO implementation details are not yet documented here.",
-    slug: "der-autoputzer",
+    slug: "typo3-nuxt-platform-rebuild",
     seoDescription:
       "TYPO3 and Nuxt platform rebuild by Ayush Singh: reusable Content Blocks, Vue components, Tailwind layouts and search-ready architecture for a large website.",
     title: "TYPO3 + Nuxt Platform Rebuild",

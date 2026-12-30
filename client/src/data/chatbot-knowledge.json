@@ -75,12 +75,12 @@
     ]
   },
   {
-    "id": "der-autoputzer",
+    "id": "typo3-nuxt-platform-rebuild",
     "title": "TYPO3 + Nuxt Platform Rebuild",
-    "url": "https://ayush404.in/work/der-autoputzer/",
+    "url": "https://ayush404.in/work/typo3-nuxt-platform-rebuild/",
     "content": "TYPO3 + Nuxt Platform Rebuild (Modern TYPO3 + Nuxt platform rebuild): A large-scale website modernization project combining TYPO3 content architecture with a modern Nuxt/Tailwind frontend. Technologies: TYPO3, Nuxt, Vue, Tailwind, Content Blocks, SEO. Flow: TYPO3 → Content Blocks → API / Data → Nuxt → Tailwind UI. Challenge: Modernize the existing platform while keeping the CMS manageable for editors. Approach: Create reusable TYPO3 content structures and map them to reusable Nuxt components across seminar pages, reviews, pricing and responsive layouts. Result: A modern frontend architecture with reusable content components and a stronger foundation for future development.",
     "keywords": [
-      "der-autoputzer",
+      "typo3-nuxt-platform-rebuild",
       "typo3",
       "+",
       "nuxt",

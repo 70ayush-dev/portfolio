@@ -23,7 +23,7 @@
 ## Case Studies & Engineering Architecture
 ### TYPO3 + Nuxt Platform Rebuild
 - Subtitle: Modern TYPO3 + Nuxt platform rebuild
-- URL: https://ayush404.in/work/der-autoputzer/
+- URL: https://ayush404.in/work/typo3-nuxt-platform-rebuild/
 - Live Demo: Client platform
 - Role: Lead Platform Engineer
 - Technologies: TYPO3, Nuxt, Vue, Tailwind, Content Blocks, SEO
