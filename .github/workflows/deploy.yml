@@ -1,0 +1,90 @@
+
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  # Clear the Cloudflare cache after every successful deploy so visitors
+  # never see a stale HTML shell pointing at old hashed assets.
+  # Requires two repository secrets (Settings > Secrets and variables >
+  # Actions): CLOUDFLARE_ZONE_ID and CLOUDFLARE_API_TOKEN (token needs
+  # only Zone > Cache Purge > Purge for the ayush404.in zone).
+  # If either secret is missing this job skips with a notice and the
+  # deploy still succeeds.
+  purge-cache:
+    needs: deploy
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+    steps:
+      - name: Purge Cloudflare cache
+        run: |
+          if [ -z "$CLOUDFLARE_ZONE_ID" ] || [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::notice::Cloudflare cache purge skipped: CLOUDFLARE_ZONE_ID and/or CLOUDFLARE_API_TOKEN secret not set. Add them in Settings > Secrets and variables > Actions to enable automatic cache clearing on every push."
+            exit 0
+          fi
+          # Give GitHub Pages a moment to serve the new build at the origin
+          # before Cloudflare re-fetches it.
+          sleep 15
+          for attempt in 1 2 3; do
+            response=$(curl -sS -X POST \
+              "https://api.cloudflare.com/client/v4/zones/${CLOUDFLARE_ZONE_ID}/purge_cache" \
+              -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
+              -H "Content-Type: application/json" \
+              --data '{"purge_everything":true}')
+            echo "Attempt ${attempt}: ${response}"
+            if echo "$response" | grep -q '"success":true'; then
+              echo "::notice::Cloudflare cache purged for ayush404.in"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Cloudflare cache purge failed after 3 attempts. Check the CLOUDFLARE_ZONE_ID secret and that CLOUDFLARE_API_TOKEN has Zone > Cache Purge > Purge permission for this zone."
+          exit 1
