@@ -1,9 +1,36 @@
 import { useEffect, useState } from "react";
 
-const KEY = "ayush404-consent";
+// v2: consent now also covers Microsoft Clarity, so earlier GA-only
+// choices are re-asked once instead of silently extended.
+const KEY = "ayush404-consent-v2";
 const GA_ID = "G-X4N7T1QCHE";
+const CLARITY_ID = "100ydfzf81c";
+
+function loadClarity() {
+  const w = window as unknown as {
+    clarity?: ((...args: unknown[]) => void) & { q?: unknown[] };
+    __clarityLoaded?: boolean;
+  };
+  if (w.__clarityLoaded || document.querySelector('script[src*="clarity.ms/tag/"]')) return;
+  w.__clarityLoaded = true;
+  // Microsoft Clarity tag, loaded only after consent (see loadAnalytics).
+  w.clarity = w.clarity || ((...args: unknown[]) => { (w.clarity!.q = w.clarity!.q || []).push(args); });
+  const script = document.createElement("script");
+  script.async = true;
+  script.src = `https://www.clarity.ms/tag/${CLARITY_ID}?ref=bwt`;
+  document.head.appendChild(script);
+}
+
+function stopClarity() {
+  const w = window as unknown as { clarity?: (...args: unknown[]) => void };
+  try { w.clarity?.("consent", false); } catch { /* ignore */ }
+  for (const name of ["_clck", "_clsk"]) {
+    document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; SameSite=Lax`;
+  }
+}
 
 function loadAnalytics() {
+  loadClarity();
   const w = window as unknown as { dataLayer?: unknown[]; __gaLoaded?: boolean };
   if (w.__gaLoaded) return;
   w.__gaLoaded = true;
@@ -36,13 +63,14 @@ export default function CookieConsent() {
     try { localStorage.setItem(KEY, value); } catch { /* ignore */ }
     setVisible(false);
     if (value === "accepted") loadAnalytics();
+    else stopClarity();
   };
   return (
     <div className="cookie-consent" role="dialog" aria-live="polite" aria-label={isDe ? "Cookie-Einwilligung" : "Cookie consent"}>
       <p>
         {isDe
-          ? "Diese Website nutzt Google Analytics nur mit Ihrer Einwilligung, um Besuche anonymisiert zu messen. Notwendige Speicherung (Theme, diese Auswahl) funktioniert ohne Einwilligung. "
-          : "This site uses Google Analytics only with your consent, to measure visits in anonymised form. Essential storage (theme, this choice) works without consent. "}
+          ? "Diese Website nutzt Google Analytics und Microsoft Clarity (Heatmaps, Sitzungsaufzeichnungen) nur mit Ihrer Einwilligung, um Besuche zu messen und die Nutzung zu verstehen. Notwendige Speicherung (Theme, diese Auswahl) funktioniert ohne Einwilligung. "
+          : "This site uses Google Analytics and Microsoft Clarity (heatmaps, session replay) only with your consent, to measure visits and understand usage. Essential storage (theme, this choice) works without consent. "}
         <a href={isDe ? "/de/datenschutz/" : "/privacy/"}>{isDe ? "Datenschutzerklärung" : "Privacy policy"}</a>
       </p>
       <div className="cookie-consent-actions">

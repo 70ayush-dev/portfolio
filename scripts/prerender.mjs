@@ -164,9 +164,9 @@ for (const path of routes) {
           : isDeHire
             ? "TYPO3-Freelancer Ayush Singh: TYPO3 v11–v14 Extensions, Upgrades, CRM-Schnittstellen, PHP-Entwicklung aus Indien, remote für Deutschland/Europa."
             : isPrivacy
-              ? "Privacy policy for ayush404.in: consent-based Google Analytics, essential local storage, self-hosted fonts, hosting and your rights."
+              ? "Privacy policy for ayush404.in: consent-based Google Analytics and Microsoft Clarity, essential local storage, self-hosted fonts, hosting and your rights."
               : isDatenschutz
-                ? "Datenschutzerklärung für ayush404.in: Google Analytics nur mit Einwilligung, notwendige lokale Speicherung, selbst gehostete Schriften und Ihre Rechte."
+                ? "Datenschutzerklärung für ayush404.in: Google Analytics und Microsoft Clarity nur mit Einwilligung, notwendige lokale Speicherung, selbst gehostete Schriften und Ihre Rechte."
                 : isImpressum
                   ? "Impressum von Ayush Singh, TYPO3- und PHP-Entwickler in Bhavnagar, Gujarat, Indien."
                   : "Ayush Singh, TYPO3 & PHP developer in Bhavnagar, India, remote for Germany and Europe: TYPO3 v11-v14, Vue/Nuxt, SEO, AEO, GEO, AI automation.");

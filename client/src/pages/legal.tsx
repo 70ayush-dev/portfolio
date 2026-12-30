@@ -29,11 +29,19 @@ export function PrivacyEn() {
         </BitsText>
         <BitsText as="h2">Cookies &amp; analytics</BitsText>
         <BitsText as="p">
-          Google Analytics (measurement ID G-X4N7T1QCHE) is loaded only after
-          you click “Accept” in the consent banner. If you reject, no analytics
-          script is loaded and no analytics cookies are set. Analytics data is
-          processed by Google; IP anonymisation is enabled. You can change your
-          choice any time via “Cookie settings” in the footer.
+          Google Analytics (measurement ID G-X4N7T1QCHE) and Microsoft Clarity
+          are loaded only after you click “Accept” in the consent banner. If
+          you reject, no analytics script is loaded and no analytics cookies
+          are set. Google Analytics data is processed by Google; IP
+          anonymisation is enabled. Microsoft Clarity helps me understand how
+          visitors use the site through heatmaps and session replay (recordings
+          of page interactions); it sets the cookies _clck and _clsk and data
+          is processed by Microsoft — see the{" "}
+          <a href="https://privacy.microsoft.com/en-us/privacystatement">
+            Microsoft Privacy Statement
+          </a>
+          . You can change or withdraw your choice any time via “Cookie
+          settings” in the footer; withdrawal stops further analytics loading.
         </BitsText>
         <BitsText as="h2">Essential local storage</BitsText>
         <BitsText as="p">
@@ -80,12 +88,22 @@ export function DatenschutzDe() {
         </BitsText>
         <BitsText as="h2">Cookies &amp; Analyse</BitsText>
         <BitsText as="p">
-          Google Analytics (Mess-ID G-X4N7T1QCHE) wird nur geladen, wenn Sie im
-          Einwilligungsbanner auf „Akzeptieren“ klicken (Art. 6 Abs. 1 lit. a
-          DSGVO, § 25 Abs. 1 TTDSG). Bei Ablehnung wird kein Analyse-Skript
-          geladen und keine Analyse-Cookies gesetzt. Die IP-Anonymisierung ist
-          aktiviert; die Verarbeitung erfolgt durch Google. Ihre Auswahl können
-          Sie jederzeit über „Cookie-Einstellungen“ im Footer ändern.
+          Google Analytics (Mess-ID G-X4N7T1QCHE) und Microsoft Clarity werden
+          nur geladen, wenn Sie im Einwilligungsbanner auf „Akzeptieren“
+          klicken (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TTDSG). Bei
+          Ablehnung wird kein Analyse-Skript geladen und keine Analyse-Cookies
+          gesetzt. Die IP-Anonymisierung ist bei Google Analytics aktiviert;
+          die Verarbeitung erfolgt durch Google. Microsoft Clarity hilft mir,
+          über Heatmaps und Sitzungsaufzeichnungen (Aufzeichnungen von
+          Seiteninteraktionen) zu verstehen, wie Besucher die Website nutzen;
+          dabei werden die Cookies _clck und _clsk gesetzt und Daten durch
+          Microsoft verarbeitet — siehe die{" "}
+          <a href="https://privacy.microsoft.com/de-de/privacystatement">
+            Microsoft-Datenschutzerklärung
+          </a>
+          . Ihre Auswahl können Sie jederzeit über „Cookie-Einstellungen“ im
+          Footer ändern oder widerrufen; der Widerruf stoppt weiteres Laden
+          der Analyse-Tools.
         </BitsText>
         <BitsText as="h2">Notwendige lokale Speicherung</BitsText>
         <BitsText as="p">
