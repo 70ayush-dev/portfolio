@@ -693,7 +693,7 @@ for (const path of routes) {
     graph.push({ "@type":"TechArticle", headline:title, description, url:identity.url+path, author:{ "@id":person["@id"] }, datePublished:"2026-12-30", dateModified:"2026-12-30", inLanguage: series.de ? "de" : "en", proficiencyLevel:"Intermediate", dependencies:"TYPO3 v11-v14, PHP, Composer", keywords: series.kw });
     graph.push({ "@type":"HowTo", name: series.how, description, inLanguage: series.de ? "de" : "en",
       tool:[{ "@type":"HowToTool", name:"TYPO3 v11-v14" },{ "@type":"HowToTool", name:"Composer" }],
-      step: series.steps.map(([name,text],i)=>({ "@type":"HowToStep", position:i+1, name, text, url:`${identity.url}${path}#manual` })) });
+      step: series.steps.map(([name,text],i)=>({ "@type":"HowToStep", position:i+1, name, text, url:`${identity.url}${path}#ai-prompt` })) });
     graph.push({ "@type":"FAQPage", mainEntity: series.faqs.map(([q,a])=>({ "@type":"Question", name:q, acceptedAnswer:{ "@type":"Answer", text:a } })) });
   }
   if (isHire || isDeHire) {
