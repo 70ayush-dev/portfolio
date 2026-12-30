@@ -22,9 +22,10 @@ export function PrivacyEn() {
       <AnimatedSection className="case-section">
         <BitsText as="h2">Who is responsible</BitsText>
         <BitsText as="p">
-          Ayush Singh, Bhavnagar, Gujarat, India — {identity.email}. This is a
-          personal portfolio website. [Ayush: add your full postal address here
-          if you want it published.]
+          Ayush Singh, freelance TYPO3 &amp; PHP developer, Bhavnagar, Gujarat,
+          India — {identity.email}. This is a personal freelance portfolio
+          website. I do not publish a postal address; please contact me by
+          email.
         </BitsText>
         <BitsText as="h2">Cookies &amp; analytics</BitsText>
         <BitsText as="p">
@@ -72,9 +73,10 @@ export function DatenschutzDe() {
       <AnimatedSection className="case-section">
         <BitsText as="h2">Verantwortlicher</BitsText>
         <BitsText as="p">
-          Ayush Singh, Bhavnagar, Gujarat, Indien — {identity.email}. Dies ist
-          eine persönliche Portfolio-Website. [Ayush: hier ggf. vollständige
-          Postanschrift ergänzen.]
+          Ayush Singh, freiberuflicher TYPO3- &amp; PHP-Entwickler, Bhavnagar,
+          Gujarat, Indien — {identity.email}. Dies ist eine persönliche
+          Portfolio-Website. Eine Postanschrift wird nicht veröffentlicht;
+          bitte kontaktieren Sie mich per E-Mail.
         </BitsText>
         <BitsText as="h2">Cookies &amp; Analyse</BitsText>
         <BitsText as="p">
@@ -129,19 +131,21 @@ export function Impressum() {
         <BitsText as="p">
           Ayush Singh
           <br />
-          [Ayush: Straße und Hausnummer ergänzen]
+          Freiberuflicher TYPO3- &amp; PHP-Entwickler (Einzelperson)
           <br />
-          [Ayush: PLZ] Bhavnagar, Gujarat, Indien
+          Bhavnagar, Gujarat, Indien
+        </BitsText>
+        <BitsText as="p">
+          Es wird keine Postanschrift veröffentlicht. Keine USt-IdNr. und
+          keine GSTIN vorhanden.
         </BitsText>
         <BitsText as="h2">Kontakt</BitsText>
         <BitsText as="p">E-Mail: {identity.email}</BitsText>
-        <BitsText as="h2">Umsatzsteuer-ID</BitsText>
-        <BitsText as="p">
-          [Ayush: USt-IdNr. / GSTIN ergänzen, falls vorhanden — sonst diesen
-          Abschnitt entfernen.]
-        </BitsText>
         <BitsText as="h2">Verantwortlich für den Inhalt</BitsText>
-        <BitsText as="p">Ayush Singh, Anschrift wie oben.</BitsText>
+        <BitsText as="p">
+          Ayush Singh, Bhavnagar, Gujarat, Indien — Kontakt per E-Mail wie
+          oben.
+        </BitsText>
       </AnimatedSection>
     </Shell>
   );
