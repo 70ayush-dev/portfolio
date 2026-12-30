@@ -676,7 +676,10 @@ for (const path of routes) {
 }
 await writeFile(
   "dist/sitemap.xml",
-  `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${routes
+  `<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${routes
     .filter((r) => r !== "/404.html")
     .map((r) => {
       const alts = {
@@ -689,9 +692,11 @@ await writeFile(
         "/privacy/": [["en", "/privacy/"], ["de", "/de/datenschutz/"], ["x-default", "/privacy/"]],
         "/de/datenschutz/": [["en", "/privacy/"], ["de", "/de/datenschutz/"], ["x-default", "/privacy/"]],
       }[r] || [];
-      return `<url><loc>${identity.url + r}</loc>${alts.map(([l, u]) => `<xhtml:link rel="alternate" hreflang="${l}" href="${identity.url + u}"/>`).join("")}</url>`;
+      return `  <url>\n    <loc>${identity.url + r}</loc>${alts.map(([l, u]) => `\n    <xhtml:link rel="alternate" hreflang="${l}" href="${identity.url + u}"/>`).join("")}\n  </url>`;
     })
-    .join("")}</urlset>`,
+    .join("\n")}
+</urlset>
+`,
 );
 await writeFile(
   "dist/llms.txt",
