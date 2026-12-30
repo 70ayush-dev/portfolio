@@ -55,6 +55,15 @@ export function Navigation() {
             {name}
           </a>
         ))}
+        <a href="/hire-typo3-developer/" onClick={() => setOpen(false)}>
+          Hire
+        </a>
+        <a href="/de/" hrefLang="de" onClick={() => setOpen(false)}>
+          DE
+        </a>
+        <a href="/" hrefLang="en" onClick={() => setOpen(false)}>
+          EN
+        </a>
         <a
           href={identity.resume}
           download="Ayush_Singh_Resume.pdf"
@@ -102,6 +111,18 @@ export function Footer() {
         <a href={`mailto:${identity.email}`}>
           Email <Arrow />
         </a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/de/datenschutz/">Datenschutz</a>
+        <a href="/impressum/">Impressum</a>
+        <button
+          type="button"
+          className="footer-cookie-settings"
+          onClick={() =>
+            window.dispatchEvent(new Event("ayush404:cookie-settings"))
+          }
+        >
+          Cookie settings
+        </button>
       </div>
     </footer>
   );

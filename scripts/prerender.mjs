@@ -4,6 +4,8 @@ import {
   identity,
   projects,
   faqs,
+  hireFaqs,
+  hireFaqsDe,
 } from "../.prerender/entry-server.js";
 const template = await readFile("dist/index.html", "utf8");
 const escape = (text) =>
@@ -16,6 +18,12 @@ const routes = [
   "/",
   "/work/",
   "/lab/",
+  "/hire-typo3-developer/",
+  "/de/",
+  "/de/typo3-entwickler/",
+  "/privacy/",
+  "/de/datenschutz/",
+  "/impressum/",
   "/lab/mascot/",
   "/lab/custom-domain-email/",
   "/lab/antigravity-free-llm-models/",
@@ -27,7 +35,21 @@ const person = {
   "@id": `${identity.url}/#person`,
   name: identity.name,
   url: identity.url,
-  jobTitle: identity.role,
+  jobTitle: "TYPO3 Developer & PHP Developer (Web Platform Engineer)",
+  email: identity.email,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Bhavnagar",
+    addressRegion: "Gujarat",
+    addressCountry: "IN",
+  },
+  worksFor: { "@type": "Organization", name: "NET2TYPO Web Services" },
+  hasOccupation: {
+    "@type": "Occupation",
+    name: "TYPO3 Developer",
+    occupationLocation: { "@type": "City", name: "Bhavnagar, Gujarat, India" },
+    skills: "TYPO3 v11-v14, PHP, custom extensions, migrations, CRM integration, RAG, technical SEO",
+  },
   sameAs: [identity.github, identity.linkedin],
   knowsAbout: [
     "TYPO3",
@@ -56,7 +78,16 @@ const person = {
     "AI integrations",
     "Web automation",
   ],
-  homeLocation: { "@type": "Country", name: "India" },
+  homeLocation: {
+    "@type": "Place",
+    name: "Bhavnagar, Gujarat, India",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Bhavnagar",
+      addressRegion: "Gujarat",
+      addressCountry: "IN",
+    },
+  },
 };
 for (const path of routes) {
   const project = projects.find((p) => path === `/work/${p.slug}/`);
@@ -65,6 +96,13 @@ for (const path of routes) {
   const isAntigravityGuide = path === "/lab/antigravity-free-llm-models/";
   const isWorkHub = path === "/work/";
   const isLabHub = path === "/lab/";
+  const isHire = path === "/hire-typo3-developer/";
+  const isDeHome = path === "/de/";
+  const isDeHire = path === "/de/typo3-entwickler/";
+  const isPrivacy = path === "/privacy/";
+  const isDatenschutz = path === "/de/datenschutz/";
+  const isImpressum = path === "/impressum/";
+  const isGerman = path.startsWith("/de/") || path === "/impressum/";
   const title = project
     ? `${project.title} — Ayush Singh`
     : isWorkHub
@@ -77,9 +115,21 @@ for (const path of routes) {
         ? "Free LLM Models in Antigravity: Complete Setup Guide"
       : isEmailGuide
         ? "Free Custom Domain Email with Cloudflare & Gmail ($0/mo)"
-        : path === "/404.html"
+        : isHire
+          ? "Hire a TYPO3 Developer — Ayush Singh, PHP Developer India"
+          : isDeHome
+          ? "Ayush Singh — TYPO3- & PHP-Entwickler aus Indien"
+          : isDeHire
+            ? "TYPO3-Freelancer beauftragen — Ayush Singh, PHP-Entwickler"
+            : isPrivacy
+              ? "Privacy Policy — Ayush Singh"
+              : isDatenschutz
+                ? "Datenschutzerklärung — Ayush Singh"
+                : isImpressum
+                  ? "Impressum — Ayush Singh"
+                  : path === "/404.html"
           ? "Page not found — Ayush404"
-          : "Ayush Singh — Web Platform Engineer | TYPO3, PHP & AI";
+          : "Ayush Singh — TYPO3 & PHP Developer in India";
   const description =
     project?.seoDescription ||
     project?.description ||
@@ -87,13 +137,25 @@ for (const path of routes) {
       ? "Selected engineering case studies by Ayush Singh: TYPO3 platforms, Nuxt frontends, AI/RAG tools, CRM systems and an end-to-end Next.js practitioner platform."
       : isLabHub
         ? "Hands-on lab guides by Ayush Singh: animated mascot, free custom-domain email, and free LLM models in Google Antigravity, step by step."
+        : isHire
+          ? "Hire Ayush Singh, TYPO3 freelancer & PHP developer in India. TYPO3 v11-v14 extensions, migrations, CRM integration, remote for Germany/Europe."
         : isMascot
       ? "Step-by-step guide to building interactive, procedural SVG animated mascots for web platforms with Cloudflare Workers AI companion integration."
       : isAntigravityGuide
         ? "Add free LLM models to Google Antigravity step by step: Gemini API key route plus FreeLLMAPI + agy-byom setup with copy-paste commands and free-tier limits."
       : isEmailGuide
         ? "Set up a free custom domain email (hello@yourdomain.com) for $0/mo using Cloudflare Email Routing & Gmail SMTP. Complete DNS, SPF, and DMARC guide."
-        : "Ayush Singh is a Web Platform Engineer specialising in TYPO3, PHP, Vue/Nuxt, technical SEO, AEO, GEO, AI integrations and web automation for global teams.");
+        : isDeHome
+          ? "Ayush Singh, TYPO3- & PHP-Entwickler in Indien, remote für Deutschland und Europa: TYPO3 v11–v14, Extensions, Migrationen, CRM-Schnittstellen."
+          : isDeHire
+            ? "TYPO3-Freelancer Ayush Singh: TYPO3 v11–v14 Extensions, Upgrades, CRM-Schnittstellen, PHP-Entwicklung aus Indien, remote für Deutschland/Europa."
+            : isPrivacy
+              ? "Privacy policy for ayush404.in: consent-based Google Analytics, essential local storage, self-hosted fonts, hosting and your rights."
+              : isDatenschutz
+                ? "Datenschutzerklärung für ayush404.in: Google Analytics nur mit Einwilligung, notwendige lokale Speicherung, selbst gehostete Schriften und Ihre Rechte."
+                : isImpressum
+                  ? "Impressum von Ayush Singh, TYPO3- und PHP-Entwickler in Bhavnagar, Gujarat, Indien."
+                  : "Ayush Singh, TYPO3 & PHP developer in Bhavnagar, India, remote for Germany and Europe: TYPO3 v11-v14, Vue/Nuxt, SEO, AEO, GEO, AI automation.");
   const graph = [
     person,
     {
@@ -466,14 +528,66 @@ for (const path of routes) {
       ],
     });
   }
+  if (isHire || isDeHire) {
+    graph.push(
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: identity.url + "/" },
+          { "@type": "ListItem", position: 2, name: isDeHire ? "TYPO3-Freelancer beauftragen" : "Hire a TYPO3 Developer", item: identity.url + path },
+        ],
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": identity.url + path + "#service",
+        name: "Ayush Singh — TYPO3 & PHP Development",
+        url: identity.url + path,
+        email: identity.email,
+        provider: { "@id": person["@id"] },
+        areaServed: ["Bhavnagar", "Gujarat", "India", "Germany", "Europe", "Remote"],
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Bhavnagar",
+          addressRegion: "Gujarat",
+          addressCountry: "IN",
+        },
+        knowsAbout: ["TYPO3", "PHP", "TYPO3 extensions", "TYPO3 migration", "TYPO3 CRM integration", "RAG", "Technical SEO", "AEO", "GEO"],
+        makesOffer: [
+          "TYPO3 extension development",
+          "TYPO3 upgrades and migrations",
+          "TYPO3 CRM and system integrations",
+          "PHP development",
+          "AI/RAG automation",
+          "Technical SEO, AEO and GEO",
+        ].map((name) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name } })),
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: (isDeHire ? hireFaqsDe : hireFaqs).map(([q, a]) => ({
+          "@type": "Question",
+          name: q,
+          acceptedAnswer: { "@type": "Answer", text: a },
+        })),
+      },
+    );
+  }
   const ogImage = project?.image
     ? identity.url + project.image
     : identity.url + "/og-image.png";
   const ogImageMeta = project?.image
     ? ""
     : `<meta property="og:image:width" content="1200" />\n<meta property="og:image:height" content="630" />\n<meta property="og:image:type" content="image/png" />\n`;
-  const seo = `<title>${escape(title)}</title>\n<meta name="description" content="${escape(description)}" />\n<link rel="canonical" href="${identity.url + path}" />\n<meta name="robots" content="${path === "/404.html" ? "noindex" : "index, follow, max-image-preview:large"}" />\n<meta property="og:title" content="${escape(title)}" />\n<meta property="og:description" content="${escape(description)}" />\n<meta property="og:type" content="website" />\n<meta property="og:url" content="${identity.url + path}" />\n<meta property="og:image" content="${ogImage}" />\n${ogImageMeta}<meta property="og:image:alt" content="Ayush Singh — Web Platform Engineer. TYPO3, PHP, Vue, Nuxt, SEO, AEO, GEO and AI." />\n<meta name="twitter:card" content="summary_large_image" />\n<meta name="twitter:title" content="${escape(title)}" />\n<meta name="twitter:description" content="${escape(description)}" />\n<meta name="twitter:image" content="${ogImage}" />\n<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replaceAll("<", "\\u003c")}</script>`;
-  const html = template
+  const alternates = {
+    "/": [["en", "/"], ["de", "/de/"], ["x-default", "/"]],
+    "/de/": [["en", "/"], ["de", "/de/"], ["x-default", "/"]],
+    "/hire-typo3-developer/": [["en", "/hire-typo3-developer/"], ["de", "/de/typo3-entwickler/"], ["x-default", "/hire-typo3-developer/"]],
+    "/de/typo3-entwickler/": [["en", "/hire-typo3-developer/"], ["de", "/de/typo3-entwickler/"], ["x-default", "/hire-typo3-developer/"]],
+    "/privacy/": [["en", "/privacy/"], ["de", "/de/datenschutz/"], ["x-default", "/privacy/"]],
+    "/de/datenschutz/": [["en", "/privacy/"], ["de", "/de/datenschutz/"], ["x-default", "/privacy/"]],
+  }[path] || [];
+  const hreflang = alternates.map(([l, u]) => `<link rel="alternate" hreflang="${l}" href="${identity.url + u}" />`).join("\n") + (alternates.length ? "\n" : "");
+  const seo = hreflang + `<title>${escape(title)}</title>\n<meta name="description" content="${escape(description)}" />\n<link rel="canonical" href="${identity.url + path}" />\n<meta name="robots" content="${path === "/404.html" ? "noindex" : "index, follow, max-image-preview:large"}" />\n<meta property="og:title" content="${escape(title)}" />\n<meta property="og:description" content="${escape(description)}" />\n<meta property="og:type" content="website" />\n<meta property="og:url" content="${identity.url + path}" />\n<meta property="og:image" content="${ogImage}" />\n${ogImageMeta}<meta property="og:image:alt" content="Ayush Singh — Web Platform Engineer. TYPO3, PHP, Vue, Nuxt, SEO, AEO, GEO and AI." />\n<meta name="twitter:card" content="summary_large_image" />\n<meta name="twitter:title" content="${escape(title)}" />\n<meta name="twitter:description" content="${escape(description)}" />\n<meta name="twitter:image" content="${ogImage}" />\n<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replaceAll("<", "\\u003c")}</script>`;
+  const html = template.replace('<html lang="en">', `<html lang="${isGerman ? "de" : "en"}">`)
     .replace(/<!--seo-start-->[\s\S]*?<!--seo-end-->/, seo)
     .replace(
       '<div id="root"></div>',
@@ -490,16 +604,26 @@ for (const path of routes) {
 }
 await writeFile(
   "dist/sitemap.xml",
-  `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routes
+  `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${routes
     .filter((r) => r !== "/404.html")
-    .map((r) => `<url><loc>${identity.url + r}</loc></url>`)
+    .map((r) => {
+      const alts = {
+        "/": [["en", "/"], ["de", "/de/"], ["x-default", "/"]],
+        "/de/": [["en", "/"], ["de", "/de/"], ["x-default", "/"]],
+        "/hire-typo3-developer/": [["en", "/hire-typo3-developer/"], ["de", "/de/typo3-entwickler/"], ["x-default", "/hire-typo3-developer/"]],
+        "/de/typo3-entwickler/": [["en", "/hire-typo3-developer/"], ["de", "/de/typo3-entwickler/"], ["x-default", "/hire-typo3-developer/"]],
+        "/privacy/": [["en", "/privacy/"], ["de", "/de/datenschutz/"], ["x-default", "/privacy/"]],
+        "/de/datenschutz/": [["en", "/privacy/"], ["de", "/de/datenschutz/"], ["x-default", "/privacy/"]],
+      }[r] || [];
+      return `<url><loc>${identity.url + r}</loc>${alts.map(([l, u]) => `<xhtml:link rel="alternate" hreflang="${l}" href="${identity.url + u}"/>`).join("")}</url>`;
+    })
     .join("")}</urlset>`,
 );
 await writeFile(
   "dist/llms.txt",
-  `# Ayush Singh — Web Platform Engineer
+  `# Ayush Singh — TYPO3 Developer & PHP Developer in India
 
-> Ayush Singh builds modern web platforms, CMS architectures and search-ready, AI-visible digital experiences around TYPO3, PHP, Vue/Nuxt, SEO, AEO, GEO, AI integrations and automation.
+> Ayush Singh is a TYPO3 developer and PHP developer based in Bhavnagar, Gujarat, India, working remotely with teams in Germany, Europe and globally. He builds modern web platforms, CMS architectures and search-ready, AI-visible digital experiences around TYPO3, PHP, Vue/Nuxt, SEO, AEO, GEO, AI integrations and automation.
 
 This is Ayush's professional portfolio. Project pages describe engineering work and distinguish implemented work from considerations or experiments. Search and AI visibility are architectural capabilities; no rankings, traffic gains or AI citations are guaranteed.
 
@@ -507,7 +631,10 @@ This is Ayush's professional portfolio. Project pages describe engineering work 
 
 - [Homepage](${identity.url}/): Professional identity, capabilities, selected work and contact information.
 - [Selected Work](${identity.url}/work/): Engineering case studies index.
+- [Hire a TYPO3 Developer](${identity.url}/hire-typo3-developer/): Ayush Singh, TYPO3 freelancer and PHP developer in Bhavnagar, Gujarat, India, remote for Germany/Europe — services, experience, FAQs and contact.
 - [Lab & Guides](${identity.url}/lab/): Hands-on guides and experiments index.
+- [Deutsche Version](${identity.url}/de/): TYPO3-Entwickler und PHP-Entwickler Ayush Singh aus Indien, remote für Deutschland und Europa.
+- [TYPO3-Freelancer beauftragen](${identity.url}/de/typo3-entwickler/): Leistungen, Erfahrung, FAQ und Kontakt auf Deutsch.
 - [Engineering](${identity.url}/#engineering): Technical skills and platform engineering expertise.
 - [Search & AI Visibility](${identity.url}/#search): Technical SEO, AEO and GEO capabilities and services.
 - [Animated Mascot Lab](${identity.url}/lab/mascot/): Step-by-step 20-minute guide, procedural SVG character engine with 23 animated moods, and free Cloudflare Workers AI companion integration.
@@ -539,6 +666,10 @@ const fullKnowledgeMarkdown = `# Ayush Singh — Web Platform Engineering Knowle
 - GitHub: ${identity.github}
 - LinkedIn: ${identity.linkedin}
 - Summary: Ayush Singh is a Web Platform Engineer specializing in TYPO3, PHP, Vue/Nuxt, Technical SEO, AEO, GEO, AI integrations, and web automation.
+
+## Hire / Services
+- Hire page: https://ayush404.in/hire-typo3-developer/
+- Ayush Singh is a TYPO3 freelancer / TYPO3 developer and PHP developer in Bhavnagar, Gujarat, India, remote for Germany and Europe. Services: TYPO3 v11-v14 extension development, upgrades/migrations, TYPO3 CRM integration, Content Blocks/headless, PHP development, AI/RAG automation, technical SEO/AEO/GEO. Currently PHP & TYPO3 Developer at NET2TYPO Web Services since October 2023; freelance/contract scope and availability discussed case by case by email.
 
 ## Core Technical Competencies
 - CMS & Backend: Deep TYPO3 expertise (v11–v14), PHP 8.x, Python, Node.js, Firebase Auth & Firestore, Laravel, WordPress.
@@ -598,6 +729,14 @@ const ragChunks = [
     url: `${identity.url}/`,
     content: `Ayush Singh is a Web Platform Engineer based in ${identity.location}. Specializing in TYPO3, PHP, Vue/Nuxt, SEO, AEO, and AI workflows. Email: ${identity.email}, LinkedIn: ${identity.linkedin}, GitHub: ${identity.github}.`,
     keywords: ["ayush", "contact", "email", "location", "hire", "linkedin", "github", "bio", "about", "who"],
+  },
+  {
+    id: "hire-typo3-developer",
+    title: "Hire a TYPO3 Developer — Ayush Singh",
+    url: `${identity.url}/hire-typo3-developer/`,
+    content:
+      "Ayush Singh is a TYPO3 freelancer and PHP developer based in Bhavnagar, Gujarat, India, working remotely for Germany, Europe and globally. TYPO3 v11-v14 extensions, migrations, CRM integration, Content Blocks, PHP development, AI/RAG automation, technical SEO/AEO/GEO. Currently at NET2TYPO Web Services since October 2023; project enquiries by email, scope and availability case by case.",
+    keywords: ["hire", "typo3", "freelancer", "developer", "php", "bhavnagar", "gujarat", "india", "remote", "germany", "europe", "ayush", "singh"],
   },
   {
     id: "skills",

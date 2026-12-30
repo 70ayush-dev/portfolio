@@ -5,11 +5,24 @@ import CloudflareEmailGuide from "./pages/cloudflare-email-guide";
 import AntigravityFreeLlmGuide from "./pages/antigravity-free-llm-guide";
 import NotFound from "./pages/not-found";
 import { WorkHub, LabHub } from "./pages/hubs";
+import HirePage from "./pages/hire";
+import { GermanHome, GermanHire } from "./pages/german";
+import { PrivacyEn, DatenschutzDe, Impressum } from "./pages/legal";
+import CookieConsent from "./components/cookie-consent";
 import { projects } from "./data/portfolio";
 export default function App({ path = "/" }: { path?: string }) {
+  return (<><Page path={path} /><CookieConsent /></>);
+}
+function Page({ path = "/" }: { path?: string }) {
   const normalized = path.replace(/\/$/, "") || "/";
   if (normalized === "/") return <Portfolio />;
   if (normalized === "/work") return <WorkHub />;
+  if (normalized === "/hire-typo3-developer") return <HirePage />;
+  if (normalized === "/de") return <GermanHome />;
+  if (normalized === "/de/typo3-entwickler") return <GermanHire />;
+  if (normalized === "/privacy") return <PrivacyEn />;
+  if (normalized === "/de/datenschutz") return <DatenschutzDe />;
+  if (normalized === "/impressum") return <Impressum />;
   if (normalized === "/lab") return <LabHub />;
   if (normalized === "/lab/mascot") return <MascotGuide />;
   if (normalized === "/lab/antigravity-free-llm-models")

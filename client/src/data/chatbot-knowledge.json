@@ -18,6 +18,27 @@
     ]
   },
   {
+    "id": "hire-typo3-developer",
+    "title": "Hire a TYPO3 Developer — Ayush Singh",
+    "url": "https://ayush404.in/hire-typo3-developer/",
+    "content": "Ayush Singh is a TYPO3 freelancer and PHP developer based in Bhavnagar, Gujarat, India, working remotely for Germany, Europe and globally. TYPO3 v11-v14 extensions, migrations, CRM integration, Content Blocks, PHP development, AI/RAG automation, technical SEO/AEO/GEO. Currently at NET2TYPO Web Services since October 2023; project enquiries by email, scope and availability case by case.",
+    "keywords": [
+      "hire",
+      "typo3",
+      "freelancer",
+      "developer",
+      "php",
+      "bhavnagar",
+      "gujarat",
+      "india",
+      "remote",
+      "germany",
+      "europe",
+      "ayush",
+      "singh"
+    ]
+  },
+  {
     "id": "skills",
     "title": "Core Technical Stack & Engineering Skills",
     "url": "https://ayush404.in/#engineering",
@@ -203,6 +224,27 @@
     ]
   },
   {
+    "id": "antigravity-free-llm-models",
+    "title": "Free LLM Models in Google Antigravity: Complete Setup",
+    "url": "https://ayush404.in/lab/antigravity-free-llm-models/",
+    "content": "Add free LLM models to Google Antigravity: use a personal Gemini API key from Google AI Studio, or connect FreeLLMAPI plus the agy-byom local gateway to add Qwen, Llama, Nemotron and other free provider models to the picker, with copy-paste commands and troubleshooting.",
+    "keywords": [
+      "antigravity",
+      "freellmapi",
+      "agy-byom",
+      "free",
+      "llm",
+      "api",
+      "byok",
+      "gemini",
+      "openrouter",
+      "model",
+      "picker",
+      "qwen",
+      "llama"
+    ]
+  },
+  {
     "id": "faq-0",
     "title": "Does Ayush provide SEO, AEO and GEO services?",
     "url": "https://ayush404.in/#faq",
@@ -219,7 +261,7 @@
     "id": "faq-1",
     "title": "Who is Ayush Singh?",
     "url": "https://ayush404.in/#faq",
-    "content": "Who is Ayush Singh? Answer: Ayush Singh is a Web Platform Engineer based in India, working with teams globally. His work connects backend architecture with modern frontend experiences.",
+    "content": "Who is Ayush Singh? Answer: Ayush Singh is a TYPO3 developer and PHP developer based in Bhavnagar, Gujarat, India, working remotely with teams in Germany, Europe and globally. He is a Web Platform Engineer whose work connects backend architecture with modern frontend experiences.",
     "keywords": [
       "ayush",
       "singh?"
@@ -227,6 +269,35 @@
   },
   {
     "id": "faq-2",
+    "title": "Can I hire Ayush Singh as a TYPO3 freelancer or PHP developer?",
+    "url": "https://ayush404.in/#faq",
+    "content": "Can I hire Ayush Singh as a TYPO3 freelancer or PHP developer? Answer: Project enquiries are welcome by email at hello@ayush404.in. Ayush is currently a PHP & TYPO3 Developer at NET2TYPO Web Services (since October 2023), so scope and availability for any freelance or contract TYPO3/PHP work are discussed case by case. See the hire page at ayush404.in/hire-typo3-developer/ for services and experience.",
+    "keywords": [
+      "hire",
+      "ayush",
+      "singh",
+      "typo3",
+      "freelancer",
+      "developer?"
+    ]
+  },
+  {
+    "id": "faq-3",
+    "title": "Where is Ayush Singh based, and does he work remotely?",
+    "url": "https://ayush404.in/#faq",
+    "content": "Where is Ayush Singh based, and does he work remotely? Answer: Ayush Singh is based in Bhavnagar, Gujarat, India, and works remotely with European and German clients as well as teams in India and globally.",
+    "keywords": [
+      "where",
+      "ayush",
+      "singh",
+      "based,",
+      "does",
+      "work",
+      "remotely?"
+    ]
+  },
+  {
+    "id": "faq-4",
     "title": "What does Ayush build?",
     "url": "https://ayush404.in/#faq",
     "content": "What does Ayush build? Answer: Ayush builds modern, scalable, search-ready web platforms, CMS architectures, custom TYPO3 functionality, modern interfaces, AI-powered tools and automation workflows. SEO, AEO and GEO are considered alongside backend and frontend architecture.",
@@ -238,7 +309,7 @@
     ]
   },
   {
-    "id": "faq-3",
+    "id": "faq-5",
     "title": "Which technologies does Ayush use?",
     "url": "https://ayush404.in/#faq",
     "content": "Which technologies does Ayush use? Answer: Ayush works with PHP, Python, Node.js, TYPO3, Laravel, WordPress, Joomla, Shopify and PrestaShop, alongside Vue, Nuxt, React, Next.js, TypeScript and Tailwind. His platform work also includes Firebase, REST APIs, SEO, AEO, GEO and AI integrations.",
@@ -251,7 +322,7 @@
     ]
   },
   {
-    "id": "faq-4",
+    "id": "faq-6",
     "title": "What TYPO3 experience does Ayush have?",
     "url": "https://ayush404.in/#faq",
     "content": "What TYPO3 experience does Ayush have? Answer: His TYPO3 work spans v11 through v14, including custom extensions, Content Blocks, Fluid, Composer, upgrade wizards, backend modules, site packages, APIs and migrations.",
@@ -265,7 +336,7 @@
     ]
   },
   {
-    "id": "faq-5",
+    "id": "faq-7",
     "title": "What projects has Ayush worked on?",
     "url": "https://ayush404.in/#faq",
     "content": "What projects has Ayush worked on? Answer: Selected work includes Fit with Nishika, an end-to-end Next.js and Firebase platform; a TYPO3 + Nuxt Platform Rebuild; a TYPO3 AI Chatbot; a TYPO3 Migration Assistant experiment; a TYPO3 CRM System; and a reusable Content Block System.",
@@ -277,7 +348,7 @@
     ]
   },
   {
-    "id": "faq-6",
+    "id": "faq-8",
     "title": "What AI work is Ayush exploring?",
     "url": "https://ayush404.in/#faq",
     "content": "What AI work is Ayush exploring? Answer: Ayush is exploring RAG-based content retrieval, conversational CMS interfaces, AI-assisted migration, content workflows and developer automation.",

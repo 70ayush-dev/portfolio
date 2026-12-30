@@ -495,7 +495,15 @@ export const faqs = [
   ],
   [
     "Who is Ayush Singh?",
-    "Ayush Singh is a Web Platform Engineer based in India, working with teams globally. His work connects backend architecture with modern frontend experiences.",
+    "Ayush Singh is a TYPO3 developer and PHP developer based in Bhavnagar, Gujarat, India, working remotely with teams in Germany, Europe and globally. He is a Web Platform Engineer whose work connects backend architecture with modern frontend experiences.",
+  ],
+  [
+    "Can I hire Ayush Singh as a TYPO3 freelancer or PHP developer?",
+    "Project enquiries are welcome by email at hello@ayush404.in. Ayush is currently a PHP & TYPO3 Developer at NET2TYPO Web Services (since October 2023), so scope and availability for any freelance or contract TYPO3/PHP work are discussed case by case. See the hire page at ayush404.in/hire-typo3-developer/ for services and experience.",
+  ],
+  [
+    "Where is Ayush Singh based, and does he work remotely?",
+    "Ayush Singh is based in Bhavnagar, Gujarat, India, and works remotely with European and German clients as well as teams in India and globally.",
   ],
   [
     "What does Ayush build?",

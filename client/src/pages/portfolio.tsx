@@ -45,9 +45,11 @@ export default function Portfolio() {
                 experiences.
               </BitsText>
               <BitsText as="p" className="hero-description">
-                I build modern web platforms, CMS architectures and
-                search-ready, AI-visible digital experiences. SEO, AEO and GEO
-                are considered alongside the backend, frontend and content
+                I’m Ayush Singh, a TYPO3 developer and PHP developer based in
+                Bhavnagar, Gujarat, India. I build modern web platforms, CMS
+                architectures and search-ready, AI-visible digital experiences
+                for teams in India, Germany and across Europe — SEO, AEO and
+                GEO considered alongside backend, frontend and content
                 architecture.
               </BitsText>
               <div className="hero-actions">
@@ -70,7 +72,11 @@ export default function Portfolio() {
             <ArchitectureDiagram />
           </div>
           <div className="hero-bottom">
-            <p>Based in India. Working with teams globally.</p>
+            <p>
+              TYPO3 &amp; PHP developer in Bhavnagar, Gujarat, India —
+              working remotely with teams in Germany, Europe and globally.{" "}
+              <a href="/hire-typo3-developer/">Hire a TYPO3 developer</a>
+            </p>
             <a href="#work">
               Explore the work <ArrowDown size={18} aria-hidden="true" />
             </a>
