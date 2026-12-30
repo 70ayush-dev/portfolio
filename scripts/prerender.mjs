@@ -55,6 +55,8 @@ const profiles = [
   "https://hashnode.com/@ayush404",
   "https://ayush404.hashnode.dev",
   "https://peerlist.io/ayush404",
+  "https://medium.com/@ayush404",
+  "https://hackernoon.com/u/ayush404",
   "https://www.freelancermap.com/profile/ayush-singh-385273",
   "https://contra.com/ayush404",
   "https://gravatar.com/ayushsinghdev",
@@ -880,6 +882,8 @@ ${projects.map((p) => `- [${p.title}](${identity.url}/work/${p.slug}/): ${p.desc
 - [DEV Community](https://dev.to/ayush404)
 - [Hashnode](https://hashnode.com/@ayush404) — blog: https://ayush404.hashnode.dev
 - [Peerlist](https://peerlist.io/ayush404)
+- [Medium](https://medium.com/@ayush404)
+- [HackerNoon](https://hackernoon.com/u/ayush404)
 - [freelancermap](https://www.freelancermap.com/profile/ayush-singh-385273)
 - [Contra](https://contra.com/ayush404)
 - [Gravatar](https://gravatar.com/ayushsinghdev)
@@ -902,6 +906,8 @@ const fullKnowledgeMarkdown = `# Ayush Singh — Web Platform Engineering Knowle
 - DEV Community: https://dev.to/ayush404
 - Hashnode: https://hashnode.com/@ayush404 (blog https://ayush404.hashnode.dev)
 - Peerlist: https://peerlist.io/ayush404
+- Medium: https://medium.com/@ayush404
+- HackerNoon: https://hackernoon.com/u/ayush404
 - freelancermap: https://www.freelancermap.com/profile/ayush-singh-385273
 - Contra: https://contra.com/ayush404
 - Gravatar: https://gravatar.com/ayushsinghdev

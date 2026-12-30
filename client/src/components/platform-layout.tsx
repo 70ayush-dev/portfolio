@@ -107,6 +107,8 @@ export function Footer() {
         </a>
         <a href="https://dev.to/ayush404">DEV</a>
         <a href="https://hashnode.com/@ayush404">Hashnode</a>
+        <a href="https://medium.com/@ayush404">Medium</a>
+        <a href="https://hackernoon.com/u/ayush404">HackerNoon</a>
         <a href={identity.resume} download="Ayush_Singh_Resume.pdf">
           Resume <Arrow />
         </a>

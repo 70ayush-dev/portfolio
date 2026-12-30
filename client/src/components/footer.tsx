@@ -10,6 +10,8 @@ export function Footer() {
     { icon: Linkedin, href: "https://www.linkedin.com/in/ayush-singh-dev", label: "LinkedIn" },
     { icon: Code2, href: "https://dev.to/ayush404", label: "DEV Community" },
     { icon: BookOpen, href: "https://hashnode.com/@ayush404", label: "Hashnode" },
+    { icon: BookOpen, href: "https://medium.com/@ayush404", label: "Medium" },
+    { icon: Code2, href: "https://hackernoon.com/u/ayush404", label: "HackerNoon" },
     { icon: Mail, href: "mailto:hello@ayush404.in", label: "Email" },
   ];
 
