@@ -10,7 +10,7 @@ import AnimatedMascot from "../components/animated-mascot";
 export const hireFaqs: [string, string][] = [
   [
     "Can I hire Ayush Singh as a TYPO3 freelancer?",
-    "Yes — project enquiries are welcome by email. Ayush Singh is a freelance PHP & TYPO3 developer with 3+ years of experience working with European clients; share your project scope and timeline to check availability.",
+    "Personal project enquiries are welcome by email and are considered case by case. Ayush Singh currently works as a PHP & TYPO3 Developer at NET2TYPO Web Services, with 3+ years of experience working with European clients; personal enquiries are separate from his employer. Share your project scope and timeline to check availability.",
   ],
   [
     "Which TYPO3 versions does Ayush work with?",
@@ -89,7 +89,7 @@ export default function HirePage() {
           Ayush Singh is a TYPO3 developer and PHP developer based in
           Bhavnagar, Gujarat, India, working remotely with teams in Germany,
           across Europe and globally. 3+ years of professional experience,
-          freelance PHP &amp; TYPO3 developer specialising in TYPO3 v11–v14, custom extensions,
+          currently a PHP &amp; TYPO3 Developer at NET2TYPO Web Services, specialising in TYPO3 v11–v14, custom extensions,
           migrations, CRM integrations and AI/RAG automation.
         </BitsText>
         <BitsControl

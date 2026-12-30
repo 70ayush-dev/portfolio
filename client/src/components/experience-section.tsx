@@ -6,8 +6,8 @@ import { Briefcase, GraduationCap, Calendar, MapPin } from "lucide-react";
 const experiences = [
   {
     type: "work",
-    title: "Freelance PHP / TYPO3 Developer",
-    company: "Freelance — European clients",
+    title: "PHP / TYPO3 Developer",
+    company: "NET2TYPO Web Services",
     location: "Bhavnagar, Gujarat, India",
     period: "October 2023 – Present",
     description: [

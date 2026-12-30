@@ -10,7 +10,7 @@ import AnimatedMascot from "../components/animated-mascot";
 export const hireFaqsDe: [string, string][] = [
   [
     "Kann ich Ayush Singh als TYPO3-Freelancer beauftragen?",
-    "Ja — Projektanfragen sind per E-Mail willkommen. Ayush Singh ist freiberuflicher PHP- & TYPO3-Entwickler mit über 3 Jahren Erfahrung mit europäischen Kunden; senden Sie einfach Umfang und Zeitrahmen Ihres Projekts, um die Verfügbarkeit zu prüfen.",
+    "Persönliche Projektanfragen sind per E-Mail willkommen und werden im Einzelfall geprüft. Ayush Singh arbeitet aktuell als PHP- & TYPO3-Entwickler bei NET2TYPO Web Services und hat über 3 Jahre Erfahrung mit europäischen Kunden; persönliche Anfragen sind von seinem Arbeitgeber getrennt. Senden Sie einfach Umfang und Zeitrahmen Ihres Projekts, um die Verfügbarkeit zu prüfen.",
   ],
   [
     "Mit welchen TYPO3-Versionen arbeitet Ayush?",
@@ -51,7 +51,7 @@ export function GermanHome() {
           Ayush Singh ist TYPO3-Entwickler und PHP-Entwickler in Bhavnagar,
           Gujarat, Indien, und arbeitet remote für Teams in Deutschland, in
           ganz Europa und weltweit. Über 3 Jahre Berufserfahrung als
-          freiberuflicher PHP- &amp; TYPO3-Entwickler — spezialisiert auf TYPO3 v11–v14, eigene Extensions,
+          aktuell PHP- &amp; TYPO3-Entwickler bei NET2TYPO Web Services — spezialisiert auf TYPO3 v11–v14, eigene Extensions,
           Migrationen, CRM-Schnittstellen und KI-/RAG-Automatisierung.
         </BitsText>
         <BitsControl as="a" className="button primary" href="/de/typo3-entwickler/">
@@ -103,8 +103,10 @@ export function GermanHire() {
         <BitsText as="p" className="case-subtitle">
           Ayush Singh ist TYPO3-Freelancer und PHP-Entwickler in Bhavnagar,
           Gujarat, Indien, remote für Deutschland und Europa tätig. Über 3
-          Jahre Erfahrung mit europäischen Kunden. Projektanfragen sind
-          willkommen — senden Sie einfach Umfang und Zeitrahmen Ihres
+          Jahre Erfahrung mit europäischen Kunden, aktuell bei NET2TYPO Web
+          Services. Persönliche Projektanfragen sind willkommen und werden
+          im Einzelfall geprüft, getrennt von seinem Arbeitgeber — senden
+          Sie einfach Umfang und Zeitrahmen Ihres
           Projekts.
         </BitsText>
         <BitsControl as="a" className="button primary" href={`mailto:${identity.email}`}>
