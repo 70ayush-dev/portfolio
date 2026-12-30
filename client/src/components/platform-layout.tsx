@@ -105,6 +105,8 @@ export function Footer() {
         <a href={identity.linkedin}>
           <Linkedin size={18} aria-hidden="true" /> LinkedIn
         </a>
+        <a href="https://dev.to/ayush404">DEV</a>
+        <a href="https://hashnode.com/@ayush404">Hashnode</a>
         <a href={identity.resume} download="Ayush_Singh_Resume.pdf">
           Resume <Arrow />
         </a>
