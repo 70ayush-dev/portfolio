@@ -43,7 +43,6 @@ const person = {
     addressRegion: "Gujarat",
     addressCountry: "IN",
   },
-  worksFor: { "@type": "Organization", name: "NET2TYPO Web Services" },
   hasOccupation: {
     "@type": "Occupation",
     name: "TYPO3 Developer",
@@ -669,7 +668,7 @@ const fullKnowledgeMarkdown = `# Ayush Singh — Web Platform Engineering Knowle
 
 ## Hire / Services
 - Hire page: https://ayush404.in/hire-typo3-developer/
-- Ayush Singh is a TYPO3 freelancer / TYPO3 developer and PHP developer in Bhavnagar, Gujarat, India, remote for Germany and Europe. Services: TYPO3 v11-v14 extension development, upgrades/migrations, TYPO3 CRM integration, Content Blocks/headless, PHP development, AI/RAG automation, technical SEO/AEO/GEO. Currently PHP & TYPO3 Developer at NET2TYPO Web Services since October 2023; freelance/contract scope and availability discussed case by case by email.
+- Ayush Singh is a TYPO3 freelancer / TYPO3 developer and PHP developer in Bhavnagar, Gujarat, India, remote for Germany and Europe. Services: TYPO3 v11-v14 extension development, upgrades/migrations, TYPO3 CRM integration, Content Blocks/headless, PHP development, AI/RAG automation, technical SEO/AEO/GEO. Freelance PHP & TYPO3 developer with 3+ years of experience working with European clients; project enquiries are welcome by email.
 
 ## Core Technical Competencies
 - CMS & Backend: Deep TYPO3 expertise (v11–v14), PHP 8.x, Python, Node.js, Firebase Auth & Firestore, Laravel, WordPress.
@@ -735,7 +734,7 @@ const ragChunks = [
     title: "Hire a TYPO3 Developer — Ayush Singh",
     url: `${identity.url}/hire-typo3-developer/`,
     content:
-      "Ayush Singh is a TYPO3 freelancer and PHP developer based in Bhavnagar, Gujarat, India, working remotely for Germany, Europe and globally. TYPO3 v11-v14 extensions, migrations, CRM integration, Content Blocks, PHP development, AI/RAG automation, technical SEO/AEO/GEO. Currently at NET2TYPO Web Services since October 2023; project enquiries by email, scope and availability case by case.",
+      "Ayush Singh is a TYPO3 freelancer and PHP developer based in Bhavnagar, Gujarat, India, working remotely for Germany, Europe and globally. TYPO3 v11-v14 extensions, migrations, CRM integration, Content Blocks, PHP development, AI/RAG automation, technical SEO/AEO/GEO. 3+ years of experience with European clients; project enquiries are welcome by email.",
     keywords: ["hire", "typo3", "freelancer", "developer", "php", "bhavnagar", "gujarat", "india", "remote", "germany", "europe", "ayush", "singh"],
   },
   {

@@ -10,7 +10,7 @@ import AnimatedMascot from "../components/animated-mascot";
 export const hireFaqsDe: [string, string][] = [
   [
     "Kann ich Ayush Singh als TYPO3-Freelancer beauftragen?",
-    "Projektanfragen sind per E-Mail willkommen. Ayush Singh ist aktuell PHP- & TYPO3-Entwickler bei NET2TYPO Web Services (seit Oktober 2023); Umfang und Verfügbarkeit für Freelance- oder Vertragsprojekte werden daher vorab im Einzelfall abgestimmt.",
+    "Ja — Projektanfragen sind per E-Mail willkommen. Ayush Singh ist freiberuflicher PHP- & TYPO3-Entwickler mit über 3 Jahren Erfahrung mit europäischen Kunden; senden Sie einfach Umfang und Zeitrahmen Ihres Projekts, um die Verfügbarkeit zu prüfen.",
   ],
   [
     "Mit welchen TYPO3-Versionen arbeitet Ayush?",
@@ -31,7 +31,7 @@ export const hireFaqsDe: [string, string][] = [
 ];
 
 const leistungen = [
-  ["TYPO3-Extension-Entwicklung", "Eigene TYPO3-Extensions, Backend-Module, Scheduler-Tasks und Site Packages — über 10 eigene Extensions in Produktionsprojekten bei NET2TYPO Web Services seit Oktober 2023.", ["TYPO3 v11–v14", "PHP", "Fluid"]],
+  ["TYPO3-Extension-Entwicklung", "Eigene TYPO3-Extensions, Backend-Module, Scheduler-Tasks und Site Packages — über 10 eigene Extensions in Produktionsprojekten für europäische Kunden.", ["TYPO3 v11–v14", "PHP", "Fluid"]],
   ["TYPO3-Upgrades & Migrationen", "Upgrade zwischen TYPO3-Hauptversionen (v11 bis v14) bei erhaltenen Inhalten, Extensions und Redaktions-Workflows, inklusive Composer-Abhängigkeiten und Upgrade-Wizards.", ["TYPO3-Upgrade", "Composer", "Migration"]],
   ["TYPO3-CRM- & System-Schnittstellen", "Anbindung von TYPO3 an CRM-, ERP- und externe Systeme über REST-APIs — wie im TYPO3-CRM-System mit Authentifizierung, eigenen Modulen und datenbankgestützten Dashboards.", ["TYPO3 CRM Schnittstelle", "REST-APIs"]],
   ["Content Blocks & Headless TYPO3", "Wiederverwendbare TYPO3 Content Blocks, über eine API-/Datenschicht an Nuxt- und Vue-Komponenten angebunden — pflegbares CMS für Redakteure, wiederverwendbare Interfaces für Frontend-Teams.", ["Content Blocks", "Nuxt", "Vue"]],
@@ -50,9 +50,8 @@ export function GermanHome() {
         <BitsText as="p" className="case-subtitle">
           Ayush Singh ist TYPO3-Entwickler und PHP-Entwickler in Bhavnagar,
           Gujarat, Indien, und arbeitet remote für Teams in Deutschland, in
-          ganz Europa und weltweit. Über 3 Jahre Berufserfahrung, aktuell
-          PHP- &amp; TYPO3-Entwickler bei NET2TYPO Web Services seit Oktober
-          2023 — spezialisiert auf TYPO3 v11–v14, eigene Extensions,
+          ganz Europa und weltweit. Über 3 Jahre Berufserfahrung als
+          freiberuflicher PHP- &amp; TYPO3-Entwickler — spezialisiert auf TYPO3 v11–v14, eigene Extensions,
           Migrationen, CRM-Schnittstellen und KI-/RAG-Automatisierung.
         </BitsText>
         <BitsControl as="a" className="button primary" href="/de/typo3-entwickler/">
@@ -104,9 +103,9 @@ export function GermanHire() {
         <BitsText as="p" className="case-subtitle">
           Ayush Singh ist TYPO3-Freelancer und PHP-Entwickler in Bhavnagar,
           Gujarat, Indien, remote für Deutschland und Europa tätig. Über 3
-          Jahre Erfahrung, aktuell PHP- &amp; TYPO3-Entwickler bei NET2TYPO
-          Web Services seit Oktober 2023. Projektanfragen sind willkommen;
-          Umfang und Verfügbarkeit werden im Einzelfall abgestimmt.
+          Jahre Erfahrung mit europäischen Kunden. Projektanfragen sind
+          willkommen — senden Sie einfach Umfang und Zeitrahmen Ihres
+          Projekts.
         </BitsText>
         <BitsControl as="a" className="button primary" href={`mailto:${identity.email}`}>
           E-Mail: {identity.email} <Arrow />

@@ -499,7 +499,7 @@ export const faqs = [
   ],
   [
     "Can I hire Ayush Singh as a TYPO3 freelancer or PHP developer?",
-    "Project enquiries are welcome by email at hello@ayush404.in. Ayush is currently a PHP & TYPO3 Developer at NET2TYPO Web Services (since October 2023), so scope and availability for any freelance or contract TYPO3/PHP work are discussed case by case. See the hire page at ayush404.in/hire-typo3-developer/ for services and experience.",
+    "Yes — project enquiries are welcome by email at hello@ayush404.in. Ayush is a freelance PHP & TYPO3 developer with 3+ years of experience working with European clients. See the hire page at ayush404.in/hire-typo3-developer/ for services and experience.",
   ],
   [
     "Where is Ayush Singh based, and does he work remotely?",
@@ -540,8 +540,8 @@ export interface CareerItem {
 export const careerTimeline: CareerItem[] = [
   {
     period: "October 2023 – Present",
-    role: "PHP & TYPO3 Developer",
-    organization: "NET2TYPO Web Services",
+    role: "Freelance PHP & TYPO3 Developer",
+    organization: "Freelance — European clients",
     location: "Bhavnagar, Gujarat, India",
     type: "work",
     highlights: [

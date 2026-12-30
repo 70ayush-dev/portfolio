@@ -10,7 +10,7 @@ import AnimatedMascot from "../components/animated-mascot";
 export const hireFaqs: [string, string][] = [
   [
     "Can I hire Ayush Singh as a TYPO3 freelancer?",
-    "Project enquiries are welcome by email. Ayush Singh is currently a PHP & TYPO3 Developer at NET2TYPO Web Services (since October 2023), so freelance or contract scope and availability are discussed case by case before any commitment.",
+    "Yes — project enquiries are welcome by email. Ayush Singh is a freelance PHP & TYPO3 developer with 3+ years of experience working with European clients; share your project scope and timeline to check availability.",
   ],
   [
     "Which TYPO3 versions does Ayush work with?",
@@ -33,7 +33,7 @@ export const hireFaqs: [string, string][] = [
 const services = [
   {
     title: "TYPO3 extension development",
-    text: "Custom TYPO3 extensions, backend modules, scheduler tasks and site packages — 10+ custom extensions built in production work at NET2TYPO Web Services since October 2023.",
+    text: "Custom TYPO3 extensions, backend modules, scheduler tasks and site packages — 10+ custom extensions built for production projects for European clients.",
     tags: ["TYPO3 v11–v14", "PHP", "Extbase", "Fluid"],
   },
   {
@@ -89,8 +89,7 @@ export default function HirePage() {
           Ayush Singh is a TYPO3 developer and PHP developer based in
           Bhavnagar, Gujarat, India, working remotely with teams in Germany,
           across Europe and globally. 3+ years of professional experience,
-          currently PHP &amp; TYPO3 Developer at NET2TYPO Web Services since
-          October 2023, specialising in TYPO3 v11–v14, custom extensions,
+          freelance PHP &amp; TYPO3 developer specialising in TYPO3 v11–v14, custom extensions,
           migrations, CRM integrations and AI/RAG automation.
         </BitsText>
         <BitsControl
@@ -161,8 +160,8 @@ export default function HirePage() {
           <BitsText as="h2">Have a TYPO3 or PHP project?</BitsText>
           <BitsText as="p">
             Send a short email with your TYPO3 version, what you need built or
-            fixed, and your timeline. Scope and availability are confirmed
-            case by case.
+            fixed, and your timeline — I'll reply with my availability and next
+            steps.
           </BitsText>
           <BitsControl
             as="a"

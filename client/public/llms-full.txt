@@ -12,7 +12,7 @@
 
 ## Hire / Services
 - Hire page: https://ayush404.in/hire-typo3-developer/
-- Ayush Singh is a TYPO3 freelancer / TYPO3 developer and PHP developer in Bhavnagar, Gujarat, India, remote for Germany and Europe. Services: TYPO3 v11-v14 extension development, upgrades/migrations, TYPO3 CRM integration, Content Blocks/headless, PHP development, AI/RAG automation, technical SEO/AEO/GEO. Currently PHP & TYPO3 Developer at NET2TYPO Web Services since October 2023; freelance/contract scope and availability discussed case by case by email.
+- Ayush Singh is a TYPO3 freelancer / TYPO3 developer and PHP developer in Bhavnagar, Gujarat, India, remote for Germany and Europe. Services: TYPO3 v11-v14 extension development, upgrades/migrations, TYPO3 CRM integration, Content Blocks/headless, PHP development, AI/RAG automation, technical SEO/AEO/GEO. Freelance PHP & TYPO3 developer with 3+ years of experience working with European clients; project enquiries are welcome by email.
 
 ## Core Technical Competencies
 - CMS & Backend: Deep TYPO3 expertise (v11–v14), PHP 8.x, Python, Node.js, Firebase Auth & Firestore, Laravel, WordPress.
@@ -146,7 +146,7 @@ A: Yes. Ayush provides Search & AI Visibility Engineering as part of web platfor
 A: Ayush Singh is a TYPO3 developer and PHP developer based in Bhavnagar, Gujarat, India, working remotely with teams in Germany, Europe and globally. He is a Web Platform Engineer whose work connects backend architecture with modern frontend experiences.
 
 ### Q: Can I hire Ayush Singh as a TYPO3 freelancer or PHP developer?
-A: Project enquiries are welcome by email at hello@ayush404.in. Ayush is currently a PHP & TYPO3 Developer at NET2TYPO Web Services (since October 2023), so scope and availability for any freelance or contract TYPO3/PHP work are discussed case by case. See the hire page at ayush404.in/hire-typo3-developer/ for services and experience.
+A: Yes — project enquiries are welcome by email at hello@ayush404.in. Ayush is a freelance PHP & TYPO3 developer with 3+ years of experience working with European clients. See the hire page at ayush404.in/hire-typo3-developer/ for services and experience.
 
 ### Q: Where is Ayush Singh based, and does he work remotely?
 A: Ayush Singh is based in Bhavnagar, Gujarat, India, and works remotely with European and German clients as well as teams in India and globally.
