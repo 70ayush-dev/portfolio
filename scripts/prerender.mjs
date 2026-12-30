@@ -6,6 +6,8 @@ import {
   faqs,
   hireFaqs,
   hireFaqsDe,
+  crmFaqs,
+  crmFaqsDe,
 } from "../.prerender/entry-server.js";
 const template = await readFile("dist/index.html", "utf8");
 const escape = (text) =>
@@ -27,6 +29,8 @@ const routes = [
   "/lab/mascot/",
   "/lab/custom-domain-email/",
   "/lab/antigravity-free-llm-models/",
+  "/lab/typo3-crm-integration/",
+  "/de/typo3-crm-schnittstelle/",
   ...projects.map((p) => `/work/${p.slug}/`),
   "/404.html",
 ];
@@ -94,6 +98,8 @@ for (const path of routes) {
   const isMascot = path === "/lab/mascot/";
   const isEmailGuide = path === "/lab/custom-domain-email/";
   const isAntigravityGuide = path === "/lab/antigravity-free-llm-models/";
+  const isCrmGuide = path === "/lab/typo3-crm-integration/";
+  const isCrmGuideDe = path === "/de/typo3-crm-schnittstelle/";
   const isWorkHub = path === "/work/";
   const isLabHub = path === "/lab/";
   const isHire = path === "/hire-typo3-developer/";
@@ -111,6 +117,10 @@ for (const path of routes) {
         ? "Lab & Guides — Ayush Singh, Web Platform Engineer"
         : isMascot
           ? "Animated Mascot in 20 Minutes — Ayush Singh Lab"
+      : isCrmGuide
+        ? "TYPO3 CRM Integration Guide + Example Extension"
+      : isCrmGuideDe
+        ? "TYPO3-CRM-Schnittstelle: Anleitung + Beispiel-Extension"
       : isAntigravityGuide
         ? "Free LLM Models in Antigravity: Complete Setup Guide"
       : isEmailGuide
@@ -136,11 +146,15 @@ for (const path of routes) {
     (isWorkHub
       ? "Selected engineering case studies by Ayush Singh: TYPO3 platforms, Nuxt frontends, AI/RAG tools, CRM systems and an end-to-end Next.js practitioner platform."
       : isLabHub
-        ? "Hands-on lab guides by Ayush Singh: animated mascot, free custom-domain email, and free LLM models in Google Antigravity, step by step."
+        ? "Hands-on lab guides by Ayush Singh: TYPO3 CRM integration, animated mascot, free custom-domain email, and free LLM models in Google Antigravity, step by step."
         : isHire
           ? "Hire Ayush Singh, TYPO3 freelancer & PHP developer in India. TYPO3 v11-v14 extensions, migrations, CRM integration, remote for Germany/Europe."
         : isMascot
       ? "Step-by-step guide to building interactive, procedural SVG animated mascots for web platforms with Cloudflare Workers AI companion integration."
+      : isCrmGuide
+        ? "TYPO3 CRM integration step by step: cloneable example extension for HubSpot, Salesforce & custom CRMs, queue-and-retry sync, webhooks and GDPR notes."
+      : isCrmGuideDe
+        ? "TYPO3-CRM-Schnittstelle Schritt für Schritt: klonbare Beispiel-Extension für HubSpot, Salesforce & eigene CRMs, Warteschlange, Webhooks und DSGVO."
       : isAntigravityGuide
         ? "Add free LLM models to Google Antigravity step by step: Gemini API key route plus FreeLLMAPI + agy-byom setup with copy-paste commands and free-tier limits."
       : isEmailGuide
@@ -227,6 +241,8 @@ for (const path of routes) {
         { "@type": "ListItem", position: 1, name: "Animated Mascot Guide", url: identity.url + "/lab/mascot/" },
         { "@type": "ListItem", position: 2, name: "Free Custom Domain Email Guide", url: identity.url + "/lab/custom-domain-email/" },
         { "@type": "ListItem", position: 3, name: "Free LLM Models in Antigravity: Complete Setup Guide", url: identity.url + "/lab/antigravity-free-llm-models/" },
+        { "@type": "ListItem", position: 4, name: "TYPO3 CRM Integration Guide", url: identity.url + "/lab/typo3-crm-integration/" },
+        { "@type": "ListItem", position: 5, name: "TYPO3-CRM-Schnittstelle Anleitung", url: identity.url + "/de/typo3-crm-schnittstelle/" },
       ],
     });
   if (project)
@@ -528,6 +544,60 @@ for (const path of routes) {
       ],
     });
   }
+
+  if (isCrmGuide || isCrmGuideDe) {
+    const de = isCrmGuideDe;
+    graph.push({
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: de ? "Start" : "Home", item: identity.url + (de ? "/de/" : "/") },
+        { "@type": "ListItem", position: 2, name: "Lab", item: identity.url + "/lab/" },
+        { "@type": "ListItem", position: 3, name: de ? "TYPO3-CRM-Schnittstelle" : "TYPO3 CRM Integration", item: identity.url + path },
+      ],
+    });
+    graph.push({
+      "@type": "TechArticle",
+      headline: title, description, url: identity.url + path,
+      author: { "@id": person["@id"] },
+      datePublished: "2026-12-30", dateModified: "2026-12-30",
+      inLanguage: de ? "de" : "en",
+      proficiencyLevel: "Intermediate",
+      dependencies: "TYPO3 v11-v14, PHP, Composer, CRM REST API",
+      keywords: de ? "TYPO3 CRM Schnittstelle, TYPO3 CRM Integration, TYPO3 ERP DAM Schnittstelle, HubSpot, Salesforce, Webhooks, Scheduler, DSGVO" : "TYPO3 CRM integration, TYPO3 CRM, TYPO3 integration CRM ERP DAM, HubSpot, Salesforce, webhooks, scheduler, GDPR",
+    });
+    graph.push({
+      "@type": "HowTo",
+      name: de ? "TYPO3 mit einem CRM verbinden" : "How to integrate TYPO3 with a CRM",
+      description, totalTime: "PT45M", inLanguage: de ? "de" : "en",
+      tool: [
+        { "@type": "HowToTool", name: "TYPO3 v11-v14" },
+        { "@type": "HowToTool", name: "Composer" },
+        { "@type": "HowToTool", name: "Example extension: github.com/70ayush-dev/typo3-crm-integration" },
+      ],
+      supply: [{ "@type": "HowToSupply", name: de ? "CRM-API-Key" : "CRM API key" }],
+      step: (de ? [
+        ["CRM-API-Key erstellen", "Private App oder API-Token mit kleinstem Scope im CRM erstellen."],
+        ["Extension installieren", "git clone https://github.com/70ayush-dev/typo3-crm-integration.git, per Composer requiren und aktivieren."],
+        ["Umgebungsvariablen setzen", "CRM_API_BASE_URL, CRM_API_KEY und CRM_WEBHOOK_SECRET in der Serverumgebung setzen."],
+        ["Felder mappen", "Lead-Mapper an die Property-Namen des CRM anpassen."],
+        ["Scheduler-Task aktivieren", "Wiederholungs-Task im TYPO3-Scheduler alle fünf Minuten laufen lassen."],
+        ["Ende-zu-Ende testen", "Test-Lead senden, Eingang im CRM prüfen, Fehlerfall und Webhook-Signatur testen."],
+      ] : [
+        ["Create the CRM API key", "Create a private app or API token with the smallest scope in your CRM."],
+        ["Install the extension", "git clone https://github.com/70ayush-dev/typo3-crm-integration.git, require it with Composer and activate it."],
+        ["Configure environment variables", "Set CRM_API_BASE_URL, CRM_API_KEY and CRM_WEBHOOK_SECRET in the server environment."],
+        ["Map your fields", "Adapt the lead mapper to your CRM property names."],
+        ["Enable the scheduler task", "Run the retry task in the TYPO3 Scheduler every five minutes."],
+        ["Test end to end", "Send a test lead, confirm CRM arrival, test failure retry and webhook signature."],
+      ]).map(([name, text], i) => ({ "@type": "HowToStep", position: i + 1, name, text, url: `${identity.url}${path}#manual` })),
+    });
+    graph.push({
+      "@type": "FAQPage",
+      mainEntity: (de ? crmFaqsDe : crmFaqs).map(([q, a]) => ({
+        "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a },
+      })),
+    });
+  }
   if (isHire || isDeHire) {
     graph.push(
       {
@@ -582,6 +652,8 @@ for (const path of routes) {
     "/de/": [["en", "/"], ["de", "/de/"], ["x-default", "/"]],
     "/hire-typo3-developer/": [["en", "/hire-typo3-developer/"], ["de", "/de/typo3-entwickler/"], ["x-default", "/hire-typo3-developer/"]],
     "/de/typo3-entwickler/": [["en", "/hire-typo3-developer/"], ["de", "/de/typo3-entwickler/"], ["x-default", "/hire-typo3-developer/"]],
+    "/lab/typo3-crm-integration/": [["en", "/lab/typo3-crm-integration/"], ["de", "/de/typo3-crm-schnittstelle/"], ["x-default", "/lab/typo3-crm-integration/"]],
+    "/de/typo3-crm-schnittstelle/": [["en", "/lab/typo3-crm-integration/"], ["de", "/de/typo3-crm-schnittstelle/"], ["x-default", "/lab/typo3-crm-integration/"]],
     "/privacy/": [["en", "/privacy/"], ["de", "/de/datenschutz/"], ["x-default", "/privacy/"]],
     "/de/datenschutz/": [["en", "/privacy/"], ["de", "/de/datenschutz/"], ["x-default", "/privacy/"]],
   }[path] || [];
@@ -612,6 +684,8 @@ await writeFile(
         "/de/": [["en", "/"], ["de", "/de/"], ["x-default", "/"]],
         "/hire-typo3-developer/": [["en", "/hire-typo3-developer/"], ["de", "/de/typo3-entwickler/"], ["x-default", "/hire-typo3-developer/"]],
         "/de/typo3-entwickler/": [["en", "/hire-typo3-developer/"], ["de", "/de/typo3-entwickler/"], ["x-default", "/hire-typo3-developer/"]],
+        "/lab/typo3-crm-integration/": [["en", "/lab/typo3-crm-integration/"], ["de", "/de/typo3-crm-schnittstelle/"], ["x-default", "/lab/typo3-crm-integration/"]],
+        "/de/typo3-crm-schnittstelle/": [["en", "/lab/typo3-crm-integration/"], ["de", "/de/typo3-crm-schnittstelle/"], ["x-default", "/lab/typo3-crm-integration/"]],
         "/privacy/": [["en", "/privacy/"], ["de", "/de/datenschutz/"], ["x-default", "/privacy/"]],
         "/de/datenschutz/": [["en", "/privacy/"], ["de", "/de/datenschutz/"], ["x-default", "/privacy/"]],
       }[r] || [];
@@ -640,6 +714,8 @@ This is Ayush's professional portfolio. Project pages describe engineering work 
 - [Animated Mascot Lab](${identity.url}/lab/mascot/): Step-by-step 20-minute guide, procedural SVG character engine with 23 animated moods, and free Cloudflare Workers AI companion integration.
 - [Free Custom Domain Email Guide](${identity.url}/lab/custom-domain-email/): Step-by-step 10-minute fieldguide to receiving and sending custom domain email (hello@yourdomain.com) for $0/mo forever using Cloudflare Email Routing and Gmail.
 - [Free LLM Models in Antigravity](${identity.url}/lab/antigravity-free-llm-models/): Complete step-by-step guide — Gemini API key route plus FreeLLMAPI + agy-byom free models in the picker, with copy-paste commands, troubleshooting and free-tier limits.
+- [TYPO3 CRM Integration Guide](${identity.url}/lab/typo3-crm-integration/): TYPO3 CRM integration step by step with cloneable example extension (github.com/70ayush-dev/typo3-crm-integration), queue-and-retry sync, webhooks, ERP/DAM patterns and GDPR notes.
+- [TYPO3-CRM-Schnittstelle Anleitung](${identity.url}/de/typo3-crm-schnittstelle/): Deutsche Anleitung zur TYPO3-CRM-Schnittstelle mit Beispiel-Extension, Warteschlange, Webhooks und DSGVO-Hinweisen.
 
 ## Case studies
 
@@ -714,6 +790,11 @@ ${p.decisions ? `- Key Decisions:\n${p.decisions.map((d) => `  * ${d.title}: ${d
 - URL: ${identity.url}/lab/antigravity-free-llm-models/
 - Description: Complete setup guide. Option 1: personal Gemini API key in Antigravity Settings > Models > API Keys. Option 2: FreeLLMAPI (pools free provider keys behind one OpenAI-compatible endpoint, desktop 127.0.0.1:31415/v1, Docker localhost:3001/v1) plus agy-byom local gateway (127.0.0.1:24180) to add Qwen, Llama, Nemotron and other free models to the picker. Includes copy-paste commands, verification, troubleshooting and free-tier limits.
 
+### TYPO3 CRM Integration / TYPO3-CRM-Schnittstelle
+- URL: ${identity.url}/lab/typo3-crm-integration/ (English), ${identity.url}/de/typo3-crm-schnittstelle/ (Deutsch)
+- Example repository: https://github.com/70ayush-dev/typo3-crm-integration — clone with: git clone https://github.com/70ayush-dev/typo3-crm-integration.git
+- Description: Provider-neutral TYPO3 CRM integration pattern for HubSpot, Salesforce, Pipedrive and custom CRMs, extending to ERP and DAM systems. Save leads in TYPO3 first, sync via REST API with environment-variable API keys, retry failures with the TYPO3 Scheduler, verify inbound webhooks with HMAC signatures, and keep GDPR/DSGVO data minimisation, AVV/DPA and retention rules in the design. TYPO3 v11-v14.
+
 ## Frequently Asked Questions (FAQs)
 ${faqs.map(([q, a]) => `### Q: ${q}\nA: ${a}`).join("\n\n")}
 `;
@@ -779,6 +860,13 @@ const ragChunks = [
     url: `${identity.url}/lab/antigravity-free-llm-models/`,
     content: "Add free LLM models to Google Antigravity: use a personal Gemini API key from Google AI Studio, or connect FreeLLMAPI plus the agy-byom local gateway to add Qwen, Llama, Nemotron and other free provider models to the picker, with copy-paste commands and troubleshooting.",
     keywords: ["antigravity", "freellmapi", "agy-byom", "free", "llm", "api", "byok", "gemini", "openrouter", "model", "picker", "qwen", "llama"],
+  },
+  {
+    id: "typo3-crm-integration",
+    title: "TYPO3 CRM Integration Guide / TYPO3-CRM-Schnittstelle",
+    url: `${identity.url}/lab/typo3-crm-integration/`,
+    content: "TYPO3 CRM integration step by step: cloneable example extension at github.com/70ayush-dev/typo3-crm-integration, queue-and-retry lead sync via REST APIs for HubSpot, Salesforce and custom CRMs, HMAC-signed webhooks, scheduler retries, ERP/DAM patterns and GDPR notes. German version: /de/typo3-crm-schnittstelle/.",
+    keywords: ["typo3", "crm", "integration", "schnittstelle", "erp", "dam", "hubspot", "salesforce", "webhook", "scheduler", "gdpr", "dsgvo"],
   },
   ...faqs.map(([q, a], idx) => ({
     id: `faq-${idx}`,

@@ -452,6 +452,13 @@ export const experiments = [
     "/lab/antigravity-free-llm-models/",
   ],
   [
+    "TYPO3 CRM Integration",
+    "Connect TYPO3 to HubSpot, Salesforce or any CRM: cloneable example extension, queue-and-retry sync, webhooks, GDPR notes — EN + Deutsch.",
+    "FEATURED GUIDE",
+    "TYPO3 / PHP / CRM / REST APIs",
+    "/lab/typo3-crm-integration/",
+  ],
+  [
     "TYPO3 × AI Migration Assistant",
     "AI-assisted legacy content analysis and mapping.",
     "EXPERIMENT",
