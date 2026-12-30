@@ -8,6 +8,8 @@ import {
   hireFaqsDe,
   crmFaqs,
   crmFaqsDe,
+  upgradeFaqs,
+  upgradeFaqsDe,
 } from "../.prerender/entry-server.js";
 const template = await readFile("dist/index.html", "utf8");
 const escape = (text) =>
@@ -31,6 +33,8 @@ const routes = [
   "/lab/antigravity-free-llm-models/",
   "/lab/typo3-crm-integration/",
   "/de/typo3-crm-schnittstelle/",
+  "/lab/typo3-upgrade-migration/",
+  "/de/typo3-update-migration/",
   ...projects.map((p) => `/work/${p.slug}/`),
   "/404.html",
 ];
@@ -100,6 +104,8 @@ for (const path of routes) {
   const isAntigravityGuide = path === "/lab/antigravity-free-llm-models/";
   const isCrmGuide = path === "/lab/typo3-crm-integration/";
   const isCrmGuideDe = path === "/de/typo3-crm-schnittstelle/";
+  const isUpgradeGuide = path === "/lab/typo3-upgrade-migration/";
+  const isUpgradeGuideDe = path === "/de/typo3-update-migration/";
   const isWorkHub = path === "/work/";
   const isLabHub = path === "/lab/";
   const isHire = path === "/hire-typo3-developer/";
@@ -121,6 +127,10 @@ for (const path of routes) {
         ? "TYPO3 CRM Integration Guide + Example Extension"
       : isCrmGuideDe
         ? "TYPO3-CRM-Schnittstelle: Anleitung + Beispiel-Extension"
+      : isUpgradeGuide
+        ? "TYPO3 Upgrade Guide: v11/v12 to v13/v14"
+      : isUpgradeGuideDe
+        ? "TYPO3 Update: Migration von v11/v12 auf v14"
       : isAntigravityGuide
         ? "Free LLM Models in Antigravity: Complete Setup Guide"
       : isEmailGuide
@@ -155,6 +165,10 @@ for (const path of routes) {
         ? "TYPO3 CRM integration step by step: cloneable example extension for HubSpot, Salesforce & custom CRMs, queue-and-retry sync, webhooks and GDPR notes."
       : isCrmGuideDe
         ? "TYPO3-CRM-Schnittstelle Schritt für Schritt: klonbare Beispiel-Extension für HubSpot, Salesforce & eigene CRMs, Warteschlange, Webhooks und DSGVO."
+      : isUpgradeGuide
+        ? "TYPO3 upgrade v11/v12 to v13/v14 LTS step by step: PHP requirements, Composer update, upgrade wizards, extension audit, testing and go-live checklist."
+      : isUpgradeGuideDe
+        ? "TYPO3 Update von v11/v12 auf v13/v14 LTS: PHP-Anforderungen, Composer-Update, Upgrade-Wizards, Extension-Audit, Tests und Go-live-Checkliste."
       : isAntigravityGuide
         ? "Add free LLM models to Google Antigravity step by step: Gemini API key route plus FreeLLMAPI + agy-byom setup with copy-paste commands and free-tier limits."
       : isEmailGuide
@@ -598,6 +612,59 @@ for (const path of routes) {
       })),
     });
   }
+  if (isUpgradeGuide || isUpgradeGuideDe) {
+    const de = isUpgradeGuideDe;
+    graph.push({
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: de ? "Start" : "Home", item: identity.url + (de ? "/de/" : "/") },
+        { "@type": "ListItem", position: 2, name: "Lab", item: identity.url + "/lab/" },
+        { "@type": "ListItem", position: 3, name: de ? "TYPO3 Update & Migration" : "TYPO3 Upgrade & Migration", item: identity.url + path },
+      ],
+    });
+    graph.push({
+      "@type": "TechArticle",
+      headline: title, description, url: identity.url + path,
+      author: { "@id": person["@id"] },
+      datePublished: "2026-12-30", dateModified: "2026-12-30",
+      inLanguage: de ? "de" : "en",
+      proficiencyLevel: "Intermediate",
+      dependencies: "TYPO3 v11-v14, PHP 8.2-8.5, Composer",
+      keywords: de ? "TYPO3 Update, TYPO3 Migration, TYPO3 Upgrade v11 v12 v13 v14, PHP, Composer, Upgrade Wizard" : "TYPO3 upgrade, TYPO3 migration, TYPO3 v11 v12 to v13 v14, PHP, Composer, upgrade wizards",
+    });
+    graph.push({
+      "@type": "HowTo",
+      name: de ? "TYPO3 von v11/v12 auf v13/v14 upgraden" : "How to upgrade TYPO3 from v11/v12 to v13/v14",
+      description, inLanguage: de ? "de" : "en",
+      tool: [
+        { "@type": "HowToTool", name: "TYPO3 v11-v14" },
+        { "@type": "HowToTool", name: "Composer" },
+        { "@type": "HowToTool", name: "Staging environment" },
+      ],
+      supply: [{ "@type": "HowToSupply", name: de ? "Datenbank- und Datei-Backup" : "Database and file backup" }],
+      step: (de ? [
+        ["Backup und Staging", "Vollständiges Backup ziehen und das Update auf einer Staging-Kopie proben."],
+        ["Extension-Audit", "Prüfen, welche Extensions die Zielversion unterstützen, z. B. mit composer why-not."],
+        ["PHP zuerst aktualisieren", "PHP auf 8.2 oder 8.3 anheben, die Überlappung von alter und neuer TYPO3-Version."],
+        ["TYPO3 per Composer updaten", "typo3/cms-*-Constraints auf das Ziel-LTS anheben und composer update ausführen."],
+        ["Wizards und Schema", "vendor/bin/typo3 upgrade:run und database:updateschema ausführen, Caches leeren."],
+        ["Testen und Go-live", "Frontend, Backend, Formulare und Scheduler testen, dann geprobte Schritte deployen."],
+      ] : [
+        ["Back up and stage", "Take a full backup and rehearse the upgrade on a staging copy."],
+        ["Audit extensions", "Check which extensions support the target version, e.g. with composer why-not."],
+        ["Update PHP first", "Move PHP to 8.2 or 8.3, the overlap between old and new TYPO3 versions."],
+        ["Update TYPO3 with Composer", "Raise typo3/cms-* constraints to the target LTS and run composer update."],
+        ["Wizards and schema", "Run vendor/bin/typo3 upgrade:run and database:updateschema, clear caches."],
+        ["Test and go live", "Test frontend, backend, forms and scheduler, then deploy the rehearsed steps."],
+      ]).map(([name, text], i) => ({ "@type": "HowToStep", position: i + 1, name, text, url: `${identity.url}${path}#manual` })),
+    });
+    graph.push({
+      "@type": "FAQPage",
+      mainEntity: (de ? upgradeFaqsDe : upgradeFaqs).map(([q, a]) => ({
+        "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a },
+      })),
+    });
+  }
   if (isHire || isDeHire) {
     graph.push(
       {
@@ -654,6 +721,8 @@ for (const path of routes) {
     "/de/typo3-entwickler/": [["en", "/hire-typo3-developer/"], ["de", "/de/typo3-entwickler/"], ["x-default", "/hire-typo3-developer/"]],
     "/lab/typo3-crm-integration/": [["en", "/lab/typo3-crm-integration/"], ["de", "/de/typo3-crm-schnittstelle/"], ["x-default", "/lab/typo3-crm-integration/"]],
     "/de/typo3-crm-schnittstelle/": [["en", "/lab/typo3-crm-integration/"], ["de", "/de/typo3-crm-schnittstelle/"], ["x-default", "/lab/typo3-crm-integration/"]],
+    "/lab/typo3-upgrade-migration/": [["en", "/lab/typo3-upgrade-migration/"], ["de", "/de/typo3-update-migration/"], ["x-default", "/lab/typo3-upgrade-migration/"]],
+    "/de/typo3-update-migration/": [["en", "/lab/typo3-upgrade-migration/"], ["de", "/de/typo3-update-migration/"], ["x-default", "/lab/typo3-upgrade-migration/"]],
     "/privacy/": [["en", "/privacy/"], ["de", "/de/datenschutz/"], ["x-default", "/privacy/"]],
     "/de/datenschutz/": [["en", "/privacy/"], ["de", "/de/datenschutz/"], ["x-default", "/privacy/"]],
   }[path] || [];
@@ -689,6 +758,10 @@ ${routes
         "/de/typo3-entwickler/": [["en", "/hire-typo3-developer/"], ["de", "/de/typo3-entwickler/"], ["x-default", "/hire-typo3-developer/"]],
         "/lab/typo3-crm-integration/": [["en", "/lab/typo3-crm-integration/"], ["de", "/de/typo3-crm-schnittstelle/"], ["x-default", "/lab/typo3-crm-integration/"]],
         "/de/typo3-crm-schnittstelle/": [["en", "/lab/typo3-crm-integration/"], ["de", "/de/typo3-crm-schnittstelle/"], ["x-default", "/lab/typo3-crm-integration/"]],
+        "/lab/typo3-upgrade-migration/": [["en", "/lab/typo3-upgrade-migration/"], ["de", "/de/typo3-update-migration/"], ["x-default", "/lab/typo3-upgrade-migration/"]],
+        "/de/typo3-update-migration/": [["en", "/lab/typo3-upgrade-migration/"], ["de", "/de/typo3-update-migration/"], ["x-default", "/lab/typo3-upgrade-migration/"]],
+    "/lab/typo3-upgrade-migration/": [["en", "/lab/typo3-upgrade-migration/"], ["de", "/de/typo3-update-migration/"], ["x-default", "/lab/typo3-upgrade-migration/"]],
+    "/de/typo3-update-migration/": [["en", "/lab/typo3-upgrade-migration/"], ["de", "/de/typo3-update-migration/"], ["x-default", "/lab/typo3-upgrade-migration/"]],
         "/privacy/": [["en", "/privacy/"], ["de", "/de/datenschutz/"], ["x-default", "/privacy/"]],
         "/de/datenschutz/": [["en", "/privacy/"], ["de", "/de/datenschutz/"], ["x-default", "/privacy/"]],
       }[r] || [];
@@ -721,6 +794,8 @@ This is Ayush's professional portfolio. Project pages describe engineering work 
 - [Free LLM Models in Antigravity](${identity.url}/lab/antigravity-free-llm-models/): Complete step-by-step guide — Gemini API key route plus FreeLLMAPI + agy-byom free models in the picker, with copy-paste commands, troubleshooting and free-tier limits.
 - [TYPO3 CRM Integration Guide](${identity.url}/lab/typo3-crm-integration/): TYPO3 CRM integration step by step with cloneable example extension (github.com/70ayush-dev/typo3-crm-integration), queue-and-retry sync, webhooks, ERP/DAM patterns and GDPR notes.
 - [TYPO3-CRM-Schnittstelle Anleitung](${identity.url}/de/typo3-crm-schnittstelle/): Deutsche Anleitung zur TYPO3-CRM-Schnittstelle mit Beispiel-Extension, Warteschlange, Webhooks und DSGVO-Hinweisen.
+- [TYPO3 Upgrade & Migration Guide](${identity.url}/lab/typo3-upgrade-migration/): TYPO3 upgrade from v11/v12 to v13/v14 LTS step by step — PHP 8.2-8.5 requirements, extension audit, Composer update, upgrade wizards, testing and go-live.
+- [TYPO3 Update & Migration Anleitung](${identity.url}/de/typo3-update-migration/): Deutsche Anleitung zum TYPO3-Update von v11/v12 auf v13/v14 LTS mit PHP-Anforderungen, Extension-Audit, Composer und Upgrade-Wizards.
 
 ## Case studies
 
@@ -800,6 +875,10 @@ ${p.decisions ? `- Key Decisions:\n${p.decisions.map((d) => `  * ${d.title}: ${d
 - Example repository: https://github.com/70ayush-dev/typo3-crm-integration — clone with: git clone https://github.com/70ayush-dev/typo3-crm-integration.git
 - Description: Provider-neutral TYPO3 CRM integration pattern for HubSpot, Salesforce, Pipedrive and custom CRMs, extending to ERP and DAM systems. Save leads in TYPO3 first, sync via REST API with environment-variable API keys, retry failures with the TYPO3 Scheduler, verify inbound webhooks with HMAC signatures, and keep GDPR/DSGVO data minimisation, AVV/DPA and retention rules in the design. TYPO3 v11-v14.
 
+### TYPO3 Upgrade & Migration / TYPO3 Update & Migration
+- URL: ${identity.url}/lab/typo3-upgrade-migration/ (English), ${identity.url}/de/typo3-update-migration/ (Deutsch)
+- Description: TYPO3 upgrade from v11/v12 to v13/v14 LTS: PHP 8.2-8.5 and database requirements, PHP-first overlap strategy, extension and deprecation audit with composer why-not, staged Composer update, upgrade wizards, database schema compare, editor testing and go-live checklist with rollback.
+
 ## Frequently Asked Questions (FAQs)
 ${faqs.map(([q, a]) => `### Q: ${q}\nA: ${a}`).join("\n\n")}
 `;
@@ -872,6 +951,13 @@ const ragChunks = [
     url: `${identity.url}/lab/typo3-crm-integration/`,
     content: "TYPO3 CRM integration step by step: cloneable example extension at github.com/70ayush-dev/typo3-crm-integration, queue-and-retry lead sync via REST APIs for HubSpot, Salesforce and custom CRMs, HMAC-signed webhooks, scheduler retries, ERP/DAM patterns and GDPR notes. German version: /de/typo3-crm-schnittstelle/.",
     keywords: ["typo3", "crm", "integration", "schnittstelle", "erp", "dam", "hubspot", "salesforce", "webhook", "scheduler", "gdpr", "dsgvo"],
+  },
+  {
+    id: "typo3-upgrade-migration",
+    title: "TYPO3 Upgrade & Migration Guide / TYPO3 Update & Migration",
+    url: `${identity.url}/lab/typo3-upgrade-migration/`,
+    content: "TYPO3 upgrade from v11/v12 to v13/v14 LTS step by step: PHP 8.2-8.5 requirements, PHP-first overlap, extension audit with composer why-not, staged Composer update, upgrade wizards, database schema update, testing and go-live checklist. German version: /de/typo3-update-migration/.",
+    keywords: ["typo3", "upgrade", "migration", "update", "v11", "v12", "v13", "v14", "php", "composer", "wizard"],
   },
   ...faqs.map(([q, a], idx) => ({
     id: `faq-${idx}`,

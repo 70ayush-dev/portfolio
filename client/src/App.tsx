@@ -4,6 +4,7 @@ import MascotGuide from "./pages/mascot-guide";
 import CloudflareEmailGuide from "./pages/cloudflare-email-guide";
 import AntigravityFreeLlmGuide from "./pages/antigravity-free-llm-guide";
 import { Typo3CrmGuideEn, Typo3CrmGuideDe } from "./pages/typo3-crm-guide";
+import { Typo3UpgradeGuideEn, Typo3UpgradeGuideDe } from "./pages/typo3-upgrade-guide";
 import NotFound from "./pages/not-found";
 import { WorkHub, LabHub } from "./pages/hubs";
 import HirePage from "./pages/hire";
@@ -30,6 +31,8 @@ function Page({ path = "/" }: { path?: string }) {
     return <AntigravityFreeLlmGuide />;
   if (normalized === "/lab/typo3-crm-integration") return <Typo3CrmGuideEn />;
   if (normalized === "/de/typo3-crm-schnittstelle") return <Typo3CrmGuideDe />;
+  if (normalized === "/lab/typo3-upgrade-migration") return <Typo3UpgradeGuideEn />;
+  if (normalized === "/de/typo3-update-migration") return <Typo3UpgradeGuideDe />;
   if (
     normalized === "/lab/custom-domain-email" ||
     normalized === "/lab/free-domain-email" ||

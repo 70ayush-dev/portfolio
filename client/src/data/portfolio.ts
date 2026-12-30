@@ -459,6 +459,13 @@ export const experiments = [
     "/lab/typo3-crm-integration/",
   ],
   [
+    "TYPO3 Upgrade & Migration",
+    "Upgrade TYPO3 v11/v12 to v13/v14 LTS: PHP requirements, extension audit, Composer update, upgrade wizards, testing and go-live — EN + Deutsch.",
+    "FEATURED GUIDE",
+    "TYPO3 / PHP / Composer / Migration",
+    "/lab/typo3-upgrade-migration/",
+  ],
+  [
     "TYPO3 × AI Migration Assistant",
     "AI-assisted legacy content analysis and mapping.",
     "EXPERIMENT",
