@@ -10,6 +10,12 @@ import {
   crmFaqsDe,
   upgradeFaqs,
   upgradeFaqsDe,
+  schemaFaqs,
+  schemaFaqsDe,
+  seoFaqs,
+  seoFaqsDe,
+  searchFaqs,
+  searchFaqsDe,
 } from "../.prerender/entry-server.js";
 const template = await readFile("dist/index.html", "utf8");
 const escape = (text) =>
@@ -35,6 +41,12 @@ const routes = [
   "/de/typo3-crm-schnittstelle/",
   "/lab/typo3-upgrade-migration/",
   "/de/typo3-update-migration/",
+  "/lab/typo3-schema-json-ld/",
+  "/de/typo3-schema-json-ld/",
+  "/lab/typo3-seo-aeo-geo/",
+  "/de/typo3-seo-aeo-geo/",
+  "/lab/typo3-search-console-indexnow/",
+  "/de/typo3-search-console-indexnow/",
   ...projects.map((p) => `/work/${p.slug}/`),
   "/404.html",
 ];
@@ -106,6 +118,14 @@ for (const path of routes) {
   const isCrmGuideDe = path === "/de/typo3-crm-schnittstelle/";
   const isUpgradeGuide = path === "/lab/typo3-upgrade-migration/";
   const isUpgradeGuideDe = path === "/de/typo3-update-migration/";
+  const series = {
+    "/lab/typo3-schema-json-ld/": { de:false, title:"TYPO3 Schema JSON-LD Guide with EXT:schema", desc:"TYPO3 schema JSON-LD step by step with EXT:schema (brotkrueml/schema): Organization, Article, FAQ and Breadcrumb structured data, testing and common mistakes.", crumb:"TYPO3 Schema JSON-LD", kw:"TYPO3 schema, TYPO3 JSON-LD, EXT:schema, brotkrueml/schema, structured data, schema.org", how:"How to add schema JSON-LD to TYPO3", faqs:schemaFaqs, steps:[["Install EXT:schema","composer req brotkrueml/schema and activate the extension."],["Add core types","Organization, WebSite and BreadcrumbList first, then Article or FAQ where real."],["Source values from fields","Use the same fields editors maintain so markup matches visible content."],["Validate","Check Admin Panel output, Rich Results Test and Schema Markup Validator."]] },
+    "/de/typo3-schema-json-ld/": { de:true, title:"TYPO3 Schema JSON-LD Anleitung mit EXT:schema", desc:"TYPO3 Schema JSON-LD Schritt für Schritt mit EXT:schema (brotkrueml/schema): Organization, Article, FAQ und Breadcrumb, Testen und typische Fehler vermeiden.", crumb:"TYPO3 Schema JSON-LD", kw:"TYPO3 Schema, TYPO3 JSON-LD, EXT:schema, brotkrueml/schema, strukturierte Daten, schema.org", how:"Schema JSON-LD zu TYPO3 hinzufügen", faqs:schemaFaqsDe, steps:[["EXT:schema installieren","composer req brotkrueml/schema und Extension aktivieren."],["Kerntypen ergänzen","Zuerst Organization, WebSite und BreadcrumbList, dann Article oder FAQ wo echt."],["Werte aus Feldern","Dieselben Felder nutzen, die Redakteure pflegen."],["Validieren","Admin Panel, Rich Results Test und Schema Markup Validator prüfen."]] },
+    "/lab/typo3-seo-aeo-geo/": { de:false, title:"TYPO3 SEO, AEO & GEO Guide: Rank and Get Cited", desc:"TYPO3 SEO, AEO and GEO step by step: EXT:seo, sitemap, hreflang, canonicals, structured data, llms.txt and content that search and AI engines can cite.", crumb:"TYPO3 SEO, AEO & GEO", kw:"TYPO3 SEO, TYPO3 AEO, TYPO3 GEO, EXT:seo, sitemap, hreflang, llms.txt", how:"How to optimise TYPO3 for SEO, AEO and GEO", faqs:seoFaqs, steps:[["Install EXT:seo","composer require typo3/cms-seo and include the sitemap site set."],["Verify technical base","Canonicals, hreflang, sitemap, robots and internal links on the live site."],["Add structured data","EXT:schema for Organization, Article, FAQ and Breadcrumb markup."],["Make content citable","Direct answers, question headings, FAQ blocks and llms.txt."]] },
+    "/de/typo3-seo-aeo-geo/": { de:true, title:"TYPO3 SEO, AEO & GEO Anleitung für Sichtbarkeit", desc:"TYPO3 SEO, AEO und GEO Schritt für Schritt: EXT:seo, Sitemap, hreflang, Canonicals, strukturierte Daten, llms.txt und Inhalte, die KI-Systeme zitieren.", crumb:"TYPO3 SEO, AEO & GEO", kw:"TYPO3 SEO, TYPO3 AEO, TYPO3 GEO, EXT:seo, Sitemap, hreflang, llms.txt", how:"TYPO3 für SEO, AEO und GEO optimieren", faqs:seoFaqsDe, steps:[["EXT:seo installieren","composer require typo3/cms-seo und Sitemap-Site-Set einbinden."],["Technische Basis prüfen","Canonicals, hreflang, Sitemap, Robots und interne Links live prüfen."],["Strukturierte Daten ergänzen","EXT:schema für Organization, Article, FAQ und Breadcrumb."],["Inhalte zitierfähig machen","Direkte Antworten, Fragen-Überschriften, FAQ-Blöcke und llms.txt."]] },
+    "/lab/typo3-search-console-indexnow/": { de:false, title:"TYPO3 Search Console, Bing, Yandex & IndexNow", desc:"Connect TYPO3 to Google Search Console, Bing and Yandex Webmaster, IndexNow and Google Analytics: sitemap submission, verification, consent and monitoring.", crumb:"TYPO3 Search Console & IndexNow", kw:"TYPO3 Search Console, Bing Webmaster, Yandex Webmaster, IndexNow, Google Analytics, sitemap", how:"How to connect TYPO3 to search tools and IndexNow", faqs:searchFaqs, steps:[["Verify and submit sitemap","Google Search Console Sitemaps report with /sitemap.xml."],["Add Bing and Yandex","Import from Search Console or verify, submit the same sitemap."],["Set up IndexNow","Host the key file and ping changed URLs on publish."],["Analytics with consent","Load Google Analytics only after consent, verify realtime."]] },
+    "/de/typo3-search-console-indexnow/": { de:true, title:"TYPO3 Search Console, Bing, Yandex & IndexNow", desc:"TYPO3 mit Google Search Console, Bing und Yandex Webmaster, IndexNow und Google Analytics verbinden: Sitemap einreichen, Verifizierung, Consent und Monitoring.", crumb:"TYPO3 Search Console & IndexNow", kw:"TYPO3 Search Console, Bing Webmaster, Yandex Webmaster, IndexNow, Google Analytics, Sitemap", how:"TYPO3 mit Suchwerkzeugen und IndexNow verbinden", faqs:searchFaqsDe, steps:[["Verifizieren und Sitemap einreichen","Google Search Console Sitemaps-Bericht mit /sitemap.xml."],["Bing und Yandex ergänzen","Aus Search Console importieren oder verifizieren, gleiche Sitemap einreichen."],["IndexNow einrichten","Key-Datei hosten und geänderte URLs beim Veröffentlichen melden."],["Analytics mit Consent","Google Analytics erst nach Einwilligung laden, Echtzeit prüfen."]] },
+  }[path];
   const isWorkHub = path === "/work/";
   const isLabHub = path === "/lab/";
   const isHire = path === "/hire-typo3-developer/";
@@ -115,7 +135,7 @@ for (const path of routes) {
   const isDatenschutz = path === "/de/datenschutz/";
   const isImpressum = path === "/impressum/";
   const isGerman = path.startsWith("/de/") || path === "/impressum/";
-  const title = project
+  const title = series ? series.title : project
     ? `${project.title} — Ayush Singh`
     : isWorkHub
       ? "Selected Work — Ayush Singh, Web Platform Engineer"
@@ -150,7 +170,7 @@ for (const path of routes) {
                   : path === "/404.html"
           ? "Page not found — Ayush404"
           : "Ayush Singh — TYPO3 & PHP Developer in India";
-  const description =
+  const description = series ? series.desc :
     project?.seoDescription ||
     project?.description ||
     (isWorkHub
@@ -665,6 +685,17 @@ for (const path of routes) {
       })),
     });
   }
+  if (series) {
+    graph.push({ "@type":"BreadcrumbList", itemListElement:[
+      { "@type":"ListItem", position:1, name: series.de ? "Start" : "Home", item: identity.url + (series.de ? "/de/" : "/") },
+      { "@type":"ListItem", position:2, name:"Lab", item: identity.url + "/lab/" },
+      { "@type":"ListItem", position:3, name: series.crumb, item: identity.url + path } ] });
+    graph.push({ "@type":"TechArticle", headline:title, description, url:identity.url+path, author:{ "@id":person["@id"] }, datePublished:"2026-12-30", dateModified:"2026-12-30", inLanguage: series.de ? "de" : "en", proficiencyLevel:"Intermediate", dependencies:"TYPO3 v11-v14, PHP, Composer", keywords: series.kw });
+    graph.push({ "@type":"HowTo", name: series.how, description, inLanguage: series.de ? "de" : "en",
+      tool:[{ "@type":"HowToTool", name:"TYPO3 v11-v14" },{ "@type":"HowToTool", name:"Composer" }],
+      step: series.steps.map(([name,text],i)=>({ "@type":"HowToStep", position:i+1, name, text, url:`${identity.url}${path}#manual` })) });
+    graph.push({ "@type":"FAQPage", mainEntity: series.faqs.map(([q,a])=>({ "@type":"Question", name:q, acceptedAnswer:{ "@type":"Answer", text:a } })) });
+  }
   if (isHire || isDeHire) {
     graph.push(
       {
@@ -723,6 +754,12 @@ for (const path of routes) {
     "/de/typo3-crm-schnittstelle/": [["en", "/lab/typo3-crm-integration/"], ["de", "/de/typo3-crm-schnittstelle/"], ["x-default", "/lab/typo3-crm-integration/"]],
     "/lab/typo3-upgrade-migration/": [["en", "/lab/typo3-upgrade-migration/"], ["de", "/de/typo3-update-migration/"], ["x-default", "/lab/typo3-upgrade-migration/"]],
     "/de/typo3-update-migration/": [["en", "/lab/typo3-upgrade-migration/"], ["de", "/de/typo3-update-migration/"], ["x-default", "/lab/typo3-upgrade-migration/"]],
+    "/lab/typo3-schema-json-ld/": [["en", "/lab/typo3-schema-json-ld/"], ["de", "/de/typo3-schema-json-ld/"], ["x-default", "/lab/typo3-schema-json-ld/"]],
+    "/de/typo3-schema-json-ld/": [["en", "/lab/typo3-schema-json-ld/"], ["de", "/de/typo3-schema-json-ld/"], ["x-default", "/lab/typo3-schema-json-ld/"]],
+    "/lab/typo3-seo-aeo-geo/": [["en", "/lab/typo3-seo-aeo-geo/"], ["de", "/de/typo3-seo-aeo-geo/"], ["x-default", "/lab/typo3-seo-aeo-geo/"]],
+    "/de/typo3-seo-aeo-geo/": [["en", "/lab/typo3-seo-aeo-geo/"], ["de", "/de/typo3-seo-aeo-geo/"], ["x-default", "/lab/typo3-seo-aeo-geo/"]],
+    "/lab/typo3-search-console-indexnow/": [["en", "/lab/typo3-search-console-indexnow/"], ["de", "/de/typo3-search-console-indexnow/"], ["x-default", "/lab/typo3-search-console-indexnow/"]],
+    "/de/typo3-search-console-indexnow/": [["en", "/lab/typo3-search-console-indexnow/"], ["de", "/de/typo3-search-console-indexnow/"], ["x-default", "/lab/typo3-search-console-indexnow/"]],
     "/privacy/": [["en", "/privacy/"], ["de", "/de/datenschutz/"], ["x-default", "/privacy/"]],
     "/de/datenschutz/": [["en", "/privacy/"], ["de", "/de/datenschutz/"], ["x-default", "/privacy/"]],
   }[path] || [];
@@ -760,8 +797,26 @@ ${routes
         "/de/typo3-crm-schnittstelle/": [["en", "/lab/typo3-crm-integration/"], ["de", "/de/typo3-crm-schnittstelle/"], ["x-default", "/lab/typo3-crm-integration/"]],
         "/lab/typo3-upgrade-migration/": [["en", "/lab/typo3-upgrade-migration/"], ["de", "/de/typo3-update-migration/"], ["x-default", "/lab/typo3-upgrade-migration/"]],
         "/de/typo3-update-migration/": [["en", "/lab/typo3-upgrade-migration/"], ["de", "/de/typo3-update-migration/"], ["x-default", "/lab/typo3-upgrade-migration/"]],
+        "/lab/typo3-schema-json-ld/": [["en", "/lab/typo3-schema-json-ld/"], ["de", "/de/typo3-schema-json-ld/"], ["x-default", "/lab/typo3-schema-json-ld/"]],
+        "/de/typo3-schema-json-ld/": [["en", "/lab/typo3-schema-json-ld/"], ["de", "/de/typo3-schema-json-ld/"], ["x-default", "/lab/typo3-schema-json-ld/"]],
+        "/lab/typo3-seo-aeo-geo/": [["en", "/lab/typo3-seo-aeo-geo/"], ["de", "/de/typo3-seo-aeo-geo/"], ["x-default", "/lab/typo3-seo-aeo-geo/"]],
+        "/de/typo3-seo-aeo-geo/": [["en", "/lab/typo3-seo-aeo-geo/"], ["de", "/de/typo3-seo-aeo-geo/"], ["x-default", "/lab/typo3-seo-aeo-geo/"]],
+        "/lab/typo3-search-console-indexnow/": [["en", "/lab/typo3-search-console-indexnow/"], ["de", "/de/typo3-search-console-indexnow/"], ["x-default", "/lab/typo3-search-console-indexnow/"]],
+        "/de/typo3-search-console-indexnow/": [["en", "/lab/typo3-search-console-indexnow/"], ["de", "/de/typo3-search-console-indexnow/"], ["x-default", "/lab/typo3-search-console-indexnow/"]],
+    "/lab/typo3-schema-json-ld/": [["en", "/lab/typo3-schema-json-ld/"], ["de", "/de/typo3-schema-json-ld/"], ["x-default", "/lab/typo3-schema-json-ld/"]],
+    "/de/typo3-schema-json-ld/": [["en", "/lab/typo3-schema-json-ld/"], ["de", "/de/typo3-schema-json-ld/"], ["x-default", "/lab/typo3-schema-json-ld/"]],
+    "/lab/typo3-seo-aeo-geo/": [["en", "/lab/typo3-seo-aeo-geo/"], ["de", "/de/typo3-seo-aeo-geo/"], ["x-default", "/lab/typo3-seo-aeo-geo/"]],
+    "/de/typo3-seo-aeo-geo/": [["en", "/lab/typo3-seo-aeo-geo/"], ["de", "/de/typo3-seo-aeo-geo/"], ["x-default", "/lab/typo3-seo-aeo-geo/"]],
+    "/lab/typo3-search-console-indexnow/": [["en", "/lab/typo3-search-console-indexnow/"], ["de", "/de/typo3-search-console-indexnow/"], ["x-default", "/lab/typo3-search-console-indexnow/"]],
+    "/de/typo3-search-console-indexnow/": [["en", "/lab/typo3-search-console-indexnow/"], ["de", "/de/typo3-search-console-indexnow/"], ["x-default", "/lab/typo3-search-console-indexnow/"]],
     "/lab/typo3-upgrade-migration/": [["en", "/lab/typo3-upgrade-migration/"], ["de", "/de/typo3-update-migration/"], ["x-default", "/lab/typo3-upgrade-migration/"]],
     "/de/typo3-update-migration/": [["en", "/lab/typo3-upgrade-migration/"], ["de", "/de/typo3-update-migration/"], ["x-default", "/lab/typo3-upgrade-migration/"]],
+    "/lab/typo3-schema-json-ld/": [["en", "/lab/typo3-schema-json-ld/"], ["de", "/de/typo3-schema-json-ld/"], ["x-default", "/lab/typo3-schema-json-ld/"]],
+    "/de/typo3-schema-json-ld/": [["en", "/lab/typo3-schema-json-ld/"], ["de", "/de/typo3-schema-json-ld/"], ["x-default", "/lab/typo3-schema-json-ld/"]],
+    "/lab/typo3-seo-aeo-geo/": [["en", "/lab/typo3-seo-aeo-geo/"], ["de", "/de/typo3-seo-aeo-geo/"], ["x-default", "/lab/typo3-seo-aeo-geo/"]],
+    "/de/typo3-seo-aeo-geo/": [["en", "/lab/typo3-seo-aeo-geo/"], ["de", "/de/typo3-seo-aeo-geo/"], ["x-default", "/lab/typo3-seo-aeo-geo/"]],
+    "/lab/typo3-search-console-indexnow/": [["en", "/lab/typo3-search-console-indexnow/"], ["de", "/de/typo3-search-console-indexnow/"], ["x-default", "/lab/typo3-search-console-indexnow/"]],
+    "/de/typo3-search-console-indexnow/": [["en", "/lab/typo3-search-console-indexnow/"], ["de", "/de/typo3-search-console-indexnow/"], ["x-default", "/lab/typo3-search-console-indexnow/"]],
         "/privacy/": [["en", "/privacy/"], ["de", "/de/datenschutz/"], ["x-default", "/privacy/"]],
         "/de/datenschutz/": [["en", "/privacy/"], ["de", "/de/datenschutz/"], ["x-default", "/privacy/"]],
       }[r] || [];
@@ -796,6 +851,9 @@ This is Ayush's professional portfolio. Project pages describe engineering work 
 - [TYPO3-CRM-Schnittstelle Anleitung](${identity.url}/de/typo3-crm-schnittstelle/): Deutsche Anleitung zur TYPO3-CRM-Schnittstelle mit Beispiel-Extension, Warteschlange, Webhooks und DSGVO-Hinweisen.
 - [TYPO3 Upgrade & Migration Guide](${identity.url}/lab/typo3-upgrade-migration/): TYPO3 upgrade from v11/v12 to v13/v14 LTS step by step — PHP 8.2-8.5 requirements, extension audit, Composer update, upgrade wizards, testing and go-live.
 - [TYPO3 Update & Migration Anleitung](${identity.url}/de/typo3-update-migration/): Deutsche Anleitung zum TYPO3-Update von v11/v12 auf v13/v14 LTS mit PHP-Anforderungen, Extension-Audit, Composer und Upgrade-Wizards.
+- [TYPO3 Schema JSON-LD Guide](${identity.url}/lab/typo3-schema-json-ld/): Structured data with EXT:schema (brotkrueml/schema), Organization/Article/FAQ/Breadcrumb, validation. German: /de/typo3-schema-json-ld/.
+- [TYPO3 SEO, AEO & GEO Guide](${identity.url}/lab/typo3-seo-aeo-geo/): EXT:seo, sitemap, hreflang, canonicals, structured data, llms.txt, citable content. German: /de/typo3-seo-aeo-geo/.
+- [TYPO3 Search Console, Bing, Yandex & IndexNow](${identity.url}/lab/typo3-search-console-indexnow/): Sitemap submission, verification, IndexNow pings, consent-first Google Analytics. German: /de/typo3-search-console-indexnow/.
 
 ## Case studies
 
@@ -879,6 +937,12 @@ ${p.decisions ? `- Key Decisions:\n${p.decisions.map((d) => `  * ${d.title}: ${d
 - URL: ${identity.url}/lab/typo3-upgrade-migration/ (English), ${identity.url}/de/typo3-update-migration/ (Deutsch)
 - Description: TYPO3 upgrade from v11/v12 to v13/v14 LTS: PHP 8.2-8.5 and database requirements, PHP-first overlap strategy, extension and deprecation audit with composer why-not, staged Composer update, upgrade wizards, database schema compare, editor testing and go-live checklist with rollback.
 
+### TYPO3 Schema / SEO AEO GEO / Search Tools Series
+- Schema JSON-LD: ${identity.url}/lab/typo3-schema-json-ld/ (EN), ${identity.url}/de/typo3-schema-json-ld/ (DE) — EXT:schema brotkrueml/schema, Organization/Article/FAQ/Breadcrumb, Rich Results validation.
+- SEO, AEO & GEO: ${identity.url}/lab/typo3-seo-aeo-geo/ (EN), ${identity.url}/de/typo3-seo-aeo-geo/ (DE) — EXT:seo, cs_seo, sitemap, hreflang, canonicals, llms.txt, citable content.
+- Search Console, Bing, Yandex, IndexNow, Analytics: ${identity.url}/lab/typo3-search-console-indexnow/ (EN), ${identity.url}/de/typo3-search-console-indexnow/ (DE) — verification, sitemap submission, IndexNow key file and pings, consent-first GA.
+- Upgrade tools: Extension Scanner (built in), TYPO3 Rector ssch/typo3-rector for PHP, TYPO3 Fractor a9f/typo3-fractor for TypoScript/Fluid/YAML — existing maintained tools, dry-run and review, never on production.
+
 ## Frequently Asked Questions (FAQs)
 ${faqs.map(([q, a]) => `### Q: ${q}\nA: ${a}`).join("\n\n")}
 `;
@@ -959,6 +1023,9 @@ const ragChunks = [
     content: "TYPO3 upgrade from v11/v12 to v13/v14 LTS step by step: PHP 8.2-8.5 requirements, PHP-first overlap, extension audit with composer why-not, staged Composer update, upgrade wizards, database schema update, testing and go-live checklist. German version: /de/typo3-update-migration/.",
     keywords: ["typo3", "upgrade", "migration", "update", "v11", "v12", "v13", "v14", "php", "composer", "wizard"],
   },
+  { id:"typo3-schema-json-ld", title:"TYPO3 Schema JSON-LD Guide", url:`${identity.url}/lab/typo3-schema-json-ld/`, content:"TYPO3 structured data with EXT:schema (brotkrueml/schema): Organization, WebSite, BreadcrumbList, Article, FAQPage JSON-LD, Admin Panel and Rich Results validation, rating markup caution. German: /de/typo3-schema-json-ld/.", keywords:["typo3","schema","json-ld","structured","data","ext:schema","faq"] },
+  { id:"typo3-seo-aeo-geo", title:"TYPO3 SEO, AEO & GEO Guide", url:`${identity.url}/lab/typo3-seo-aeo-geo/`, content:"TYPO3 SEO AEO GEO: core EXT:seo fields, canonical, hreflang, XML sitemap, cs_seo editor tools, EXT:schema structured data, llms.txt and citable content for search and AI engines. German: /de/typo3-seo-aeo-geo/.", keywords:["typo3","seo","aeo","geo","sitemap","hreflang","llms"] },
+  { id:"typo3-search-console-indexnow", title:"TYPO3 Search Console, Bing, Yandex & IndexNow", url:`${identity.url}/lab/typo3-search-console-indexnow/`, content:"Connect TYPO3 to Google Search Console, Bing Webmaster, Yandex Webmaster, IndexNow key file and URL pings, and consent-first Google Analytics. German: /de/typo3-search-console-indexnow/.", keywords:["typo3","search","console","bing","yandex","indexnow","analytics"] },
   ...faqs.map(([q, a], idx) => ({
     id: `faq-${idx}`,
     title: q,

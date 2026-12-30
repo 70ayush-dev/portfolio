@@ -162,6 +162,14 @@ export function Typo3UpgradeGuideEn() {
       <div className="blog-callout"><ShieldCheck size={16} /> <strong>Rule of thumb:</strong> if an extension has no release for your target TYPO3 version, decide early — replace it, fork and patch it, or choose the lower LTS target. Discovering this mid-upgrade is what turns a planned migration into an emergency.</div>
     </section>
 
+    <section className="section guide-section" id="tools">
+      <div className="guide-step-tag">02B / EXISTING TOOLS</div>
+      <BitsText as="h2">Use existing tools, do not build your own.</BitsText>
+      <p className="guide-body">A TYPO3 upgrade already has maintained tooling for every layer — use it instead of writing custom migration scripts. <strong>Extension Scanner</strong> (built into TYPO3, System → Upgrade → Scan Extension Files) statically flags removed or deprecated core API usage in your extensions, with links to the matching changelog; treat it as a finder, not proof, because static analysis has false positives and negatives. <strong>TYPO3 Rector</strong> (Composer package ssch/typo3-rector) automatically refactors PHP code for newer TYPO3 and PHP versions, with rules for TYPO3 10 to 14 in current releases. <strong>TYPO3 Fractor</strong> (a9f/typo3-fractor) does the same for non-PHP files: TypoScript, Fluid templates, FlexForms, YAML and XLIFF. Run both only in a development checkout under version control, dry-run first, review every diff and test before anything reaches production — that warning is in both projects' own documentation.</p>
+      <CodeBlock title="Install the upgrade tools (dev only)" code={"# PHP refactoring\ncomposer require --dev ssch/typo3-rector\n\n# TypoScript / Fluid / YAML / FlexForm refactoring\ncomposer require --dev a9f/typo3-fractor\n\n# Dry-run first, review the diff, then apply\nvendor/bin/rector process --dry-run\nvendor/bin/fractor process --dry-run"} />
+      <p className="guide-body">Order that works: Extension Scanner to find the problems, Rector and Fractor to fix the mechanical ones, upgrade wizards for data and configuration, then manual review and testing for everything the tools cannot decide. More in this series: <a className="text-link" href="/lab/typo3-schema-json-ld/">TYPO3 schema JSON-LD</a>, <a className="text-link" href="/lab/typo3-seo-aeo-geo/">TYPO3 SEO, AEO &amp; GEO</a> and <a className="text-link" href="/lab/typo3-search-console-indexnow/">Search Console, Bing, Yandex &amp; IndexNow</a>.</p>
+    </section>
+
     <section className="section guide-section" id="manual">
       <div className="guide-step-tag">03 / MANUAL UPGRADE</div>
       <BitsText as="h2">The upgrade, step by step.</BitsText>
@@ -254,6 +262,14 @@ export function Typo3UpgradeGuideDe() {
       <p className="guide-body">Die meisten Upgrade-Schmerzen sind sichtbar, bevor Sie etwas ändern: Extensions ohne Release für die Zielversion, eigener Code mit entfernten Core-APIs und Templates mit geänderten ViewHelpern. Listen Sie alles auf, prüfen Sie jede Extension gegen die Zielversion und lassen Sie Composer sagen, was das Update blockiert.</p>
       <CodeBlock title="Audit-Befehle" code={CODE.audit} />
       <div className="blog-callout"><ShieldCheck size={16} /> <strong>Faustregel:</strong> Hat eine Extension kein Release für Ihre Zielversion, entscheiden Sie früh — ersetzen, forken und patchen oder das niedrigere LTS-Ziel wählen. Das mitten im Upgrade zu entdecken, macht aus einer geplanten Migration einen Notfall.</div>
+    </section>
+
+    <section className="section guide-section" id="tools">
+      <div className="guide-step-tag">02B / VORHANDENE WERKZEUGE</div>
+      <BitsText as="h2">Vorhandene Werkzeuge nutzen, keine eigenen bauen.</BitsText>
+      <p className="guide-body">Für ein TYPO3-Update gibt es bereits gepflegte Werkzeuge für jede Ebene — nutzen Sie sie statt eigener Migrationsskripte. Der <strong>Extension Scanner</strong> (in TYPO3 eingebaut, System → Upgrade → Scan Extension Files) markiert per statischer Analyse entfernte oder deprecated Core-API-Nutzung in Ihren Extensions, mit Links zum passenden Changelog; er ist ein Finder, kein Beweis, weil statische Analyse falsch-positive und falsch-negative Treffer hat. <strong>TYPO3 Rector</strong> (Composer-Paket ssch/typo3-rector) refaktoriert PHP-Code automatisch für neuere TYPO3- und PHP-Versionen, mit Regeln für TYPO3 10 bis 14 in aktuellen Versionen. <strong>TYPO3 Fractor</strong> (a9f/typo3-fractor) macht dasselbe für Nicht-PHP-Dateien: TypoScript, Fluid-Templates, FlexForms, YAML und XLIFF. Beide nur in einem Entwicklungs-Checkout unter Versionskontrolle laufen lassen, erst Dry-Run, jedes Diff prüfen und testen, bevor etwas in Produktion geht — diese Warnung steht in der Dokumentation beider Projekte.</p>
+      <CodeBlock title="Upgrade-Werkzeuge installieren (nur Dev)" code={"# PHP-Refactoring\ncomposer require --dev ssch/typo3-rector\n\n# TypoScript / Fluid / YAML / FlexForm\ncomposer require --dev a9f/typo3-fractor\n\n# Erst Dry-Run, Diff prüfen, dann anwenden\nvendor/bin/rector process --dry-run\nvendor/bin/fractor process --dry-run"} />
+      <p className="guide-body">Reihenfolge, die funktioniert: Extension Scanner findet die Probleme, Rector und Fractor beheben die mechanischen, Upgrade-Wizards übernehmen Daten und Konfiguration, danach manuelle Prüfung und Tests für alles, was Werkzeuge nicht entscheiden können. Mehr aus dieser Serie: <a className="text-link" href="/de/typo3-schema-json-ld/">TYPO3 Schema JSON-LD</a>, <a className="text-link" href="/de/typo3-seo-aeo-geo/">TYPO3 SEO, AEO &amp; GEO</a> und <a className="text-link" href="/de/typo3-search-console-indexnow/">Search Console, Bing, Yandex &amp; IndexNow</a>.</p>
     </section>
 
     <section className="section guide-section" id="manual">

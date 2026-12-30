@@ -466,6 +466,27 @@ export const experiments = [
     "/lab/typo3-upgrade-migration/",
   ],
   [
+    "TYPO3 Schema JSON-LD",
+    "Structured data with EXT:schema (brotkrueml/schema): Organization, Article, FAQ, Breadcrumb — testing and mistakes to avoid, EN + Deutsch.",
+    "FEATURED GUIDE",
+    "TYPO3 / schema.org / JSON-LD",
+    "/lab/typo3-schema-json-ld/",
+  ],
+  [
+    "TYPO3 SEO, AEO & GEO",
+    "EXT:seo, sitemap, hreflang, canonicals, structured data and llms.txt — visibility for search and AI answer engines, EN + Deutsch.",
+    "FEATURED GUIDE",
+    "TYPO3 / SEO / AEO / GEO",
+    "/lab/typo3-seo-aeo-geo/",
+  ],
+  [
+    "TYPO3 Search Console & IndexNow",
+    "Google Search Console, Bing and Yandex Webmaster, IndexNow pings and consent-first Google Analytics for TYPO3, EN + Deutsch.",
+    "FEATURED GUIDE",
+    "TYPO3 / Search Console / IndexNow",
+    "/lab/typo3-search-console-indexnow/",
+  ],
+  [
     "TYPO3 × AI Migration Assistant",
     "AI-assisted legacy content analysis and mapping.",
     "EXPERIMENT",
