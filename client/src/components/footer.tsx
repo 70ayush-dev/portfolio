@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Code2, Github, Linkedin, Mail } from "lucide-react";
+import { BookOpen, Code2, Github, Linkedin, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export function Footer() {
@@ -8,6 +8,8 @@ export function Footer() {
   const socialLinks = [
     { icon: Github, href: "https://github.com/70ayush-dev", label: "GitHub" },
     { icon: Linkedin, href: "https://www.linkedin.com/in/ayush-singh-dev", label: "LinkedIn" },
+    { icon: Code2, href: "https://dev.to/ayush404", label: "DEV Community" },
+    { icon: BookOpen, href: "https://hashnode.com/@ayush404", label: "Hashnode" },
     { icon: Mail, href: "mailto:hello@ayush404.in", label: "Email" },
   ];
 

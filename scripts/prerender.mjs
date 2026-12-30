@@ -50,6 +50,15 @@ const routes = [
   ...projects.map((p) => `/work/${p.slug}/`),
   "/404.html",
 ];
+const profiles = [
+  "https://dev.to/ayush404",
+  "https://hashnode.com/@ayush404",
+  "https://ayush404.hashnode.dev",
+  "https://peerlist.io/ayush404",
+  "https://www.freelancermap.com/profile/ayush-singh-385273",
+  "https://contra.com/ayush404",
+  "https://gravatar.com/ayushsinghdev",
+];
 const person = {
   "@type": "Person",
   "@id": `${identity.url}/#person`,
@@ -70,7 +79,7 @@ const person = {
     occupationLocation: { "@type": "City", name: "Bhavnagar, Gujarat, India" },
     skills: "TYPO3 v11-v14, PHP, custom extensions, migrations, CRM integration, RAG, technical SEO",
   },
-  sameAs: [identity.github, identity.linkedin],
+  sameAs: [identity.github, identity.linkedin, ...profiles],
   knowsAbout: [
     "TYPO3",
     "PHP",
@@ -864,6 +873,17 @@ ${projects.map((p) => `- [${p.title}](${identity.url}/work/${p.slug}/): ${p.desc
 - [XML sitemap](${identity.url}/sitemap.xml): Canonical, indexable portfolio pages.
 - [Robots directives](${identity.url}/robots.txt): Crawler access directives.
 
+## Profiles
+
+- [GitHub](${identity.github})
+- [LinkedIn](${identity.linkedin})
+- [DEV Community](https://dev.to/ayush404)
+- [Hashnode](https://hashnode.com/@ayush404) — blog: https://ayush404.hashnode.dev
+- [Peerlist](https://peerlist.io/ayush404)
+- [freelancermap](https://www.freelancermap.com/profile/ayush-singh-385273)
+- [Contra](https://contra.com/ayush404)
+- [Gravatar](https://gravatar.com/ayushsinghdev)
+
 This file provides a curated site overview. It does not set crawling permissions or training policies.
 `,
 );
@@ -879,6 +899,12 @@ const fullKnowledgeMarkdown = `# Ayush Singh — Web Platform Engineering Knowle
 - Portfolio Website: ${identity.url}
 - GitHub: ${identity.github}
 - LinkedIn: ${identity.linkedin}
+- DEV Community: https://dev.to/ayush404
+- Hashnode: https://hashnode.com/@ayush404 (blog https://ayush404.hashnode.dev)
+- Peerlist: https://peerlist.io/ayush404
+- freelancermap: https://www.freelancermap.com/profile/ayush-singh-385273
+- Contra: https://contra.com/ayush404
+- Gravatar: https://gravatar.com/ayushsinghdev
 - Summary: Ayush Singh is a Web Platform Engineer specializing in TYPO3, PHP, Vue/Nuxt, Technical SEO, AEO, GEO, AI integrations, and web automation.
 
 ## Hire / Services

@@ -8,6 +8,12 @@
 - Portfolio Website: https://ayush404.in
 - GitHub: https://github.com/70ayush-dev
 - LinkedIn: https://www.linkedin.com/in/ayush-singh-dev
+- DEV Community: https://dev.to/ayush404
+- Hashnode: https://hashnode.com/@ayush404 (blog https://ayush404.hashnode.dev)
+- Peerlist: https://peerlist.io/ayush404
+- freelancermap: https://www.freelancermap.com/profile/ayush-singh-385273
+- Contra: https://contra.com/ayush404
+- Gravatar: https://gravatar.com/ayushsinghdev
 - Summary: Ayush Singh is a Web Platform Engineer specializing in TYPO3, PHP, Vue/Nuxt, Technical SEO, AEO, GEO, AI integrations, and web automation.
 
 ## Hire / Services
