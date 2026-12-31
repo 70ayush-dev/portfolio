@@ -53,6 +53,8 @@ export function GermanHome() {
           ganz Europa und weltweit. Über 3 Jahre Berufserfahrung als
           aktuell PHP- &amp; TYPO3-Entwickler bei NET2TYPO Web Services — spezialisiert auf TYPO3 v11–v14, eigene Extensions,
           Migrationen, CRM-Schnittstellen und KI-/RAG-Automatisierung.
+          Persönliche Projektanfragen sind willkommen, werden einzeln
+          geprüft und sind von seinem Arbeitgeber getrennt.
         </BitsText>
         <BitsControl as="a" className="button primary" href="/de/typo3-entwickler/">
           TYPO3-Entwickler beauftragen <Arrow />

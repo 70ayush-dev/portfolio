@@ -4,6 +4,45 @@ Disallow: /404.html
 Disallow: /api/
 Disallow: /*.json$
 
+# Search crawlers (explicit allow; same disallows as the * group above,
+# repeated because a named group replaces * for that bot).
+User-agent: Googlebot
+Allow: /
+Disallow: /404.html
+Disallow: /api/
+Disallow: /*.json$
+
+User-agent: Bingbot
+Allow: /
+Disallow: /404.html
+Disallow: /api/
+Disallow: /*.json$
+
+User-agent: Applebot
+Allow: /
+Disallow: /404.html
+Disallow: /api/
+Disallow: /*.json$
+
+# AI search / answer-engine crawlers (search visibility, not training).
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /404.html
+Disallow: /api/
+Disallow: /*.json$
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /404.html
+Disallow: /api/
+Disallow: /*.json$
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /404.html
+Disallow: /api/
+Disallow: /*.json$
+
 Content-Signal: search=yes, ai-input=yes, ai-train=no
 
 Sitemap: https://ayush404.in/sitemap.xml

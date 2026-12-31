@@ -16,7 +16,11 @@
 - freelancermap: https://www.freelancermap.com/profile/ayush-singh-385273
 - Contra: https://contra.com/ayush404
 - Gravatar: https://gravatar.com/ayushsinghdev
-- Summary: Ayush Singh is a Web Platform Engineer specializing in TYPO3, PHP, Vue/Nuxt, Technical SEO, AEO, GEO, AI integrations, and web automation.
+- Freelancer.com: https://www.freelancer.com/u/ayush404dev
+- PeoplePerHour: https://pph.me/ayush404
+- Twine: https://www.twine.net/ayush404
+- Malt: https://www.malt.com/profile/ayushsingh3
+- Summary: Ayush Singh is a TYPO3 developer and PHP developer based in Bhavnagar, Gujarat, India, working remotely with teams in Germany, Europe and globally. He currently works as a PHP & TYPO3 Developer at NET2TYPO Web Services; personal project enquiries are welcome, considered case by case and separate from his employer. Specialisms: TYPO3 v11-v14, Vue/Nuxt, Technical SEO, AEO, GEO, AI integrations and web automation.
 
 ## Hire / Services
 - Hire page: https://ayush404.in/hire-typo3-developer/

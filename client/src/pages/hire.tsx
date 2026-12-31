@@ -90,7 +90,9 @@ export default function HirePage() {
           Bhavnagar, Gujarat, India, working remotely with teams in Germany,
           across Europe and globally. 3+ years of professional experience,
           currently a PHP &amp; TYPO3 Developer at NET2TYPO Web Services, specialising in TYPO3 v11–v14, custom extensions,
-          migrations, CRM integrations and AI/RAG automation.
+          migrations, CRM integrations and AI/RAG automation. Personal
+          project enquiries are welcome, considered case by case and
+          separate from his employer.
         </BitsText>
         <BitsControl
           as="a"

@@ -146,7 +146,7 @@ export default function Portfolio() {
               <article className={`project project-${i}`} key={p.slug}>
                 <ProjectVisual
                   project={p}
-                  featured={p.slug === "der-autoputzer"}
+                  featured={false}
                 />
                 <div className="project-copy">
                   <BitsText as="h3">
