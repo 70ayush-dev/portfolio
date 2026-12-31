@@ -3048,9 +3048,17 @@ html,body{overflow-x:clip;max-width:100%}
 .guide-callout,.blog-callout{max-width:100%}
 }
 
-.cookie-consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:90;max-width:560px;margin:0 auto;padding:16px 18px;border:1px solid var(--border,#333);border-radius:14px;background:var(--background,#111);color:var(--foreground,#eee);box-shadow:0 12px 40px rgba(0,0,0,.35)}
-.cookie-consent p{margin:0 0 12px;line-height:1.5}
+/* Use the site theme tokens (not --background/--foreground, which are
+   undefined here and fell back to a dark box with dark ink text on it —
+   Lighthouse contrast failures for the paragraph and Reject button). */
+.cookie-consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:90;max-width:560px;margin:0 auto;padding:16px 18px;border:1px solid var(--color-border-control);border-radius:14px;background:var(--color-surface);color:var(--color-ink);box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.cookie-consent p{margin:0 0 12px;line-height:1.5;color:var(--color-ink)}
+.cookie-consent p a{color:var(--color-accent);font-weight:600;text-decoration:underline;text-underline-offset:0.2em}
+.cookie-consent p a:hover{color:var(--color-accent-hover)}
 .cookie-consent-actions{display:flex;gap:10px;flex-wrap:wrap}
-.cookie-consent-actions .button{flex:1;justify-content:center;cursor:pointer}
+.cookie-consent-actions .button{flex:1;justify-content:center;cursor:pointer;min-height:48px}
+.cookie-consent-actions .button.secondary{background:var(--color-surface);color:var(--color-ink);border:1px solid var(--color-border-control)}
+.cookie-consent-actions .button.secondary:hover{background:var(--color-surface-soft);color:var(--color-ink)}
+.cookie-consent-actions .button:focus-visible{outline:2px solid var(--color-accent);outline-offset:3px}
 .footer-cookie-settings{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0}
 @media(max-width:640px){.cookie-consent{left:10px;right:10px;bottom:10px}}
