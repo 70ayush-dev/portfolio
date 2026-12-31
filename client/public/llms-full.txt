@@ -43,6 +43,9 @@
   * Reusable blocks over one-off pages: Seminar pages, reviews, pricing and responsive layouts are built from reusable TYPO3 Content Blocks mapped to Nuxt components, so new pages are assembled from proven parts instead of rebuilt each time.
   * Editors keep a manageable CMS: Modernising the frontend did not mean taking control away from editors. TYPO3 remains where content is structured and maintained, while Nuxt and Tailwind handle presentation.
   * Search architecture from the start: Structured content and reusable components support search-friendly page architecture. SEO was part of the project scope rather than a layer added after launch.
+  * Many page types, one component system: Seminar pages, review sections and pricing layouts look different to visitors, but they are assembled from the same block and component vocabulary. Keeping one system means a fix or improvement to a component reaches every page type that uses it, instead of being repeated in near-duplicate templates.
+  * Responsive behaviour lives in the component: Each Nuxt component owns how it adapts from desktop to mobile, paired with the Content Block that feeds it. Editors do not need separate mobile content, and layout problems can be traced to one component rather than hunted across individual pages.
+  * Modernisation without a content freeze: Rebuilding the frontend around TYPO3 structures editors already use means content work does not have to stop while the platform changes underneath it. The CMS remains the stable layer; presentation can keep evolving in Nuxt and Tailwind without re-entering or restructuring the content each time.
 - Search Architecture: Reusable TYPO3 Content Blocks and Nuxt components connect structured content with the frontend. SEO is part of the project scope. This content model supports search-friendly page architecture; project-specific metadata, routing, performance, image optimization and AEO/GEO implementation details are not yet documented here.
 
 ### Fit with Nishika
@@ -61,6 +64,7 @@
   * Educational check-in: Built a multi-step Body Pattern Check with a direct PDF download and optional email delivery. The guide is educational and shared, rather than presented as a diagnosis or personalized treatment plan.
   * Backend & email workflows: Implemented server routes for enquiries, submissions and subscribers, with separate marketing consent and unsubscribe handling. Brevo integration supports email delivery and admin delivery statistics; actual sending depends on configuration.
   * Interactive frontend: Built responsive service and resource interfaces with React Bits components, GSAP and motion effects, including an interactive practitioner badge.
+  * Indexing and caching as engineering work: After launch the platform was audited and tightened for search: the sitemap was cleaned to canonical, valuable URLs, articles and service pages were interlinked, titles and meta descriptions were brought into range, and pages moved to incremental static regeneration so public content is served from cache and refreshed in the background instead of being rebuilt on every visit.
 - Search Architecture: Implemented page-specific metadata, canonical URLs and social previews; JSON-LD for the practitioner, website, services, articles, breadcrumbs and visible FAQs; resource URLs and a dynamic XML sitemap; and robots directives. Consistent practitioner identity, author information, clear service relationships and question-based content give search and answer systems explicit context. These are implemented foundations for SEO, AEO and GEO, without claimed ranking or AI-citation gains.
 
 ### TYPO3 AI Chatbot
@@ -77,7 +81,9 @@
   * Retrieval before generation: Answers are grounded in indexed TYPO3 content rather than generated from the model alone. The flow first retrieves relevant CMS material, then passes that context to the LLM, so responses stay tied to what the website actually publishes.
   * Natural-language access: Visitors do not need to guess the exact keywords an editor used. They can describe their problem in their own words and still reach the right page, which is where classic keyword search usually breaks down.
   * CMS stays the source of truth: Content indexing starts from TYPO3 itself, so updating a page in the CMS is what updates the assistant's knowledge. Editors keep working in the tool they already know instead of maintaining a separate knowledge base.
-- Search Architecture: Structured schema.org graph and page metadata.
+  * Indexing is a pipeline, not a prompt: TYPO3 content is indexed into a knowledge base with vector search before any question is asked. That separation matters: indexing quality decides what can be retrieved, and retrieval quality decides what the LLM can truthfully answer, so each stage can be inspected and improved on its own.
+  * Failure should look like search, not invention: When retrieval finds nothing relevant, the honest behaviour is to say so and point visitors to the closest real pages, rather than letting the model fill the gap. A grounded assistant earns trust by staying inside the published content, including when that means not answering.
+- Search Architecture: The same structured TYPO3 content that powers normal pages feeds the index, so the assistant and the website describe the same material in the same words. That consistency is an architectural property of the design; answer quality depends on indexing and retrieval tuning, and no accuracy figures are claimed here.
 
 ### TYPO3 Migration Assistant
 - Subtitle: From legacy pages to structured content
@@ -93,7 +99,9 @@
   * Editor review before creation: The proposed workflow never writes a page directly. Editors preview the mapped result first and decide whether it is correct, because automated content mapping is a starting point for human judgement, not a replacement for it.
   * Layout selection as a separate step: Analysing legacy content and choosing the target layout are treated as two decisions. That separation makes it possible to reuse the same analysis for different page types instead of hard-coding one migration path.
   * Structured output, not copied HTML: The goal is mapping old content into the new CMS structure — headings, text, media and components in their proper fields — rather than pasting legacy markup into a new template.
-- Search Architecture: Structured schema.org graph and page metadata.
+  * Analysis before mapping: The workflow starts by scraping and analysing the old page so its headings, text blocks and media are understood as content, not as one HTML blob. Only with that structure visible can an editor judge which target layout fits and what the mapping should preserve or drop.
+  * The preview is where trust is built: Migration tools fail when editors cannot see what will happen before it happens. Making the preview a first-class step — mapped content shown in the target layout before any TYPO3 page is created — keeps a human decision between automation and the live content tree.
+- Search Architecture: Migrating into structured fields instead of copied markup is also what makes the new pages maintainable for search: headings, metadata and components end up in the places templates and structured data expect. This is a design goal of the experiment, not a measured visibility result.
 
 ### TYPO3 CRM System
 - Subtitle: Custom modules. Connected operations.
@@ -109,7 +117,10 @@
   * Built inside TYPO3, not beside it: Authentication, backend modules and permissions reuse TYPO3 v14 itself instead of a separate application. That keeps one login, one permission model and one platform for administrators to maintain.
   * Custom modules for the actual workflows: Data management and user management get purpose-built backend modules with Fluid templates, shaped around how the team works rather than generic record editing screens.
   * Database-backed dashboards: Dashboards read from the same database the modules write to, so operational views reflect current records instead of exported or manually updated reports.
-- Search Architecture: Structured schema.org graph and page metadata.
+  * Permissions follow TYPO3 backend users: Because the CRM lives inside TYPO3 v14, who can see and change records follows the same backend user and group model administrators already manage. There is no second account system to keep in sync, and access changes happen in one place.
+  * Fluid templates for admin screens: Custom modules use Fluid, TYPO3's own templating, so the CRM screens sit naturally inside the backend editors and administrators already know. Familiar patterns lower training cost compared with a separate tool with its own interface conventions.
+  * One platform to upgrade and maintain: Building on TYPO3 v14 means the CRM follows the same upgrade path as the CMS itself — security releases, PHP version support and extension maintenance are handled once, for one platform, instead of tracking a separate application with its own lifecycle alongside TYPO3.
+- Search Architecture: This is an internal operations system behind authentication, so public search visibility is deliberately not a goal. The relevant architecture decision is the opposite one: keeping operational data inside the authenticated TYPO3 backend rather than exposing it through public pages or endpoints.
 
 ### TYPO3 Content Block System
 - Subtitle: One content model. Reusable interfaces.
@@ -125,6 +136,9 @@
   * One content model, many pages: Each Content Block defines its fields once in TYPO3. Editors reuse that structure across pages, and the frontend renders it consistently, so a design change happens in one component instead of page by page.
   * API layer as the contract: Structured content crosses to Nuxt through an explicit data layer. That contract lets backend and frontend work evolve independently as long as the shape of the content stays stable.
   * Editor experience as a feature: Manageable fields with clear labels matter as much as the rendered output. If editors cannot predict what a block will look like, they work around the system instead of with it.
+  * Field discipline keeps blocks reusable: A block stays reusable only while its fields stay general: headline, text, media, link. The moment page-specific fields creep in, every page using the block inherits complexity it does not need, so new requirements are weighed against a new block instead of stretching an old one.
+  * Components mirror blocks one to one: Each TYPO3 Content Block has a corresponding Nuxt component with the same responsibility. That one-to-one mapping makes the system easy to reason about: find the block in the CMS, and you know exactly which component renders it and where its responsive behaviour lives.
+  * Structured content outlives any one frontend: Because content is stored as structured fields rather than presentation markup, the same blocks can feed a redesigned frontend, a new channel or an API consumer later. The investment is in the content model; interfaces can change around it without another content migration.
 - Search Architecture: Structured TYPO3 content is mapped through an API/data layer into reusable Nuxt components. This makes the relationship between CMS content and visible page structure explicit. AEO and GEO are architectural considerations, rather than documented visibility results for this project.
 
 
@@ -145,6 +159,31 @@
 ### Free LLM Models in Google Antigravity
 - URL: https://ayush404.in/lab/antigravity-free-llm-models/
 - Description: Complete setup guide. Option 1: personal Gemini API key in Antigravity Settings > Models > API Keys. Option 2: FreeLLMAPI (pools free provider keys behind one OpenAI-compatible endpoint, desktop 127.0.0.1:31415/v1, Docker localhost:3001/v1) plus agy-byom local gateway (127.0.0.1:24180) to add Qwen, Llama, Nemotron and other free models to the picker. Includes copy-paste commands, verification, troubleshooting and free-tier limits.
+
+### TYPO3 CRM Integration / TYPO3-CRM-Schnittstelle
+- URL: https://ayush404.in/lab/typo3-crm-integration/ (English), https://ayush404.in/de/typo3-crm-schnittstelle/ (Deutsch)
+- Example repository: https://github.com/70ayush-dev/typo3-crm-integration — clone with: git clone https://github.com/70ayush-dev/typo3-crm-integration.git
+- Description: Provider-neutral TYPO3 CRM integration pattern for HubSpot, Salesforce, Pipedrive and custom CRMs, extending to ERP and DAM systems. Save leads in TYPO3 first, sync via REST API with environment-variable API keys, retry failures with the TYPO3 Scheduler, verify inbound webhooks with HMAC signatures, and keep GDPR/DSGVO data minimisation, AVV/DPA and retention rules in the design. TYPO3 v11-v14.
+
+### TYPO3 Upgrade & Migration / TYPO3 Update & Migration
+- URL: https://ayush404.in/lab/typo3-upgrade-migration/ (English), https://ayush404.in/de/typo3-update-migration/ (Deutsch)
+- Description: TYPO3 upgrade from v11/v12 to v13/v14 LTS: PHP 8.2-8.5 and database requirements, PHP-first overlap strategy, extension and deprecation audit with composer why-not, staged Composer update, upgrade wizards, database schema compare, editor testing and go-live checklist with rollback.
+
+### TYPO3 Schema / SEO AEO GEO / Search Tools Series
+- Schema JSON-LD: https://ayush404.in/lab/typo3-schema-json-ld/ (EN), https://ayush404.in/de/typo3-schema-json-ld/ (DE) — EXT:schema brotkrueml/schema, Organization/Article/FAQ/Breadcrumb, Rich Results validation.
+- SEO, AEO & GEO: https://ayush404.in/lab/typo3-seo-aeo-geo/ (EN), https://ayush404.in/de/typo3-seo-aeo-geo/ (DE) — EXT:seo, cs_seo, sitemap, hreflang, canonicals, llms.txt, citable content.
+- Search Console, Bing, Yandex, IndexNow, Analytics: https://ayush404.in/lab/typo3-search-console-indexnow/ (EN), https://ayush404.in/de/typo3-search-console-indexnow/ (DE) — verification, sitemap submission, IndexNow key file and pings, consent-first GA.
+- TYPO3 MCP server: https://ayush404.in/lab/typo3-mcp-server/ — connect AI agents to TYPO3 safely, read-only first, stage-only workspace drafts, least-privilege backend user, tool allowlist, scoped tokens, prompt-injection care.
+- TYPO3 AI chatbot RAG citations: https://ayush404.in/lab/typo3-ai-chatbot-rag-citations/ — hybrid retrieval, grounded answers, citation and exact-number validation in PHP, verified-question evaluation, GDPR notes.
+- TYPO3 llms.txt: https://ayush404.in/lab/typo3-llms-txt-guide/ — curated llms.txt via static file, site-configuration route or extension, validation, llms-full.txt, honest Google and AI crawler evidence.
+- TYPO3 Content Blocks: https://ayush404.in/lab/typo3-content-blocks-guide/ — editor-friendly elements from config.yaml plus Fluid, field reuse, collections, backend previews, migration from hand-written TCA.
+- Headless TYPO3 Nuxt/Vue: https://ayush404.in/lab/headless-typo3-nuxt-vue/ — EXT:headless JSON API, Nuxt SSR/SSG, SEO metadata, editor preview, layered caching and publish invalidation.
+- PHP AI agents in production: https://ayush404.in/lab/php-ai-agents-in-production/ — typed least-privilege tools, queued runs, guardrails outside the model, pre-call budget checks, audit logs, evaluation sets.
+- TYPO3 multilingual and hreflang: https://ayush404.in/lab/typo3-multilingual-hreflang-guide/ — one page tree, site config languages en/de, languageId, base /de/, strict fallback, reciprocal hreflang x-default, self-referencing canonical, translated slugs and metadata, sitemap alternates, language menu, doorway pages location variants.
+- TYPO3 forms spam protection and GDPR: https://ayush404.in/lab/typo3-forms-spam-protection-gdpr/ — honeypot, time trap, rate limiting, Powermail spam shield and double opt-in, EXT:form honeypot, captcha consent and third-party transfer, consent proof timestamp and text version, privacy notice, submission retention deletion.
+- TYPO3 security hardening: https://ayush404.in/lab/typo3-security-hardening-checklist/ — supported version, security advisories, BE.requireMfa, least-privilege backend groups, Install Tool lockdown, trustedHostsPattern, composer audit, HTTPS HSTS CSP headers, upload and fileadmin rules, CSRF and form validation, backups and Status Report monitoring.
+- TYPO3 performance and Core Web Vitals: https://ayush404.in/lab/typo3-performance-core-web-vitals/ — LCP/INP/CLS thresholds at p75, page cache and TTFB, no_cache/USER_INT audit, f:image srcset and fetchpriority, layout-shift prevention, JavaScript and third-party cost, CDN headers.
+- Upgrade tools: Extension Scanner (built in), TYPO3 Rector ssch/typo3-rector for PHP, TYPO3 Fractor a9f/typo3-fractor for TypoScript/Fluid/YAML — existing maintained tools, dry-run and review, never on production.
 
 ## Frequently Asked Questions (FAQs)
 ### Q: Does Ayush provide SEO, AEO and GEO services?

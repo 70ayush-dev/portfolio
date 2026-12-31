@@ -5,8 +5,10 @@ import CloudflareEmailGuide from "./pages/cloudflare-email-guide";
 import AntigravityFreeLlmGuide from "./pages/antigravity-free-llm-guide";
 import { Typo3CrmGuideEn, Typo3CrmGuideDe } from "./pages/typo3-crm-guide";
 import { Typo3UpgradeGuideEn, Typo3UpgradeGuideDe } from "./pages/typo3-upgrade-guide";
-import { Typo3SchemaGuideEn, Typo3SchemaGuideDe, Typo3SeoGuideEn, Typo3SeoGuideDe, Typo3SearchGuideEn, Typo3SearchGuideDe, Typo3PerformanceGuideEn, Typo3SecurityGuideEn } from "./pages/typo3-series-guides";
+import { Typo3SchemaGuideEn, Typo3SchemaGuideDe, Typo3SeoGuideEn, Typo3SeoGuideDe, Typo3SearchGuideEn, Typo3SearchGuideDe, Typo3PerformanceGuideEn, Typo3SecurityGuideEn, Typo3FormsGuideEn, Typo3MultilingualGuideEn, Typo3HeadlessGuideEn, Typo3LlmsGuideEn, Typo3ContentBlocksGuideEn, PhpAiAgentsGuideEn } from "./pages/typo3-series-guides";
 import NotFound from "./pages/not-found";
+import Typo3McpGuide from "./pages/typo3-mcp-guide";
+import { Typo3RagGuideEn } from "./pages/typo3-rag-guide";
 import { WorkHub, LabHub } from "./pages/hubs";
 import HirePage from "./pages/hire";
 import { GermanHome, GermanHire } from "./pages/german";
@@ -42,6 +44,14 @@ function Page({ path = "/" }: { path?: string }) {
   if (normalized === "/de/typo3-search-console-indexnow") return <Typo3SearchGuideDe />;
   if (normalized === "/lab/typo3-performance-core-web-vitals") return <Typo3PerformanceGuideEn />;
   if (normalized === "/lab/typo3-security-hardening-checklist") return <Typo3SecurityGuideEn />;
+  if (normalized === "/lab/typo3-forms-spam-protection-gdpr") return <Typo3FormsGuideEn />;
+  if (normalized === "/lab/typo3-multilingual-hreflang-guide") return <Typo3MultilingualGuideEn />;
+  if (normalized === "/lab/typo3-mcp-server") return <Typo3McpGuide />;
+  if (normalized === "/lab/typo3-ai-chatbot-rag-citations") return <Typo3RagGuideEn />;
+  if (normalized === "/lab/typo3-llms-txt-guide") return <Typo3LlmsGuideEn />;
+  if (normalized === "/lab/typo3-content-blocks-guide") return <Typo3ContentBlocksGuideEn />;
+  if (normalized === "/lab/headless-typo3-nuxt-vue") return <Typo3HeadlessGuideEn />;
+  if (normalized === "/lab/php-ai-agents-in-production") return <PhpAiAgentsGuideEn />;
   if (
     normalized === "/lab/custom-domain-email" ||
     normalized === "/lab/free-domain-email" ||
