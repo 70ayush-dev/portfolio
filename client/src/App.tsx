@@ -5,7 +5,7 @@ import CloudflareEmailGuide from "./pages/cloudflare-email-guide";
 import AntigravityFreeLlmGuide from "./pages/antigravity-free-llm-guide";
 import { Typo3CrmGuideEn, Typo3CrmGuideDe } from "./pages/typo3-crm-guide";
 import { Typo3UpgradeGuideEn, Typo3UpgradeGuideDe } from "./pages/typo3-upgrade-guide";
-import { Typo3SchemaGuideEn, Typo3SchemaGuideDe, Typo3SeoGuideEn, Typo3SeoGuideDe, Typo3SearchGuideEn, Typo3SearchGuideDe, Typo3PerformanceGuideEn, Typo3SecurityGuideEn, Typo3FormsGuideEn, Typo3MultilingualGuideEn, Typo3HeadlessGuideEn, Typo3LlmsGuideEn, Typo3ContentBlocksGuideEn, PhpAiAgentsGuideEn } from "./pages/typo3-series-guides";
+import { Typo3SchemaGuideEn, Typo3SchemaGuideDe, Typo3SeoGuideEn, Typo3SeoGuideDe, Typo3SearchGuideEn, Typo3SearchGuideDe, Typo3PerformanceGuideEn, Typo3SecurityGuideEn, Typo3FormsGuideEn, Typo3MultilingualGuideEn, Typo3HeadlessGuideEn, Typo3LlmsGuideEn, Typo3ContentBlocksGuideEn, PhpAiAgentsGuideEn, Typo3TestingGuideEn, Typo3TestingGuideDe } from "./pages/typo3-series-guides";
 import NotFound from "./pages/not-found";
 import Typo3McpGuide from "./pages/typo3-mcp-guide";
 import { Typo3RagGuideEn } from "./pages/typo3-rag-guide";
@@ -52,6 +52,8 @@ function Page({ path = "/" }: { path?: string }) {
   if (normalized === "/lab/typo3-content-blocks-guide") return <Typo3ContentBlocksGuideEn />;
   if (normalized === "/lab/headless-typo3-nuxt-vue") return <Typo3HeadlessGuideEn />;
   if (normalized === "/lab/php-ai-agents-in-production") return <PhpAiAgentsGuideEn />;
+  if (normalized === "/lab/typo3-extension-testing-automation") return <Typo3TestingGuideEn />;
+  if (normalized === "/de/typo3-extension-tests-automatisieren") return <Typo3TestingGuideDe />;
   if (
     normalized === "/lab/custom-domain-email" ||
     normalized === "/lab/free-domain-email" ||

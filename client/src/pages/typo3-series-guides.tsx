@@ -5,8 +5,8 @@ import { Copy, Check, Link2, Share2, Sparkles, Layers, Zap, ShieldCheck } from "
 
 type Section = { id: string; tag: string; title: string; body: string[]; code?: [string, string]; steps?: [string, string][]; callout?: string };
 type Guide = { badge: string; title: string; lead: string; meta: string; url: string; shareTitle: string; prompt: string; sections: Section[]; faqs: [string,string][]; ctaTitle: string; cta: string; de?: boolean; updated?: string };
-const CLUSTER_EN: [string,string][] = [["TYPO3 upgrade & migration","/lab/typo3-upgrade-migration/"],["TYPO3 schema JSON-LD","/lab/typo3-schema-json-ld/"],["TYPO3 SEO, AEO & GEO","/lab/typo3-seo-aeo-geo/"],["Search Console, Bing, Yandex & IndexNow","/lab/typo3-search-console-indexnow/"],["TYPO3 CRM integration","/lab/typo3-crm-integration/"],["TYPO3 performance & Core Web Vitals","/lab/typo3-performance-core-web-vitals/"],["TYPO3 security hardening","/lab/typo3-security-hardening-checklist/"],["TYPO3 forms spam & GDPR","/lab/typo3-forms-spam-protection-gdpr/"],["TYPO3 multilingual & hreflang","/lab/typo3-multilingual-hreflang-guide/"],["TYPO3 MCP server","/lab/typo3-mcp-server/"],["TYPO3 AI chatbot RAG","/lab/typo3-ai-chatbot-rag-citations/"],["TYPO3 llms.txt","/lab/typo3-llms-txt-guide/"],["TYPO3 Content Blocks","/lab/typo3-content-blocks-guide/"],["Headless TYPO3 Nuxt/Vue","/lab/headless-typo3-nuxt-vue/"],["PHP AI agents in production","/lab/php-ai-agents-in-production/"]];
-const CLUSTER_DE: [string,string][] = [["TYPO3-Update & Migration","/de/typo3-update-migration/"],["TYPO3 Schema JSON-LD","/de/typo3-schema-json-ld/"],["TYPO3 SEO, AEO & GEO","/de/typo3-seo-aeo-geo/"],["Search Console, Bing, Yandex & IndexNow","/de/typo3-search-console-indexnow/"],["TYPO3-CRM-Schnittstelle","/de/typo3-crm-schnittstelle/"]];
+const CLUSTER_EN: [string,string][] = [["TYPO3 upgrade & migration","/lab/typo3-upgrade-migration/"],["TYPO3 schema JSON-LD","/lab/typo3-schema-json-ld/"],["TYPO3 SEO, AEO & GEO","/lab/typo3-seo-aeo-geo/"],["Search Console, Bing, Yandex & IndexNow","/lab/typo3-search-console-indexnow/"],["TYPO3 CRM integration","/lab/typo3-crm-integration/"],["TYPO3 performance & Core Web Vitals","/lab/typo3-performance-core-web-vitals/"],["TYPO3 security hardening","/lab/typo3-security-hardening-checklist/"],["TYPO3 forms spam & GDPR","/lab/typo3-forms-spam-protection-gdpr/"],["TYPO3 multilingual & hreflang","/lab/typo3-multilingual-hreflang-guide/"],["TYPO3 MCP server","/lab/typo3-mcp-server/"],["TYPO3 AI chatbot RAG","/lab/typo3-ai-chatbot-rag-citations/"],["TYPO3 llms.txt","/lab/typo3-llms-txt-guide/"],["TYPO3 Content Blocks","/lab/typo3-content-blocks-guide/"],["Headless TYPO3 Nuxt/Vue","/lab/headless-typo3-nuxt-vue/"],["PHP AI agents in production","/lab/php-ai-agents-in-production/"],["TYPO3 extension testing automation","/lab/typo3-extension-testing-automation/"]];
+const CLUSTER_DE: [string,string][] = [["TYPO3-Update & Migration","/de/typo3-update-migration/"],["TYPO3 Schema JSON-LD","/de/typo3-schema-json-ld/"],["TYPO3 SEO, AEO & GEO","/de/typo3-seo-aeo-geo/"],["Search Console, Bing, Yandex & IndexNow","/de/typo3-search-console-indexnow/"],["TYPO3-CRM-Schnittstelle","/de/typo3-crm-schnittstelle/"],["TYPO3-Extension-Tests automatisieren","/de/typo3-extension-tests-automatisieren/"]];
 function CodeBlock({ title, code }: { title: string; code: string }) {
   const [copied, setCopied] = useState(false);
   return (
@@ -945,3 +945,190 @@ $run->recordUsage($response->usage);`],
  cta:"I build PHP and TYPO3 AI features — RAG chatbots with citations, MCP tooling, queued agent workflows with guardrails and cost control — currently as a PHP & TYPO3 developer at NET2TYPO Web Services; personal project enquiries are welcome, considered case by case and separate from my employer.",
 };
 export function PhpAiAgentsGuideEn(){ return <GuidePage g={phpAiEn}/>; }
+
+export const TESTING_FAQS_EN: [string,string][] = [
+ ["Which typo3/testing-framework version do I need?", "Match it to your TYPO3 version: testing-framework 8.x for TYPO3 v12/v13 (PHP 8.1-8.3, PHPUnit 10/11), 9.x for TYPO3 v13/v14 (PHP 8.2-8.5, PHPUnit 11-13). Supporting v12 and v14 in one extension means CI resolves different framework versions per TYPO3 version."],
+ ["Unit or functional tests first?", "Unit tests for pure logic (validators, mappers, calculators) because they run in seconds without TYPO3. Functional tests for anything touching the database, TCA, repositories, permissions or the full framework — they boot a real TYPO3 instance with CSV fixtures."],
+ ["How do functional test fixtures work?", "Extend FunctionalTestCase, declare your extension in testExtensionsToLoad, and load database rows with importCSVDataSet() from CSV fixture files. Assert the resulting database state with assertCSVDataSet(). Each test class gets an isolated instance and database."],
+ ["Can CI test TYPO3 v12, v13 and v14 automatically?", "Yes. A GitHub Actions matrix runs the same suites per TYPO3/PHP combination, resolving the matching typo3/testing-framework major per TYPO3 version, with SQLite for functional tests. Exclude combinations that cannot resolve instead of forcing them."],
+ ["How do I test external APIs like a CRM or AI provider?", "Never call the real API in tests. Inject an HTTP client interface, fake it in unit tests, and run a local mock server for functional tests. Test success, timeout, retry, malformed responses and consent-off behaviour with recorded fixture payloads."],
+ ["Do I still need manual testing?", "A short final UX check in the backend and frontend, yes. Everything repeatable — logic, database behaviour, permissions, API failure modes, version compatibility — belongs in automated suites that run on every push."],
+];
+export const TESTING_FAQS_DE: [string,string][] = [
+ ["Welche Version von typo3/testing-framework brauche ich?", "Passend zur TYPO3-Version: testing-framework 8.x für TYPO3 v12/v13 (PHP 8.1-8.3, PHPUnit 10/11), 9.x für TYPO3 v13/v14 (PHP 8.2-8.5, PHPUnit 11-13). Wer v12 und v14 unterstützt, lässt CI pro TYPO3-Version die passende Framework-Version auflösen."],
+ ["Zuerst Unit- oder Functional-Tests?", "Unit-Tests für reine Logik (Validatoren, Mapper, Berechnungen), weil sie ohne TYPO3 in Sekunden laufen. Functional-Tests für alles mit Datenbank, TCA, Repositories, Berechtigungen oder dem vollen Framework — sie starten eine echte TYPO3-Instanz mit CSV-Fixtures."],
+ ["Wie funktionieren Functional-Test-Fixtures?", "FunctionalTestCase erweitern, die Extension in testExtensionsToLoad deklarieren und Datenbankzeilen per importCSVDataSet() aus CSV-Dateien laden. Den erwarteten Datenbankzustand mit assertCSVDataSet() prüfen. Jede Testklasse bekommt eine isolierte Instanz und Datenbank."],
+ ["Kann CI TYPO3 v12, v13 und v14 automatisch testen?", "Ja. Eine GitHub-Actions-Matrix führt dieselben Suites pro TYPO3-/PHP-Kombination aus, löst die passende testing-framework-Version pro TYPO3-Version auf und nutzt SQLite für Functional-Tests. Nicht auflösbare Kombinationen ausschließen statt erzwingen."],
+ ["Wie teste ich externe APIs wie CRM oder KI-Anbieter?", "Nie die echte API in Tests aufrufen. HTTP-Client als Interface injizieren, in Unit-Tests faken und für Functional-Tests einen lokalen Mock-Server nutzen. Erfolg, Timeout, Retry, fehlerhafte Antworten und Consent-aus mit aufgezeichneten Fixture-Payloads testen."],
+ ["Brauche ich noch manuelles Testen?", "Eine kurze finale UX-Prüfung in Backend und Frontend ja. Alles Wiederholbare — Logik, Datenbankverhalten, Berechtigungen, API-Fehlerfälle, Versionskompatibilität — gehört in automatisierte Suites bei jedem Push."],
+];
+const testingEn: Guide = {
+ badge:"TYPO3 TESTING · AUTOMATION", updated:"31 Dec 2026",
+ title:"Automate TYPO3 Extension Testing: Framework + CI",
+ lead:"Building a TYPO3 extension is the fast part. Testing it by hand — install, click through the backend, submit the form, check the database, repeat on every TYPO3 version — eats the week. The fix is one reusable test setup: unit tests for logic, functional tests with the official TYPO3 Testing Framework for database behaviour, mocked external APIs, and a CI matrix that proves v12, v13 and v14 on every push.",
+ meta:"Testing Framework · PHPUnit · Fixtures · CI matrix",
+ url:"https://ayush404.in/lab/typo3-extension-testing-automation/",
+ shareTitle:"Automate TYPO3 Extension Testing — Ayush Singh",
+ prompt: promptFor("https://ayush404.in/lab/typo3-extension-testing-automation/", "Then set up automated tests for my TYPO3 extension following the guide: check my TYPO3 and PHP versions and pick the matching typo3/testing-framework major (8.x for v12/v13, 9.x for v13/v14), add Build/phpunit unit and functional configs, write unit tests for pure logic first, then functional tests with CSV fixtures for database behaviour, mock every external API, and add a GitHub Actions matrix. Run the suites and show me the real output; never claim tests pass without running them.", ""),
+ sections: [
+  { id:"pyramid", tag:"01 / THE TEST PYRAMID FOR TYPO3", title:"Automate by layer, not by clicking.",
+    body:["Manual testing feels thorough and proves almost nothing repeatable: the same clicks, the same happy path, no record of what was checked. Split the work by layer instead. Static checks (PHPStan, code style, Extension Scanner, composer audit) catch whole classes of mistakes before anything runs. Unit tests cover pure logic in seconds. Functional tests boot a real TYPO3 instance and prove database, TCA, repository and permission behaviour. One acceptance test walks the critical backend or frontend path in a browser. CI runs all of it on every push, across versions.",
+    "The rule I use: if a check can be repeated, it belongs in a suite; manual time is reserved for the final UX look — does the backend module feel right, does the form read well. That is the difference between testing as a phase at the end and testing as a property of every commit."],
+    steps:[["Static","PHPStan, cs-fixer, Extension Scanner, composer audit."],["Unit","Pure logic, no TYPO3 boot, seconds."],["Functional","Real TYPO3 + database, CSV fixtures."],["Acceptance","One browser path that must never break."],["CI matrix","Every push, TYPO3 x PHP combinations."]] },
+  { id:"framework", tag:"02 / TYPO3 TESTING FRAMEWORK", title:"Pick the framework version that matches TYPO3.",
+    body:["The official typo3/testing-framework is maintained by the TYPO3 core team and used by core itself — it is the base for unit and functional tests in the extension ecosystem, not a third-party experiment. Version choice follows your TYPO3 support range: framework 8.x covers TYPO3 v12 and v13 with PHP 8.1-8.3 and PHPUnit 10/11; framework 9.x covers TYPO3 v13 and v14 with PHP 8.2-8.5 and PHPUnit 11-13. An extension supporting v12 through v14 therefore resolves different framework majors per TYPO3 version in CI — declare a range in composer.json and let each matrix job resolve what fits.",
+    "Setup is deliberately boring: require the framework as a dev dependency, copy UnitTests.xml, FunctionalTests.xml and their bootstraps from vendor/typo3/testing-framework/Resources/Core/Build/ into Build/phpunit/, and point the test suites at your Tests/Unit and Tests/Functional directories. The extension kickstarter can generate this scaffolding; either way, commit it once and reuse it for every extension you build."],
+    code:["Install + copy configs", `composer require --dev "typo3/testing-framework:^8.0 || ^9.0"
+mkdir -p Build/phpunit
+cp vendor/typo3/testing-framework/Resources/Core/Build/UnitTests.xml Build/phpunit/
+cp vendor/typo3/testing-framework/Resources/Core/Build/UnitTestsBootstrap.php Build/phpunit/
+cp vendor/typo3/testing-framework/Resources/Core/Build/FunctionalTests.xml Build/phpunit/
+cp vendor/typo3/testing-framework/Resources/Core/Build/FunctionalTestsBootstrap.php Build/phpunit/
+# then point the suites at ../../Tests/Unit and ../../Tests/Functional`],
+    callout:"Version matrix source: official TYPO3 documentation, Running unit tests (docs.typo3.org). Check it again when a new TYPO3 LTS lands — framework majors move with core." },
+  { id:"unit", tag:"03 / UNIT TESTS", title:"Pure logic first, in seconds.",
+    body:["Design extension code so the interesting logic is testable without TYPO3: field mapping, validation, slug generation, consent checks, payload building, retry decisions. Those classes take plain values and return plain values, so a unit test is arrange, act, assert with data providers for edge cases — empty input, boundary lengths, unicode, invalid email, consent off. No database, no framework boot, the whole suite finishes before your coffee cools.",
+    "This is also where AI-generated tests earn their keep: give the assistant the class and the behaviour list, let it draft the data provider rows, then run them. A generated test that passes against wrong code is worthless, so mutate one expectation deliberately once and watch the suite fail — a test that cannot fail proves nothing."],
+    code:["Unit test sketch (PHPUnit)", `final class LeadValidatorTest extends TestCase
+{
+    #[DataProvider('cases')]
+    public function testValidate(array $input, bool $expected): void
+    {
+        self::assertSame($expected, (new LeadValidator())->isValid($input));
+    }
+    public static function cases(): iterable
+    {
+        yield 'valid lead' => [['email' => 'a@b.de', 'consent' => true], true];
+        yield 'no consent' => [['email' => 'a@b.de', 'consent' => false], false];
+        yield 'bad email'  => [['email' => 'nope', 'consent' => true], false];
+    }
+}`] },
+  { id:"functional", tag:"04 / FUNCTIONAL TESTS + FIXTURES", title:"Real TYPO3, real database, CSV fixtures.",
+    body:["Functional tests are the opposite of unit tests: bigger scenarios with real dependencies. Your test class extends FunctionalTestCase, declares the extensions to load (core, backend, frontend, extbase and fluid load by default; add yours via testExtensionsToLoad), and the framework creates an isolated TYPO3 instance and database per test class, builds tables from TCA and ext_tables.sql, and bootstraps a basic backend. Database rows come from CSV fixture files loaded with importCSVDataSet(); expected state is asserted with assertCSVDataSet().",
+    "This layer catches what unit tests cannot: repository queries against real tables, workspace and language behaviour, backend user permissions, scheduler tasks, DataHandler hooks, upgrade wizards. Keep fixtures small and named by scenario — pages.csv, be_users.csv, leads.csv — and let each test file define one scenario with several assertions. SQLite keeps CI fast; run MySQL/MariaDB in at least one matrix job if your extension uses database-specific SQL."],
+    code:["Functional test sketch", `final class LeadRepositoryTest extends FunctionalTestCase
+{
+    protected array $testExtensionsToLoad = ['ayush404/typo3-extension-test-kit'];
+
+    public function testFindPendingReturnsOnlyUnsynced(): void
+    {
+        $this->importCSVDataSet(__DIR__ . '/Fixtures/leads.csv');
+        $pending = $this->get(LeadRepository::class)->findPending();
+        self::assertCount(2, $pending);
+    }
+}
+# run: typo3DatabaseDriver=pdo_sqlite vendor/bin/phpunit -c Build/phpunit/FunctionalTests.xml`] },
+  { id:"mocks", tag:"05 / MOCK EXTERNAL APIS", title:"Fake the CRM, the AI provider, the webhook.",
+    body:["Extensions that talk to HubSpot, Salesforce, an LLM or a payment API cannot be tested against the real service: slow, flaky, rate-limited, and it writes real data. Inject the HTTP client behind an interface. In unit tests, fake it and assert the exact payload your code builds. In functional tests, point the client at a local mock server — a small PHP built-in-server script returning recorded fixture responses — and test the failure modes that actually hurt in production: timeout, 500, malformed JSON, duplicate submission, consent withdrawn.",
+    "Record fixture payloads from the provider documentation or a sandbox once, scrub them, and commit them. The test then proves your retry queue, idempotency key and error logging work without a single real API call — and CI needs no secrets, which means it runs identically for every contributor."],
+    steps:[["Interface first","HTTP client injected, never constructed inline."],["Fake in unit tests","Assert payload shape and mapping exactly."],["Mock server in functional","Recorded responses, failure modes included."],["No secrets in CI","Fixtures committed, keys never needed."]] },
+  { id:"ci", tag:"06 / CI MATRIX + DDEV", title:"Every push proves every version.",
+    body:["Locally, DDEV gives every developer the same PHP, database and TYPO3; run the suites inside it so 'works on my machine' stops being a sentence. In GitHub Actions, a matrix job per TYPO3/PHP combination installs dependencies, resolves the matching testing-framework major, and runs static checks, unit tests and functional tests on SQLite. Exclude combinations that cannot resolve — for example older PHP against newer TYPO3 — instead of forcing a green badge that lies.",
+    "Add one Playwright or Codeception acceptance test for the path that must never break — backend login, create a record, frontend renders — and run it against a seeded instance, not production. Then write the README honestly: which suites exist, which versions CI proves, and what is not tested yet. A starter kit with this wiring — composer scripts, phpunit configs, fixtures, mock helper, workflow — turns the next extension's testing from a week of clicking into copying a folder and writing assertions."],
+    code:["GitHub Actions matrix sketch", `strategy:
+  matrix:
+    include:
+      - { typo3: "^12.4", php: "8.2" }
+      - { typo3: "^13.4", php: "8.2" }
+      - { typo3: "^13.4", php: "8.3" }
+      - { typo3: "^14.0", php: "8.3" }
+      - { typo3: "^14.0", php: "8.4" }
+steps:
+  - uses: actions/checkout@v4
+  - uses: shivammathur/setup-php@v2
+    with: { php-version: "\${{ matrix.php }}", extensions: pdo_sqlite }
+  - run: composer require --no-update typo3/cms-core:"\${{ matrix.typo3 }}"
+  - run: composer update --prefer-dist
+  - run: vendor/bin/phpunit -c Build/phpunit/UnitTests.xml
+  - run: typo3DatabaseDriver=pdo_sqlite vendor/bin/phpunit -c Build/phpunit/FunctionalTests.xml`],
+    steps:[["1. Static checks","PHPStan, style, scanner, audit on every push."],["2. Unit suite","Logic proven in seconds, data providers for edges."],["3. Functional suite","Real TYPO3, CSV fixtures, SQLite in CI."],["4. Mocked APIs","Failure modes tested, no secrets, no real calls."],["5. Version matrix","TYPO3 x PHP proven per combination."],["6. Honest README","Tested vs not tested, stated plainly."]] },
+ ],
+ faqs: TESTING_FAQS_EN, ctaTitle:"Want TYPO3 extensions that arrive tested?",
+ cta:"I build TYPO3 extensions with automated unit, functional and CI testing — currently as a PHP & TYPO3 developer at NET2TYPO Web Services; personal project enquiries are welcome, considered case by case and separate from my employer.",
+};
+export function Typo3TestingGuideEn(){ return <GuidePage g={testingEn}/>; }
+const testingDe: Guide = {
+ badge:"TYPO3 TESTING · AUTOMATISIERUNG", updated:"31 Dec 2026", de:true,
+ title:"TYPO3-Extension-Tests automatisieren: Framework + CI",
+ lead:"Eine TYPO3-Extension zu bauen ist der schnelle Teil. Sie von Hand zu testen — installieren, Backend durchklicken, Formular absenden, Datenbank prüfen, auf jeder TYPO3-Version wiederholen — frisst die Woche. Die Lösung ist ein wiederverwendbares Test-Setup: Unit-Tests für Logik, Functional-Tests mit dem offiziellen TYPO3 Testing Framework für Datenbankverhalten, gemockte externe APIs und eine CI-Matrix, die v12, v13 und v14 bei jedem Push beweist.",
+ meta:"Testing Framework · PHPUnit · Fixtures · CI-Matrix",
+ url:"https://ayush404.in/de/typo3-extension-tests-automatisieren/",
+ shareTitle:"TYPO3-Extension-Tests automatisieren — Ayush Singh",
+ prompt: promptFor("https://ayush404.in/de/typo3-extension-tests-automatisieren/", "", "Dann richte automatisierte Tests für meine TYPO3-Extension nach dieser Anleitung ein: Prüfe meine TYPO3- und PHP-Versionen und wähle die passende typo3/testing-framework-Version (8.x für v12/v13, 9.x für v13/v14), lege Build/phpunit-Konfigurationen für Unit- und Functional-Tests an, schreibe zuerst Unit-Tests für reine Logik, dann Functional-Tests mit CSV-Fixtures für Datenbankverhalten, mocke jede externe API und ergänze eine GitHub-Actions-Matrix. Führe die Suites aus und zeig mir die echte Ausgabe; behaupte nie, Tests liefen, ohne sie auszuführen.", true),
+ sections: [
+  { id:"pyramide", tag:"01 / TESTPYRAMIDE FÜR TYPO3", title:"Nach Schichten automatisieren, nicht per Klick.",
+    body:["Manuelles Testen fühlt sich gründlich an und beweist kaum etwas Wiederholbares: dieselben Klicks, derselbe Happy Path, kein Protokoll. Teilen Sie die Arbeit stattdessen nach Schichten. Statische Checks (PHPStan, Code-Style, Extension Scanner, composer audit) fangen ganze Fehlerklassen, bevor etwas läuft. Unit-Tests decken reine Logik in Sekunden ab. Functional-Tests starten eine echte TYPO3-Instanz und beweisen Datenbank-, TCA-, Repository- und Berechtigungsverhalten. Ein Acceptance-Test geht den kritischen Backend- oder Frontend-Pfad im Browser. CI führt alles bei jedem Push aus, über alle Versionen.",
+    "Meine Regel: Was sich wiederholen lässt, gehört in eine Suite; manuelle Zeit bleibt für den finalen UX-Blick — fühlt sich das Backend-Modul richtig an, liest sich das Formular gut. Das ist der Unterschied zwischen Testen als Phase am Ende und Testen als Eigenschaft jedes Commits."],
+    steps:[["Statisch","PHPStan, cs-fixer, Extension Scanner, composer audit."],["Unit","Reine Logik, kein TYPO3-Boot, Sekunden."],["Functional","Echtes TYPO3 + Datenbank, CSV-Fixtures."],["Acceptance","Ein Browser-Pfad, der nie brechen darf."],["CI-Matrix","Jeder Push, TYPO3-x-PHP-Kombinationen."]] },
+  { id:"framework", tag:"02 / TYPO3 TESTING FRAMEWORK", title:"Framework-Version passend zur TYPO3-Version.",
+    body:["Das offizielle typo3/testing-framework wird vom TYPO3-Core-Team gepflegt und von Core selbst genutzt — es ist die Basis für Unit- und Functional-Tests im Extension-Ökosystem, kein Drittanbieter-Experiment. Die Versionswahl folgt Ihrer TYPO3-Unterstützung: Framework 8.x deckt TYPO3 v12 und v13 mit PHP 8.1-8.3 und PHPUnit 10/11 ab; Framework 9.x deckt TYPO3 v13 und v14 mit PHP 8.2-8.5 und PHPUnit 11-13 ab. Eine Extension für v12 bis v14 löst daher in CI pro TYPO3-Version unterschiedliche Framework-Hauptversionen auf — Bereich in composer.json deklarieren und jeden Matrix-Job passend auflösen lassen.",
+    "Das Setup ist bewusst langweilig: Framework als Dev-Dependency, UnitTests.xml, FunctionalTests.xml und Bootstraps aus vendor/typo3/testing-framework/Resources/Core/Build/ nach Build/phpunit/ kopieren und die Suites auf Tests/Unit und Tests/Functional zeigen lassen. Der Extension-Kickstarter kann dieses Gerüst generieren; einmal committen und für jede Extension wiederverwenden."],
+    code:["Installieren + Konfigurationen kopieren", `composer require --dev "typo3/testing-framework:^8.0 || ^9.0"
+mkdir -p Build/phpunit
+cp vendor/typo3/testing-framework/Resources/Core/Build/UnitTests.xml Build/phpunit/
+cp vendor/typo3/testing-framework/Resources/Core/Build/UnitTestsBootstrap.php Build/phpunit/
+cp vendor/typo3/testing-framework/Resources/Core/Build/FunctionalTests.xml Build/phpunit/
+cp vendor/typo3/testing-framework/Resources/Core/Build/FunctionalTestsBootstrap.php Build/phpunit/
+# Suites dann auf ../../Tests/Unit und ../../Tests/Functional zeigen lassen`],
+    callout:"Quelle der Versionsmatrix: offizielle TYPO3-Dokumentation, Running unit tests (docs.typo3.org). Bei neuer TYPO3-LTS erneut prüfen — Framework-Versionen bewegen sich mit Core." },
+  { id:"unit", tag:"03 / UNIT-TESTS", title:"Reine Logik zuerst, in Sekunden.",
+    body:["Bauen Sie Extension-Code so, dass die interessante Logik ohne TYPO3 testbar ist: Feld-Mapping, Validierung, Slug-Erzeugung, Consent-Prüfung, Payload-Bau, Retry-Entscheidungen. Diese Klassen nehmen einfache Werte und geben einfache Werte zurück, also ist ein Unit-Test Arrange, Act, Assert mit Data-Providern für Randfälle — leere Eingabe, Grenzlängen, Unicode, ungültige E-Mail, Consent aus. Keine Datenbank, kein Framework-Boot, die ganze Suite ist fertig, bevor der Kaffee abkühlt.",
+    "Hier verdienen KI-generierte Tests ihren Platz: Klasse und Verhaltensliste an den Assistenten, Data-Provider-Zeilen entwerfen lassen, dann ausführen. Ein generierter Test, der gegen falschen Code besteht, ist wertlos — also einmal eine Erwartung absichtlich verdrehen und die Suite fehlschlagen sehen. Ein Test, der nicht fehlschlagen kann, beweist nichts."],
+    code:["Unit-Test-Skizze (PHPUnit)", `final class LeadValidatorTest extends TestCase
+{
+    #[DataProvider('cases')]
+    public function testValidate(array $input, bool $expected): void
+    {
+        self::assertSame($expected, (new LeadValidator())->isValid($input));
+    }
+    public static function cases(): iterable
+    {
+        yield 'valid lead' => [['email' => 'a@b.de', 'consent' => true], true];
+        yield 'no consent' => [['email' => 'a@b.de', 'consent' => false], false];
+        yield 'bad email'  => [['email' => 'nope', 'consent' => true], false];
+    }
+}`] },
+  { id:"functional", tag:"04 / FUNCTIONAL-TESTS + FIXTURES", title:"Echtes TYPO3, echte Datenbank, CSV-Fixtures.",
+    body:["Functional-Tests sind das Gegenteil von Unit-Tests: größere Szenarien mit echten Abhängigkeiten. Die Testklasse erweitert FunctionalTestCase, deklariert die zu ladenden Extensions (core, backend, frontend, extbase und fluid laden standardmäßig; eigene über testExtensionsToLoad) und das Framework erzeugt pro Testklasse eine isolierte TYPO3-Instanz mit Datenbank, baut Tabellen aus TCA und ext_tables.sql und startet ein Basis-Backend. Datenbankzeilen kommen aus CSV-Fixtures per importCSVDataSet(); der erwartete Zustand wird mit assertCSVDataSet() geprüft.",
+    "Diese Schicht fängt, was Unit-Tests nicht können: Repository-Abfragen gegen echte Tabellen, Workspace- und Sprachverhalten, Backend-Berechtigungen, Scheduler-Tasks, DataHandler-Hooks, Upgrade-Wizards. Fixtures klein halten und nach Szenario benennen — pages.csv, be_users.csv, leads.csv. SQLite hält CI schnell; MySQL/MariaDB in mindestens einem Matrix-Job, wenn die Extension datenbankspezifisches SQL nutzt."],
+    code:["Functional-Test-Skizze", `final class LeadRepositoryTest extends FunctionalTestCase
+{
+    protected array $testExtensionsToLoad = ['ayush404/typo3-extension-test-kit'];
+
+    public function testFindPendingReturnsOnlyUnsynced(): void
+    {
+        $this->importCSVDataSet(__DIR__ . '/Fixtures/leads.csv');
+        $pending = $this->get(LeadRepository::class)->findPending();
+        self::assertCount(2, $pending);
+    }
+}
+# ausführen: typo3DatabaseDriver=pdo_sqlite vendor/bin/phpunit -c Build/phpunit/FunctionalTests.xml`] },
+  { id:"mocks", tag:"05 / EXTERNE APIS MOCKEN", title:"CRM, KI-Anbieter und Webhook faken.",
+    body:["Extensions, die mit HubSpot, Salesforce, einem LLM oder einer Payment-API sprechen, lassen sich nicht gegen den echten Dienst testen: langsam, instabil, rate-limitiert, und sie schreiben echte Daten. HTTP-Client hinter ein Interface injizieren. In Unit-Tests faken und die exakte Payload prüfen. In Functional-Tests den Client auf einen lokalen Mock-Server zeigen lassen — ein kleines PHP-Built-in-Server-Skript mit aufgezeichneten Fixture-Antworten — und die Fehlerfälle testen, die in Produktion wirklich wehtun: Timeout, 500, fehlerhaftes JSON, doppelte Übermittlung, widerrufener Consent.",
+    "Fixture-Payloads einmal aus Anbieter-Doku oder Sandbox aufzeichnen, bereinigen und committen. Der Test beweist dann Retry-Queue, Idempotency-Key und Fehler-Logging ohne einen einzigen echten API-Aufruf — und CI braucht keine Secrets, läuft also für jeden Contributor identisch."],
+    steps:[["Interface zuerst","HTTP-Client injiziert, nie inline gebaut."],["Fake in Unit-Tests","Payload-Form und Mapping exakt prüfen."],["Mock-Server in Functional","Aufgezeichnete Antworten, Fehlerfälle inklusive."],["Keine Secrets in CI","Fixtures committed, Keys nie nötig."]] },
+  { id:"ci", tag:"06 / CI-MATRIX + DDEV", title:"Jeder Push beweist jede Version.",
+    body:["Lokal gibt DDEV jedem Entwickler dasselbe PHP, dieselbe Datenbank und dasselbe TYPO3; Suites darin ausführen, damit 'läuft auf meiner Maschine' kein Satz mehr ist. In GitHub Actions installiert ein Matrix-Job pro TYPO3-/PHP-Kombination die Dependencies, löst die passende testing-framework-Version auf und führt statische Checks, Unit- und Functional-Tests auf SQLite aus. Nicht auflösbare Kombinationen ausschließen — etwa altes PHP gegen neues TYPO3 — statt ein grünes Badge zu erzwingen, das lügt.",
+    "Ein Playwright- oder Codeception-Acceptance-Test für den Pfad, der nie brechen darf — Backend-Login, Datensatz anlegen, Frontend rendert — gegen eine geseedete Instanz, nie Produktion. Dann das README ehrlich schreiben: welche Suites existieren, welche Versionen CI beweist und was noch nicht getestet ist. Ein Starter-Kit mit dieser Verdrahtung — Composer-Skripte, PHPUnit-Konfigurationen, Fixtures, Mock-Helper, Workflow — macht das Testen der nächsten Extension von einer Woche Klicken zu Ordner kopieren und Assertions schreiben."],
+    code:["GitHub-Actions-Matrix-Skizze", `strategy:
+  matrix:
+    include:
+      - { typo3: "^12.4", php: "8.2" }
+      - { typo3: "^13.4", php: "8.2" }
+      - { typo3: "^13.4", php: "8.3" }
+      - { typo3: "^14.0", php: "8.3" }
+      - { typo3: "^14.0", php: "8.4" }
+steps:
+  - uses: actions/checkout@v4
+  - uses: shivammathur/setup-php@v2
+    with: { php-version: "\${{ matrix.php }}", extensions: pdo_sqlite }
+  - run: composer require --no-update typo3/cms-core:"\${{ matrix.typo3 }}"
+  - run: composer update --prefer-dist
+  - run: vendor/bin/phpunit -c Build/phpunit/UnitTests.xml
+  - run: typo3DatabaseDriver=pdo_sqlite vendor/bin/phpunit -c Build/phpunit/FunctionalTests.xml`],
+    steps:[["1. Statische Checks","PHPStan, Style, Scanner, Audit bei jedem Push."],["2. Unit-Suite","Logik in Sekunden bewiesen, Data-Provider für Ränder."],["3. Functional-Suite","Echtes TYPO3, CSV-Fixtures, SQLite in CI."],["4. Gemockte APIs","Fehlerfälle getestet, keine Secrets, keine echten Aufrufe."],["5. Versionsmatrix","TYPO3 x PHP pro Kombination bewiesen."],["6. Ehrliches README","Getestet vs. nicht getestet, klar benannt."]] },
+ ],
+ faqs: TESTING_FAQS_DE, ctaTitle:"TYPO3-Extensions, die getestet ankommen?",
+ cta:"Ich baue TYPO3-Extensions mit automatisierten Unit-, Functional- und CI-Tests — aktuell als PHP- & TYPO3-Entwickler bei NET2TYPO Web Services; persönliche Projektanfragen sind willkommen, werden einzeln geprüft und sind von meinem Arbeitgeber getrennt.",
+};
+export function Typo3TestingGuideDe(){ return <GuidePage g={testingDe}/>; }

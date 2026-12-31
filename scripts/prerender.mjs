@@ -26,6 +26,8 @@ import {
   llmsFaqs,
   contentBlocksFaqs,
   phpAiFaqs,
+  testingFaqs,
+  testingFaqsDe,
 } from "../.prerender/entry-server.js";
 const template = await readFile("dist/index.html", "utf8");
 const escape = (text) =>
@@ -67,6 +69,8 @@ const routes = [
   "/lab/typo3-content-blocks-guide/",
   "/lab/headless-typo3-nuxt-vue/",
   "/lab/php-ai-agents-in-production/",
+  "/lab/typo3-extension-testing-automation/",
+  "/de/typo3-extension-tests-automatisieren/",
   ...projects.map((p) => `/work/${p.slug}/`),
   "/404.html",
 ];
@@ -170,6 +174,8 @@ for (const path of routes) {
     "/de/typo3-seo-aeo-geo/": { de:true, title:"TYPO3 SEO, AEO & GEO Anleitung für Sichtbarkeit", desc:"TYPO3 SEO, AEO und GEO Schritt für Schritt: EXT:seo, Sitemap, hreflang, Canonicals, strukturierte Daten, llms.txt und Inhalte, die KI-Systeme zitieren.", crumb:"TYPO3 SEO, AEO & GEO", kw:"TYPO3 SEO, TYPO3 AEO, TYPO3 GEO, EXT:seo, Sitemap, hreflang, llms.txt", how:"TYPO3 für SEO, AEO und GEO optimieren", faqs:seoFaqsDe, steps:[["EXT:seo installieren","composer require typo3/cms-seo und Sitemap-Site-Set einbinden."],["Technische Basis prüfen","Canonicals, hreflang, Sitemap, Robots und interne Links live prüfen."],["Strukturierte Daten ergänzen","EXT:schema für Organization, Article, FAQ und Breadcrumb."],["Inhalte zitierfähig machen","Direkte Antworten, Fragen-Überschriften, FAQ-Blöcke und llms.txt."]] },
     "/lab/typo3-search-console-indexnow/": { de:false, title:"TYPO3 Search Console, Bing, Yandex & IndexNow", desc:"Connect TYPO3 to Google Search Console, Bing and Yandex Webmaster, IndexNow and Google Analytics: sitemap submission, verification, consent and monitoring.", crumb:"TYPO3 Search Console & IndexNow", kw:"TYPO3 Search Console, Bing Webmaster, Yandex Webmaster, IndexNow, Google Analytics, sitemap", how:"How to connect TYPO3 to search tools and IndexNow", faqs:searchFaqs, steps:[["Verify and submit sitemap","Google Search Console Sitemaps report with /sitemap.xml."],["Add Bing and Yandex","Import from Search Console or verify, submit the same sitemap."],["Set up IndexNow","Host the key file and ping changed URLs on publish."],["Analytics with consent","Load Google Analytics only after consent, verify realtime."]] },
     "/de/typo3-search-console-indexnow/": { de:true, title:"TYPO3 Search Console, Bing, Yandex & IndexNow", desc:"TYPO3 mit Google Search Console, Bing und Yandex Webmaster, IndexNow und Google Analytics verbinden: Sitemap einreichen, Verifizierung, Consent und Monitoring.", crumb:"TYPO3 Search Console & IndexNow", kw:"TYPO3 Search Console, Bing Webmaster, Yandex Webmaster, IndexNow, Google Analytics, Sitemap", how:"TYPO3 mit Suchwerkzeugen und IndexNow verbinden", faqs:searchFaqsDe, steps:[["Verifizieren und Sitemap einreichen","Google Search Console Sitemaps-Bericht mit /sitemap.xml."],["Bing und Yandex ergänzen","Aus Search Console importieren oder verifizieren, gleiche Sitemap einreichen."],["IndexNow einrichten","Key-Datei hosten und geänderte URLs beim Veröffentlichen melden."],["Analytics mit Consent","Google Analytics erst nach Einwilligung laden, Echtzeit prüfen."]] },
+    "/lab/typo3-extension-testing-automation/": { de:false, date:"2026-12-31", title:"Automate TYPO3 Extension Testing: Framework + CI", desc:"Automate TYPO3 extension testing: official Testing Framework, unit and functional tests with CSV fixtures, mocked APIs and a GitHub Actions CI matrix.", crumb:"TYPO3 Extension Testing Automation", kw:"TYPO3 testing framework, typo3/testing-framework, TYPO3 unit tests, TYPO3 functional tests, PHPUnit TYPO3, CSV fixtures, TYPO3 CI, GitHub Actions TYPO3, DDEV testing", how:"How to automate TYPO3 extension testing with the Testing Framework and CI", faqs:testingFaqs, steps:[["Add static checks","PHPStan, code style, Extension Scanner and composer audit on every push."],["Write unit tests for logic","Validators, mappers and payload builders with data providers, no TYPO3 boot."],["Add functional tests with fixtures","FunctionalTestCase, testExtensionsToLoad, importCSVDataSet and assertCSVDataSet against a real database."],["Mock external APIs","Fake HTTP client in unit tests, local mock server with recorded fixtures in functional tests."],["Run a CI version matrix","GitHub Actions per TYPO3/PHP combination, matching testing-framework major, SQLite functional tests."]] },
+    "/de/typo3-extension-tests-automatisieren/": { de:true, date:"2026-12-31", title:"TYPO3-Extension-Tests automatisieren: Framework + CI", desc:"TYPO3-Extension-Tests automatisieren: offizielles Testing Framework, Unit- und Functional-Tests mit CSV-Fixtures, gemockte APIs und CI-Matrix.", crumb:"TYPO3-Extension-Tests automatisieren", kw:"TYPO3 Testing Framework, typo3/testing-framework, TYPO3 Unit-Tests, TYPO3 Functional-Tests, PHPUnit TYPO3, CSV-Fixtures, TYPO3 CI, GitHub Actions TYPO3, DDEV Tests", how:"TYPO3-Extension-Tests mit Testing Framework und CI automatisieren", faqs:testingFaqsDe, steps:[["Statische Checks ergänzen","PHPStan, Code-Style, Extension Scanner und composer audit bei jedem Push."],["Unit-Tests für Logik schreiben","Validatoren, Mapper und Payload-Builder mit Data-Providern, ohne TYPO3-Boot."],["Functional-Tests mit Fixtures","FunctionalTestCase, testExtensionsToLoad, importCSVDataSet und assertCSVDataSet gegen echte Datenbank."],["Externe APIs mocken","Fake-HTTP-Client in Unit-Tests, lokaler Mock-Server mit aufgezeichneten Fixtures in Functional-Tests."],["CI-Versionsmatrix ausführen","GitHub Actions pro TYPO3-/PHP-Kombination, passende testing-framework-Version, SQLite-Functional-Tests."]] },
   }[path];
   const isWorkHub = path === "/work/";
   const isLabHub = path === "/lab/";
@@ -332,6 +338,8 @@ for (const path of routes) {
         { "@type": "ListItem", position: 13, name: "TYPO3 Content Blocks Guide", url: identity.url + "/lab/typo3-content-blocks-guide/" },
         { "@type": "ListItem", position: 14, name: "Headless TYPO3 with Nuxt/Vue Guide", url: identity.url + "/lab/headless-typo3-nuxt-vue/" },
         { "@type": "ListItem", position: 15, name: "PHP AI Agents in Production Guide", url: identity.url + "/lab/php-ai-agents-in-production/" },
+        { "@type": "ListItem", position: 16, name: "Automate TYPO3 Extension Testing Guide", url: identity.url + "/lab/typo3-extension-testing-automation/" },
+        { "@type": "ListItem", position: 17, name: "TYPO3-Extension-Tests automatisieren Anleitung", url: identity.url + "/de/typo3-extension-tests-automatisieren/" },
       ],
     });
   if (project)
@@ -815,6 +823,8 @@ for (const path of routes) {
     "/de/typo3-seo-aeo-geo/": [["en", "/lab/typo3-seo-aeo-geo/"], ["de", "/de/typo3-seo-aeo-geo/"], ["x-default", "/lab/typo3-seo-aeo-geo/"]],
     "/lab/typo3-search-console-indexnow/": [["en", "/lab/typo3-search-console-indexnow/"], ["de", "/de/typo3-search-console-indexnow/"], ["x-default", "/lab/typo3-search-console-indexnow/"]],
     "/de/typo3-search-console-indexnow/": [["en", "/lab/typo3-search-console-indexnow/"], ["de", "/de/typo3-search-console-indexnow/"], ["x-default", "/lab/typo3-search-console-indexnow/"]],
+    "/lab/typo3-extension-testing-automation/": [["en", "/lab/typo3-extension-testing-automation/"], ["de", "/de/typo3-extension-tests-automatisieren/"], ["x-default", "/lab/typo3-extension-testing-automation/"]],
+    "/de/typo3-extension-tests-automatisieren/": [["en", "/lab/typo3-extension-testing-automation/"], ["de", "/de/typo3-extension-tests-automatisieren/"], ["x-default", "/lab/typo3-extension-testing-automation/"]],
     "/privacy/": [["en", "/privacy/"], ["de", "/de/datenschutz/"], ["x-default", "/privacy/"]],
     "/de/datenschutz/": [["en", "/privacy/"], ["de", "/de/datenschutz/"], ["x-default", "/privacy/"]],
   }[path] || [];
@@ -871,6 +881,8 @@ const lastmod = {
   "/lab/typo3-content-blocks-guide/": "2026-12-31",
   "/lab/headless-typo3-nuxt-vue/": "2026-12-31",
   "/lab/php-ai-agents-in-production/": "2026-12-31",
+  "/lab/typo3-extension-testing-automation/": "2026-12-31",
+  "/de/typo3-extension-tests-automatisieren/": "2026-12-31",
   "/lab/": "2026-12-31",
   ...Object.fromEntries(projects.map((p) => [`/work/${p.slug}/`, "2026-12-30"])),
 };
@@ -911,6 +923,8 @@ ${routes
     "/de/typo3-seo-aeo-geo/": [["en", "/lab/typo3-seo-aeo-geo/"], ["de", "/de/typo3-seo-aeo-geo/"], ["x-default", "/lab/typo3-seo-aeo-geo/"]],
     "/lab/typo3-search-console-indexnow/": [["en", "/lab/typo3-search-console-indexnow/"], ["de", "/de/typo3-search-console-indexnow/"], ["x-default", "/lab/typo3-search-console-indexnow/"]],
     "/de/typo3-search-console-indexnow/": [["en", "/lab/typo3-search-console-indexnow/"], ["de", "/de/typo3-search-console-indexnow/"], ["x-default", "/lab/typo3-search-console-indexnow/"]],
+        "/lab/typo3-extension-testing-automation/": [["en", "/lab/typo3-extension-testing-automation/"], ["de", "/de/typo3-extension-tests-automatisieren/"], ["x-default", "/lab/typo3-extension-testing-automation/"]],
+        "/de/typo3-extension-tests-automatisieren/": [["en", "/lab/typo3-extension-testing-automation/"], ["de", "/de/typo3-extension-tests-automatisieren/"], ["x-default", "/lab/typo3-extension-testing-automation/"]],
         "/privacy/": [["en", "/privacy/"], ["de", "/de/datenschutz/"], ["x-default", "/privacy/"]],
         "/de/datenschutz/": [["en", "/privacy/"], ["de", "/de/datenschutz/"], ["x-default", "/privacy/"]],
       }[r] || [];
@@ -958,6 +972,7 @@ This is Ayush's professional portfolio. Project pages describe engineering work 
 - [TYPO3 Content Blocks Guide](${identity.url}/lab/typo3-content-blocks-guide/): Editor-friendly content elements from one config.yaml plus Fluid — field reuse, backend previews, migration from hand-written TCA.
 - [Headless TYPO3 with Nuxt/Vue Guide](${identity.url}/lab/headless-typo3-nuxt-vue/): EXT:headless JSON API, Nuxt SSR/SSG rendering, SEO metadata in first HTML, protected editor preview, layered caching and publish-time invalidation.
 - [PHP AI Agents in Production](${identity.url}/lab/php-ai-agents-in-production/): Typed least-privilege tools, queued agent runs, guardrails enforced outside the model, pre-call budget checks, audit logs and evaluation sets for TYPO3/PHP developers.
+- [Automate TYPO3 Extension Testing: Framework + CI](${identity.url}/lab/typo3-extension-testing-automation/): Unit tests, functional tests with the official TYPO3 Testing Framework and CSV fixtures, mocked external APIs, PHPStan, DDEV and a GitHub Actions TYPO3 x PHP matrix. German: /de/typo3-extension-tests-automatisieren/.
 
 ## Case studies
 
@@ -1072,6 +1087,7 @@ ${p.decisions ? `- Key Decisions:\n${p.decisions.map((d) => `  * ${d.title}: ${d
 - TYPO3 Content Blocks: ${identity.url}/lab/typo3-content-blocks-guide/ — editor-friendly elements from config.yaml plus Fluid, field reuse, collections, backend previews, migration from hand-written TCA.
 - Headless TYPO3 Nuxt/Vue: ${identity.url}/lab/headless-typo3-nuxt-vue/ — EXT:headless JSON API, Nuxt SSR/SSG, SEO metadata, editor preview, layered caching and publish invalidation.
 - PHP AI agents in production: ${identity.url}/lab/php-ai-agents-in-production/ — typed least-privilege tools, queued runs, guardrails outside the model, pre-call budget checks, audit logs, evaluation sets.
+- TYPO3 extension testing automation: ${identity.url}/lab/typo3-extension-testing-automation/ (EN), ${identity.url}/de/typo3-extension-tests-automatisieren/ (DE) — typo3/testing-framework 8.x for TYPO3 v12/v13, 9.x for v13/v14, PHPUnit unit tests, FunctionalTestCase CSV fixtures importCSVDataSet, mocked APIs, PHPStan, DDEV, GitHub Actions matrix.
 - TYPO3 multilingual and hreflang: ${identity.url}/lab/typo3-multilingual-hreflang-guide/ — one page tree, site config languages en/de, languageId, base /de/, strict fallback, reciprocal hreflang x-default, self-referencing canonical, translated slugs and metadata, sitemap alternates, language menu, doorway pages location variants.
 - TYPO3 forms spam protection and GDPR: ${identity.url}/lab/typo3-forms-spam-protection-gdpr/ — honeypot, time trap, rate limiting, Powermail spam shield and double opt-in, EXT:form honeypot, captcha consent and third-party transfer, consent proof timestamp and text version, privacy notice, submission retention deletion.
 - TYPO3 security hardening: ${identity.url}/lab/typo3-security-hardening-checklist/ — supported version, security advisories, BE.requireMfa, least-privilege backend groups, Install Tool lockdown, trustedHostsPattern, composer audit, HTTPS HSTS CSP headers, upload and fileadmin rules, CSRF and form validation, backups and Status Report monitoring.
@@ -1171,6 +1187,7 @@ const ragChunks = [
   { id:"typo3-security-hardening-checklist", title:"TYPO3 Security Hardening Checklist for 2027", url:`${identity.url}/lab/typo3-security-hardening-checklist/`, content:"TYPO3 security hardening checklist 2027: supported version security advisories patching, backend MFA requireMfa least privilege user groups login rate limit, Install Tool ENABLE_INSTALL_TOOL trustedHostsPattern displayErrors secrets, extensions composer audit, HTTPS HSTS CSP Content Security Policy headers, uploads fileadmin permissions, forms CSRF validation escaping, backups restore test monitoring Status Report.", keywords:["typo3","security","hardening","mfa","backend","csp","install tool","extensions","backups","checklist"] },
   { id:"typo3-performance-core-web-vitals", title:"TYPO3 Performance and Core Web Vitals Guide", url:`${identity.url}/lab/typo3-performance-core-web-vitals/`, content:"TYPO3 performance and Core Web Vitals checklist: LCP INP CLS thresholds, field data vs Lighthouse, page cache TTFB no_cache USER_INT OPcache, hero image srcset WebP AVIF fetchpriority lazy loading, CLS dimensions aspect-ratio font-display, INP JavaScript third parties, CSS fonts, CDN Cache-Control headers.", keywords:["typo3","performance","core web vitals","cache","ttfb","lcp","cls","inp","images","speed"] },
   { id:"typo3-search-console-indexnow", title:"TYPO3 Search Console, Bing, Yandex & IndexNow", url:`${identity.url}/lab/typo3-search-console-indexnow/`, content:"Connect TYPO3 to Google Search Console, Bing Webmaster, Yandex Webmaster, IndexNow key file and URL pings, and consent-first Google Analytics. German: /de/typo3-search-console-indexnow/.", keywords:["typo3","search","console","bing","yandex","indexnow","analytics"] },
+  { id:"typo3-extension-testing-automation", title:"Automate TYPO3 Extension Testing Guide", url:`${identity.url}/lab/typo3-extension-testing-automation/`, content:"Automate TYPO3 extension testing: typo3/testing-framework 8.x TYPO3 v12 v13 PHPUnit 10 11, 9.x TYPO3 v13 v14 PHPUnit 11 12 13, unit tests pure logic, functional tests FunctionalTestCase CSV fixtures importCSVDataSet assertCSVDataSet, mocked external APIs, PHPStan cs-fixer Extension Scanner, DDEV, GitHub Actions TYPO3 PHP matrix, Playwright Codeception acceptance. German: /de/typo3-extension-tests-automatisieren/.", keywords:["typo3","testing","framework","phpunit","functional","unit","fixtures","ci","github actions","ddev"] },
   ...faqs.map(([q, a], idx) => ({
     id: `faq-${idx}`,
     title: q,

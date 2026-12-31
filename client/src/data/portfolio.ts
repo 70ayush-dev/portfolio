@@ -507,6 +507,13 @@ export const problems = [
 ];
 export const experiments = [
   [
+    "Automate TYPO3 Extension Testing: Framework + CI",
+    "Unit tests for logic, functional tests with the official TYPO3 Testing Framework and CSV fixtures, mocked external APIs, and a GitHub Actions TYPO3 x PHP matrix — manual testing only for the final UX check.",
+    "FEATURED GUIDE",
+    "TYPO3 / Testing / CI",
+    "/lab/typo3-extension-testing-automation/",
+  ],
+  [
     "PHP AI Agents in Production",
     "Tools, queues, guardrails and cost control for TYPO3/PHP developers: typed tools, budget gates in code, human approval and audit logs.",
     "FEATURED GUIDE",
