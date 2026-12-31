@@ -5,7 +5,7 @@ import CloudflareEmailGuide from "./pages/cloudflare-email-guide";
 import AntigravityFreeLlmGuide from "./pages/antigravity-free-llm-guide";
 import { Typo3CrmGuideEn, Typo3CrmGuideDe } from "./pages/typo3-crm-guide";
 import { Typo3UpgradeGuideEn, Typo3UpgradeGuideDe } from "./pages/typo3-upgrade-guide";
-import { Typo3SchemaGuideEn, Typo3SchemaGuideDe, Typo3SeoGuideEn, Typo3SeoGuideDe, Typo3SearchGuideEn, Typo3SearchGuideDe } from "./pages/typo3-series-guides";
+import { Typo3SchemaGuideEn, Typo3SchemaGuideDe, Typo3SeoGuideEn, Typo3SeoGuideDe, Typo3SearchGuideEn, Typo3SearchGuideDe, Typo3PerformanceGuideEn, Typo3SecurityGuideEn } from "./pages/typo3-series-guides";
 import NotFound from "./pages/not-found";
 import { WorkHub, LabHub } from "./pages/hubs";
 import HirePage from "./pages/hire";
@@ -40,6 +40,8 @@ function Page({ path = "/" }: { path?: string }) {
   if (normalized === "/de/typo3-seo-aeo-geo") return <Typo3SeoGuideDe />;
   if (normalized === "/lab/typo3-search-console-indexnow") return <Typo3SearchGuideEn />;
   if (normalized === "/de/typo3-search-console-indexnow") return <Typo3SearchGuideDe />;
+  if (normalized === "/lab/typo3-performance-core-web-vitals") return <Typo3PerformanceGuideEn />;
+  if (normalized === "/lab/typo3-security-hardening-checklist") return <Typo3SecurityGuideEn />;
   if (
     normalized === "/lab/custom-domain-email" ||
     normalized === "/lab/free-domain-email" ||

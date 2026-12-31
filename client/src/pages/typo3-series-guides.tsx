@@ -4,8 +4,8 @@ import { BitsText, BitsControl } from "../components/reactbits/experience";
 import { Copy, Check, Link2, Share2, Sparkles, Layers, Zap, ShieldCheck } from "lucide-react";
 
 type Section = { id: string; tag: string; title: string; body: string[]; code?: [string, string]; steps?: [string, string][]; callout?: string };
-type Guide = { badge: string; title: string; lead: string; meta: string; url: string; shareTitle: string; prompt: string; sections: Section[]; faqs: [string,string][]; ctaTitle: string; cta: string; de?: boolean };
-const CLUSTER_EN: [string,string][] = [["TYPO3 upgrade & migration","/lab/typo3-upgrade-migration/"],["TYPO3 schema JSON-LD","/lab/typo3-schema-json-ld/"],["TYPO3 SEO, AEO & GEO","/lab/typo3-seo-aeo-geo/"],["Search Console, Bing, Yandex & IndexNow","/lab/typo3-search-console-indexnow/"],["TYPO3 CRM integration","/lab/typo3-crm-integration/"]];
+type Guide = { badge: string; title: string; lead: string; meta: string; url: string; shareTitle: string; prompt: string; sections: Section[]; faqs: [string,string][]; ctaTitle: string; cta: string; de?: boolean; updated?: string };
+const CLUSTER_EN: [string,string][] = [["TYPO3 upgrade & migration","/lab/typo3-upgrade-migration/"],["TYPO3 schema JSON-LD","/lab/typo3-schema-json-ld/"],["TYPO3 SEO, AEO & GEO","/lab/typo3-seo-aeo-geo/"],["Search Console, Bing, Yandex & IndexNow","/lab/typo3-search-console-indexnow/"],["TYPO3 CRM integration","/lab/typo3-crm-integration/"],["TYPO3 performance & Core Web Vitals","/lab/typo3-performance-core-web-vitals/"],["TYPO3 security hardening","/lab/typo3-security-hardening-checklist/"]];
 const CLUSTER_DE: [string,string][] = [["TYPO3-Update & Migration","/de/typo3-update-migration/"],["TYPO3 Schema JSON-LD","/de/typo3-schema-json-ld/"],["TYPO3 SEO, AEO & GEO","/de/typo3-seo-aeo-geo/"],["Search Console, Bing, Yandex & IndexNow","/de/typo3-search-console-indexnow/"],["TYPO3-CRM-Schnittstelle","/de/typo3-crm-schnittstelle/"]];
 function CodeBlock({ title, code }: { title: string; code: string }) {
   const [copied, setCopied] = useState(false);
@@ -63,7 +63,7 @@ function GuidePage({ g }: { g: Guide }) {
       <div className="guide-hero-badge"><span>{g.badge}</span><span>TYPO3 SERIES · EN + DEUTSCH</span></div>
       <BitsText as="h1" className="guide-title">{g.title}</BitsText>
       <p className="guide-lead">{g.lead}</p>
-      <div className="guide-meta-strip"><span>{g.de ? "Anleitung von Ayush Singh" : "Engineering fieldguide by Ayush Singh"}</span><span>·</span><span>{g.meta}</span><span>·</span><span>{g.de ? "Aktualisiert 30. Dez. 2026" : "Updated 30 Dec 2026"}</span></div>
+      <div className="guide-meta-strip"><span>{g.de ? "Anleitung von Ayush Singh" : "Engineering fieldguide by Ayush Singh"}</span><span>·</span><span>{g.meta}</span><span>·</span><span>{g.de ? "Aktualisiert 30. Dez. 2026" : `Updated ${g.updated ?? "30 Dec 2026"}`}</span></div>
       <ShareBar de={g.de} url={g.url} title={g.shareTitle} />
     </header>
     <ReadingProgress />
@@ -327,3 +327,167 @@ curl -G "https://api.indexnow.org/indexnow" \\
 };
 export function Typo3SearchGuideEn(){ return <GuidePage g={searchEn}/>; }
 export function Typo3SearchGuideDe(){ return <GuidePage g={searchDe}/>; }
+
+export const PERFORMANCE_FAQS_EN: [string,string][] = [
+ ["What are good Core Web Vitals scores for a TYPO3 site?", "Google's published 'good' thresholds, assessed at the 75th percentile of real visits, are LCP up to 2.5 seconds, INP up to 200 milliseconds and CLS up to 0.1. Judge your TYPO3 site by field data in Search Console or CrUX where available, and use Lighthouse lab runs to find causes, not as the final verdict."],
+ ["Why is my TYPO3 TTFB slow?", "Common causes are pages that bypass the TYPO3 page cache (no_cache, USER_INT objects, uncached plugins), slow database queries, missing PHP OPcache, cold caches after every deploy, and hosting far from visitors. Check whether the slow page is cacheable first — a cached page and an uncached page are two different performance problems."],
+ ["Should the hero image be lazy-loaded in TYPO3?", "No. The largest above-the-fold image is usually the LCP element: load it eagerly, give it fetchpriority='high' where your markup allows, serve it at the size actually displayed with srcset, and preload it only when it is not already discoverable early in the HTML. Lazy-load images below the fold instead."],
+ ["Do I need Redis or Varnish for TYPO3 performance?", "Not automatically. TYPO3's built-in page cache plus a CDN or reverse proxy in front covers many sites. Redis helps when cache volume, multiple servers or frequent invalidation make file/database caches the bottleneck; Varnish or a CDN helps when anonymous traffic is high and pages are cacheable. Measure cache hit behaviour before adding another moving part."],
+ ["How do I stop layout shift (CLS) in TYPO3 templates?", "Reserve space before things load: width and height on images (f:image writes them from the processed file), aspect-ratio boxes for embeds and sliders, font-display: swap with self-hosted fonts, and no late-injected banners pushing content down. Then verify with a filmstrip or layout-shift attribution, not by eye alone."],
+ ["Does a 100 Lighthouse score mean Core Web Vitals pass?", "No. Lighthouse is a single lab run on simulated conditions; Core Web Vitals assessment uses real-user field data at the 75th percentile over a rolling window. Use Lighthouse to diagnose and compare before/after on the same template, and field data to know whether visitors actually pass."],
+];
+const performanceEn: Guide = {
+ badge:"TYPO3 PERFORMANCE · CORE WEB VITALS", updated:"31 Dec 2026",
+ title:"TYPO3 Performance and Core Web Vitals: Cache, Images and TTFB Checklist",
+ lead:"A practical TYPO3 performance checklist in the order that matters: measure with field data, fix TTFB and page cache first, then LCP images, CLS, INP, CSS and fonts — with the Fluid and TypoScript patterns to check in your own templates.",
+ meta:"Page cache · TTFB · LCP images · CLS · INP",
+ url:"https://ayush404.in/lab/typo3-performance-core-web-vitals/",
+ shareTitle:"TYPO3 Performance and Core Web Vitals: Cache, Images and TTFB Checklist — Ayush Singh",
+ prompt: promptFor("https://ayush404.in/lab/typo3-performance-core-web-vitals/", "Then audit and improve the performance and Core Web Vitals of my TYPO3 website following the guide: measure first, then cache/TTFB, images/LCP, CLS and INP.", ""),
+ sections: [
+  { id:"measure", tag:"01 / MEASURE FIRST", title:"Field data decides, lab data explains.",
+    body:["Core Web Vitals are three real-user metrics: Largest Contentful Paint (LCP, loading), Interaction to Next Paint (INP, responsiveness) and Cumulative Layout Shift (CLS, visual stability). Google's published 'good' thresholds at the 75th percentile are LCP up to 2.5 seconds, INP up to 200 milliseconds and CLS up to 0.1. Time to First Byte (TTFB) is not itself a Core Web Vital, but every millisecond of it is spent before LCP can even start, which is why this checklist starts at the server.",
+    "Measure in two layers. Field data — Search Console's Core Web Vitals report or CrUX — tells you whether real visitors pass, grouped by URL patterns. Lab data — Lighthouse or PageSpeed Insights on a representative template — tells you why. Record a baseline per template type (home, article, listing, landing page) before changing anything, and re-measure the same URLs the same way after. A single homepage score is not a performance strategy."],
+    steps:[["Baseline by template","One URL per template type, mobile first. Note LCP element, TTFB, total weight and request count."],
+    ["Find the LCP element","Lighthouse names it. On TYPO3 pages it is usually the hero image or the main heading — the fix differs completely."],
+    ["Separate cached vs uncached","Test a page twice: first hit after cache clear, second hit warm. The gap is your cache story."]] },
+  { id:"ttfb-cache", tag:"02 / TTFB & PAGE CACHE", title:"Make TYPO3 serve from cache.",
+    body:["TYPO3's page cache is the single biggest TTFB lever on a classic site. A cacheable page should be rendered once and then served without rebuilding content elements, menus and data processors on every request. The usual reasons a page silently misses the cache: config.no_cache left on, USER_INT or COA_INT objects in TypoScript, uncached plugin actions, and content that varies per visitor baked into otherwise public pages. Audit your TypoScript and plugin configuration for those before touching the server.",
+    "Then check the runtime basics: PHP OPcache enabled in production, a supported PHP version for your TYPO3 LTS, database indexes healthy, and caches warmed after deploys instead of letting the first visitors pay for cold caches. Cache lifetime and invalidation should follow your editorial reality — cache tags flushed on publish beat very short lifetimes that keep the server busy re-rendering unchanged pages."],
+    code:["TypoScript: audit cache killers", `# Search your TypoScript / site package for these first:
+# config.no_cache = 1        -> remove in production
+# USER_INT / COA_INT         -> uncached objects, justify each one
+# plugin tx_* with no_cache  -> check Extbase plugin settings
+
+# Cache lifetime follows editorial cadence, not fear:
+config.cache_period = 86400
+# Flush by cache tag on publish instead of short TTLs.`],
+    callout:"Personalised fragments do not make the whole page uncacheable by default. Isolate the dynamic part; keep the page around it cached." },
+  { id:"images-lcp", tag:"03 / IMAGES & LCP", title:"The hero image is the metric.",
+    body:["On most TYPO3 templates LCP is an image, and the common failure is an editor-uploaded original served far larger than its display size. Use TYPO3's image processing (f:image / f:uri.image with width and crop variants) so every breakpoint gets a right-sized file, add srcset/sizes so phones do not download desktop images, and prefer modern formats such as WebP or AVIF where your image processing and hosting support them. Check what your GraphicsMagick/ImageMagick setup actually produces instead of assuming.",
+    "Loading order matters as much as size. The LCP image must be discoverable in the initial HTML as a real img element — not a CSS background, not injected by JavaScript, and never loading='lazy'. Give it fetchpriority='high' where possible, preload it only when the browser would otherwise find it late, and lazy-load everything below the fold so it stops competing for bandwidth."],
+    code:["Fluid: hero eager, below-fold lazy", `<!-- Hero / LCP image: eager, right-sized, dimensions set -->
+<f:image image="{hero}" width="1600" height="900"
+  additionalAttributes="{fetchpriority: 'high'}" />
+
+<!-- Below the fold: lazy, still right-sized -->
+<f:image image="{item.image}" width="800"
+  additionalAttributes="{loading: 'lazy'}" />`],
+    steps:[["Right-size every breakpoint","srcset with real widths, sizes matching your layout, no 3000px originals in a 400px slot."],
+    ["Modern formats","WebP/AVIF where supported, with a sane fallback; verify file sizes after processing."],
+    ["Alt text stays","Performance work is not a reason to strip alt attributes editors maintain."]] },
+  { id:"cls", tag:"04 / CLS", title:"Reserve the space before it loads.",
+    body:["CLS is the layout jumping while the page loads: images without dimensions, web fonts swapping, sliders and embeds expanding, cookie or announcement banners pushing content down. TYPO3 helps here — f:image writes width and height from the processed image, so with responsive CSS (max-width: 100%, height: auto) the browser reserves the right box before the file arrives. Hand-built img tags via f:uri.image lose that unless you add the attributes yourself, which is a classic source of shift.",
+    "Apply the same reserve-space rule to everything asynchronous: aspect-ratio for video and map embeds, min-height for slider and teaser containers, self-hosted fonts with font-display: swap, and banners that overlay or reserve space instead of inserting above content. Consent banners deserve a specific check — they appear for first-time visitors, exactly the visits field data counts."] },
+  { id:"inp-js", tag:"05 / INP & JAVASCRIPT", title:"Less JavaScript, later JavaScript.",
+    body:["INP measures how quickly the page responds to taps and clicks across the whole visit. On TYPO3 sites the culprits are familiar: slider, gallery, menu and tracking scripts loaded site-wide whether the page uses them or not, long tasks from third-party embeds, and heavy handlers on scroll or resize. Load component JavaScript only on pages that render the component, defer what is not needed for first paint, and audit third parties by what they cost, not by who asked for them.",
+    "Keep the main thread free around interactions: avoid synchronous work in click handlers, break up long initialisation, and let the browser paint feedback first. Then verify on a mid-range phone profile, not only a desktop — INP failures hide on fast hardware. Consent-gated analytics, as covered in the search-tools guide in this series, also keeps third-party cost off the page until a visitor agrees."] },
+  { id:"css-fonts", tag:"06 / CSS & FONTS", title:"Critical CSS small, fonts self-hosted.",
+    body:["Render-blocking CSS delays first paint, so the goal is a lean stylesheet for the first screen and the rest loaded without blocking. Whether you bundle with a frontend build or TYPO3's asset handling, check the same things: unused framework CSS shipped to every page, duplicate libraries from extensions, and compression (gzip/Brotli) actually enabled at the server or CDN. Extension assets are the usual surprise — list what each page loads and ask why.",
+    "Fonts: self-host WOFF2 files in your site package, load only the weights and styles in use, subset where your licence allows, and use font-display: swap. Self-hosting also removes an extra third-party connection and the privacy questions that come with it, which matters for European TYPO3 sites."] },
+  { id:"cdn-headers", tag:"07 / CDN & HEADERS", title:"Cache at the edge, honestly.",
+    body:["A CDN or reverse proxy in front of TYPO3 can serve cacheable HTML and static assets close to visitors, but only if Cache-Control headers tell the truth. Static assets with versioned filenames can be cached long; HTML needs a policy that matches your publish workflow and invalidation, not wishful thinking. Logged-in, preview and form-result responses must stay private and uncached at shared layers — one cached private page is a security incident, not a performance win.",
+    "Verify with response headers on live URLs: cache status, age, compression and content type. After publishing a change, confirm the new version is what visitors get and how long the old one can survive. That publish-to-live check belongs in the same routine as the sitemap and indexing checks in this series."],
+    code:["Check live cache behaviour", `curl -sI https://example.com/ | grep -iE 'cache|age|content-encoding'
+# Repeat for: a static asset, a logged-in page, a preview URL.
+# Private responses must show private / no-store.`] },
+  { id:"checklist", tag:"08 / CHECKLIST", title:"The order to work in.",
+    body:["Performance work fails when it starts with the fun part. Work in this order, re-measuring after each layer so you know what actually moved:"],
+    steps:[["1. Measure","Field data by template, Lighthouse for causes, cached vs uncached TTFB noted."],
+    ["2. Cache & TTFB","Page cache actually hitting, no_cache and USER_INT audited, OPcache on, caches warmed after deploy."],
+    ["3. LCP image","Right-sized srcset, modern format, eager with fetchpriority, discoverable in first HTML."],
+    ["4. CLS","Dimensions on images, aspect-ratio on embeds, font-display swap, banners not pushing content."],
+    ["5. INP","Component JS only where used, deferred, third parties audited, tested on a mid-range phone profile."],
+    ["6. CSS & fonts","Lean critical CSS, compression verified, self-hosted subset fonts, only used weights."],
+    ["7. Edge & headers","CDN policy matches publishing, private responses never shared-cached, headers checked live."],
+    ["8. Re-measure & monitor","Same URLs, same method; then watch field data as templates and editors change content."]],
+    callout:"No checklist guarantees a score. Editors uploading huge images or a new third-party script can undo a month of work — monitoring field data is part of the job, not an extra." },
+ ],
+ faqs: PERFORMANCE_FAQS_EN, ctaTitle:"TYPO3 site feeling slow?",
+ cta:"I work on TYPO3 performance — page cache and TTFB audits, image and LCP fixes in Fluid templates, CLS/INP cleanup and cache-header checks — currently as a PHP & TYPO3 developer at NET2TYPO Web Services; personal project enquiries are welcome, considered case by case and separate from my employer.",
+};
+export function Typo3PerformanceGuideEn(){ return <GuidePage g={performanceEn}/>; }
+
+export const SECURITY_FAQS_EN: [string,string][] = [
+ ["What is the first TYPO3 security step for 2027?", "Confirm the site runs a TYPO3 version that still receives security fixes, subscribe to TYPO3 security advisories, and apply core security releases promptly. Hardening settings cannot compensate for a known, patched vulnerability left unpatched, or for an end-of-life version with no fixes coming."],
+ ["Should MFA be mandatory for every TYPO3 backend user?", "For administrators, yes — make it non-negotiable. TYPO3 ships TOTP-based MFA and recovery codes in the core, and BE.requireMfa can enforce it (for all backend users, or for administrators only, depending on the value). Extending it to every editor is the stronger default where the team can support enrolment and recovery."],
+ ["Is hiding the TYPO3 backend path enough security?", "No. Moving or restricting the backend path reduces noise, but it is not authentication. Combine it with MFA, least-privilege groups, login rate limiting, HTTPS everywhere and, where the organisation allows, VPN or IP allowlisting in front of the backend."],
+ ["How do I lock the TYPO3 Install Tool in production?", "Remove the ENABLE_INSTALL_TOOL file when you are not actively using it, and use a strong, unique Install Tool password that is not shared with any backend account. The Install Tool can change system-wide settings, so treat access to it like server access and review who knows the password."],
+ ["Do I need a Content Security Policy on a TYPO3 site?", "A CSP is strongly recommended: it tells browsers which sources may load scripts, styles, images and frames, which makes cross-site scripting harder to exploit. TYPO3 has a CSP API and backend module — start in report-only mode, read the reports, fix legitimate sources, then enforce."],
+ ["How often should TYPO3 extensions be audited?", "At every security release, at every upgrade, and on a regular review cycle. Remove extensions that are unused, check composer audit output for known vulnerabilities in dependencies, and prefer maintained extensions with a clear update path. Inactive code can still be reachable."],
+];
+const securityEn: Guide = {
+ badge:"TYPO3 SECURITY · HARDENING CHECKLIST", updated:"31 Dec 2026",
+ title:"TYPO3 Security Hardening Checklist for 2027",
+ lead:"A practical TYPO3 security checklist for 2027, in the order that matters: supported version and security releases first, then backend MFA and least privilege, Install Tool and configuration, extensions, HTTPS and CSP headers, uploads, forms, backups and monitoring — with the settings to check in your own installation.",
+ meta:"MFA · Least privilege · CSP · Security releases",
+ url:"https://ayush404.in/lab/typo3-security-hardening-checklist/",
+ shareTitle:"TYPO3 Security Hardening Checklist for 2027 — Ayush Singh",
+ prompt: promptFor("https://ayush404.in/lab/typo3-security-hardening-checklist/", "Then audit and harden the security of my TYPO3 website following the guide: supported version and security releases, backend MFA and least privilege, Install Tool, configuration, extensions, HTTPS/CSP headers, uploads, forms, backups and monitoring. Ask me before changing accounts, passwords or server settings.", ""),
+ sections: [
+  { id:"supported-version", tag:"01 / SUPPORTED VERSION", title:"Patchable beats hardened.",
+    body:["Security starts with a version that can still be patched. Check your TYPO3 version against the official support roadmap: only supported releases receive security fixes, and once a version reaches end of life, every new advisory is a permanent exposure until you upgrade. If an upgrade is due in 2027, plan it now instead of discovering the deadline during an incident — the upgrade and migration guide in this series covers the process.",
+    "Then make patching routine. Subscribe to TYPO3 security advisories, know who applies core security releases and how quickly, and keep PHP and server components on supported versions too. Test on staging, deploy, and verify the live version afterwards. A hardening checklist applied to an unpatched core is decoration."],
+    steps:[["Version check","TYPO3, PHP and key extensions all on supported releases, with end-of-life dates noted in the calendar."],
+    ["Advisory owner","One named person receives TYPO3 security advisories and owns the patch decision."],
+    ["Patch routine","Staging test, deploy, verify live version — rehearsed before an urgent release arrives."]] },
+  { id:"backend-access", tag:"02 / BACKEND ACCESS", title:"MFA on, privileges minimal.",
+    body:["The backend is the most valuable door into a TYPO3 site: whoever gets in can change content, upload files and, with admin rights, create users. Give every person their own account — no shared logins — so actions and incidents can be attributed. Enforce MFA: TYPO3 ships TOTP and recovery codes in the core, and BE.requireMfa makes the second factor mandatory instead of optional. Administrators first, ideally every editor. Store recovery codes somewhere safe and offline, and define what happens when someone loses their device.",
+    "Apply least privilege through backend user groups: each role sees only the modules, page trees, file mounts and fields it needs. Keep administrator and system maintainer rights to the few people who truly need them, and let technical staff work in a restricted account day to day. Review accounts regularly and disable access immediately when someone leaves or an agency engagement ends — stale accounts are a classic way back in."],
+    code:["additional.php: backend hardening", `<?php
+// config/system/additional.php — adapt values to your team
+$GLOBALS['TYPO3_CONF_VARS']['BE']['requireMfa'] = 1; // 1 = all BE users
+$GLOBALS['TYPO3_CONF_VARS']['BE']['loginRateLimit'] = 5;
+$GLOBALS['TYPO3_CONF_VARS']['BE']['loginRateLimitInterval'] = '15 minutes';
+$GLOBALS['TYPO3_CONF_VARS']['BE']['sessionTimeout'] = 3600;
+$GLOBALS['TYPO3_CONF_VARS']['BE']['lockSSL'] = true;`],
+    callout:"Login rate limiting slows brute-force attempts; it does not replace MFA. A stolen password plus a second factor is a failed login. A stolen password alone should never be enough." },
+  { id:"install-tool-config", tag:"03 / INSTALL TOOL & CONFIG", title:"Lock the master key away.",
+    body:["The Install Tool can change system-wide settings, so in production it stays locked: no ENABLE_INSTALL_TOOL file left behind after maintenance, and a strong, unique Install Tool password that differs from every backend password. Know who knows it, and rotate it when that group changes.",
+    "Review the production configuration with the same suspicion. trustedHostsPattern must name your real domains — never a catch-all that accepts any Host header. displayErrors stays off for visitors, devIPmask stays empty outside local development, and debug output never reaches production. Secrets such as database credentials and API keys live in environment configuration, not in version control, and not in page content or TypoScript constants that editors can read."],
+    steps:[["Install Tool locked","ENABLE_INSTALL_TOOL removed after use; unique password; holders reviewed."],
+    ["Trusted hosts exact","trustedHostsPattern lists real domains only, verified after domain changes."],
+    ["No debug in production","displayErrors off, devIPmask empty, error pages generic for visitors."],
+    ["Secrets out of git","Credentials via environment config; rotate anything ever committed."]] },
+  { id:"extensions", tag:"04 / EXTENSIONS & COMPOSER", title:"Every extension is attack surface.",
+    body:["Extensions extend TYPO3 — and its risk. Inventory what is installed, remove what is unused (inactive code can still be reachable), and check that each remaining extension is maintained and compatible with your TYPO3 version. Prefer extensions from trusted sources with a visible release history, and read changelogs for security fixes the same way you read core advisories.",
+    "Use Composer as a security tool, not just an installer: run composer audit to surface known vulnerabilities in dependencies, keep the lock file committed so deployments are reproducible, and update dependencies deliberately with testing instead of in a panic. Custom extensions deserve the same discipline — code review, no secrets in the repository, and input handling that assumes hostile data."],
+    code:["Composer: audit dependencies", `composer audit          # known vulnerabilities in dependencies
+composer outdated       # what is behind, and by how much
+composer remove vendor/unused-extension   # shrink the surface`] },
+  { id:"https-headers-csp", tag:"05 / HTTPS, HEADERS & CSP", title:"Encrypt everything, declare everything.",
+    body:["Serve the whole site — frontend, backend, forms and downloads — over HTTPS with a valid certificate, redirect HTTP to HTTPS, and send HSTS so browsers never fall back to plain HTTP. Mixed content (HTTPS pages loading HTTP assets) breaks both security and trust; fix the asset URLs instead of ignoring the warnings.",
+    "Add the standard security headers: X-Content-Type-Options: nosniff, a Referrer-Policy, a frame policy against clickjacking, and a restrictive Permissions-Policy. Then build a Content Security Policy with TYPO3's CSP API: start report-only, read the violation reports in the CSP backend module, allow the legitimate sources your templates and embeds need, and switch to enforcing. A CSP copied blindly from another site usually breaks embeds or allows everything — neither helps."],
+    code:["Security headers to verify live", `curl -sI https://example.com/ | grep -iE \\
+  'strict-transport|content-security|x-content-type|referrer-policy|permissions-policy'
+# Every header present, values intentional — not copied blind.`] },
+  { id:"uploads-files", tag:"06 / UPLOADS & FILE PERMISSIONS", title:"Uploaded files are untrusted code candidates.",
+    body:["File uploads are where editors and attackers meet. Restrict which file types editors may upload, keep TYPO3's file type checks intact, and make sure uploaded files can never execute as code: the web server must not run PHP from fileadmin or any upload directory. Files in fileadmin are served directly by the web server, not by TYPO3, so give that folder its own rules.",
+    "On the server, apply least privilege to the filesystem: the web server writes only where TYPO3 needs it (var, fileadmin, processed files), configuration and code stay read-only for the web process, and sensitive paths such as config, .env files and version-control directories are never web-accessible. Verify by trying to fetch them — a 403 or 404 is the only acceptable answer."],
+    steps:[["Upload types restricted","Only the file types editors need; no executable extensions."],
+    ["No code execution in uploads","Web server rules verified for fileadmin and upload folders."],
+    ["Writable dirs minimal","Web process writes only where TYPO3 requires it."],
+    ["Sensitive paths blocked","config, .env, .git not fetchable over HTTP — tested, not assumed."]] },
+  { id:"forms-input", tag:"07 / FORMS & INPUT", title:"Validate on the server, escape on output.",
+    body:["Every form is an input channel: contact forms, search, login, registration, file upload. Validate and filter input on the server — client-side checks are a usability aid, not security — and escape output in Fluid templates so user content cannot become markup. Keep TYPO3's CSRF protection intact in backend and custom forms, and add spam protection and rate limits to public forms so they cannot be abused for mail flooding or credential stuffing.",
+    "The same rule covers custom code and integrations: database queries through prepared statements and TYPO3's query builder, never string-built SQL with user input; API keys scoped to the minimum permissions; webhook and API endpoints authenticated. If your site connects a CRM or other external system, the CRM integration guide in this series covers the credential and data-flow side."] },
+  { id:"backups-monitoring", tag:"08 / BACKUPS & MONITORING", title:"Plan for the bad day.",
+    body:["Hardening reduces risk; backups and monitoring decide how a bad day ends. Keep automated backups of database and files, stored separately from the web server, and — the step everyone skips — test restoring them. An untested backup is a hope, not a recovery plan. Know how long a restore takes and what data would be lost.",
+    "Watch the site while it is healthy: check TYPO3's Status Report in the Reports module for its own security warnings, monitor uptime and certificate expiry, and keep an eye on backend login activity and file changes. Write down the incident basics before you need them: who is called, where backups live, how the site is taken offline, and how users are informed."],
+    callout:"Restore test, not backup job. The green tick on a backup schedule proves a file was written. Only a restore proves you can recover." },
+  { id:"checklist", tag:"09 / CHECKLIST", title:"The order to work in.",
+    body:["Work top-down; each layer assumes the ones above it. Re-check after every upgrade, team change and new extension:"],
+    steps:[["1. Supported & patched","TYPO3/PHP supported, advisories subscribed, security releases applied promptly."],
+    ["2. Backend locked down","Personal accounts, MFA enforced, least-privilege groups, stale accounts disabled."],
+    ["3. Install Tool & config","Install Tool locked, trusted hosts exact, debug off, secrets out of git."],
+    ["4. Extensions audited","Unused removed, composer audit clean or consciously accepted, maintained sources only."],
+    ["5. HTTPS & headers","HTTPS everywhere, HSTS, nosniff/referrer/frame headers, CSP enforced after report-only."],
+    ["6. Uploads & permissions","Upload types restricted, no execution in fileadmin, sensitive paths not web-accessible."],
+    ["7. Forms & input","Server-side validation, escaped output, CSRF intact, spam and rate limits on public forms."],
+    ["8. Backups & monitoring","Backups restore-tested, Status Report checked, incident basics written down."]],
+    callout:"No checklist makes a site unhackable. The goal for 2027 is a site that is patchable, least-privilege by default, monitored, and recoverable — with an owner for each of those words." },
+ ],
+ faqs: SECURITY_FAQS_EN, ctaTitle:"TYPO3 site due a security review?",
+ cta:"I work on TYPO3 security hardening — version and patch audits, backend MFA and permission cleanup, CSP and header setup, extension reviews and backup checks — currently as a PHP & TYPO3 developer at NET2TYPO Web Services; personal project enquiries are welcome, considered case by case and separate from my employer.",
+};
+export function Typo3SecurityGuideEn(){ return <GuidePage g={securityEn}/>; }

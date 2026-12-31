@@ -16,6 +16,8 @@ import {
   seoFaqsDe,
   searchFaqs,
   searchFaqsDe,
+  performanceFaqs,
+  securityFaqs,
 } from "../.prerender/entry-server.js";
 const template = await readFile("dist/index.html", "utf8");
 const escape = (text) =>
@@ -47,6 +49,8 @@ const routes = [
   "/de/typo3-seo-aeo-geo/",
   "/lab/typo3-search-console-indexnow/",
   "/de/typo3-search-console-indexnow/",
+  "/lab/typo3-performance-core-web-vitals/",
+  "/lab/typo3-security-hardening-checklist/",
   ...projects.map((p) => `/work/${p.slug}/`),
   "/404.html",
 ];
@@ -130,6 +134,8 @@ for (const path of routes) {
   const isUpgradeGuide = path === "/lab/typo3-upgrade-migration/";
   const isUpgradeGuideDe = path === "/de/typo3-update-migration/";
   const series = {
+    "/lab/typo3-security-hardening-checklist/": { de:false, date:"2026-12-31", title:"TYPO3 Security Hardening Checklist for 2027", desc:"TYPO3 security hardening checklist for 2027: supported version and security releases, backend MFA and least privilege, Install Tool lockdown, extension audit, HTTPS and CSP headers, uploads, forms, backups.", crumb:"TYPO3 Security Hardening Checklist", kw:"TYPO3 security, TYPO3 hardening, TYPO3 security checklist, TYPO3 MFA, TYPO3 backend security, TYPO3 CSP, TYPO3 Install Tool, TYPO3 security updates", how:"How to harden TYPO3 security for 2027", faqs:securityFaqs, steps:[["Run a supported, patched TYPO3","Check version support, subscribe to security advisories, apply security releases promptly."],["Lock down backend access","Personal accounts, enforce MFA with BE.requireMfa, least-privilege groups, disable stale accounts."],["Lock Install Tool and config","Remove ENABLE_INSTALL_TOOL, exact trustedHostsPattern, debug off, secrets out of git."],["Audit extensions and headers","Remove unused extensions, composer audit, HTTPS with HSTS and an enforced Content Security Policy."]] },
+    "/lab/typo3-performance-core-web-vitals/": { de:false, date:"2026-12-31", title:"TYPO3 Performance & Core Web Vitals: Cache, Images, TTFB", desc:"TYPO3 performance and Core Web Vitals checklist: measure field data, fix page cache and TTFB, right-size LCP images, stop CLS, cut INP JavaScript, CDN headers.", crumb:"TYPO3 Performance & Core Web Vitals", kw:"TYPO3 performance, TYPO3 Core Web Vitals, TYPO3 cache, TYPO3 TTFB, TYPO3 LCP, TYPO3 image optimization, CLS, INP, TYPO3 speed", how:"How to improve TYPO3 performance and Core Web Vitals", faqs:performanceFaqs, steps:[["Measure field and lab data","Search Console Core Web Vitals by template, Lighthouse for causes, cached vs uncached TTFB."],["Fix page cache and TTFB","Audit no_cache and USER_INT, OPcache on, cache tags flushed on publish."],["Optimise LCP images","Right-sized srcset, WebP/AVIF, hero eager with fetchpriority, below-fold lazy."],["Stop CLS and cut INP","Image dimensions, aspect-ratio embeds, font-display swap, component JS only where used."]] },
     "/lab/typo3-schema-json-ld/": { de:false, title:"TYPO3 Schema JSON-LD Guide with EXT:schema", desc:"TYPO3 schema JSON-LD step by step with EXT:schema (brotkrueml/schema): Organization, Article, FAQ and Breadcrumb structured data, testing and common mistakes.", crumb:"TYPO3 Schema JSON-LD", kw:"TYPO3 schema, TYPO3 JSON-LD, EXT:schema, brotkrueml/schema, structured data, schema.org", how:"How to add schema JSON-LD to TYPO3", faqs:schemaFaqs, steps:[["Install EXT:schema","composer req brotkrueml/schema and activate the extension."],["Add core types","Organization, WebSite and BreadcrumbList first, then Article or FAQ where real."],["Source values from fields","Use the same fields editors maintain so markup matches visible content."],["Validate","Check Admin Panel output, Rich Results Test and Schema Markup Validator."]] },
     "/de/typo3-schema-json-ld/": { de:true, title:"TYPO3 Schema JSON-LD Anleitung mit EXT:schema", desc:"TYPO3 Schema JSON-LD Schritt für Schritt mit EXT:schema (brotkrueml/schema): Organization, Article, FAQ und Breadcrumb, Testen und typische Fehler vermeiden.", crumb:"TYPO3 Schema JSON-LD", kw:"TYPO3 Schema, TYPO3 JSON-LD, EXT:schema, brotkrueml/schema, strukturierte Daten, schema.org", how:"Schema JSON-LD zu TYPO3 hinzufügen", faqs:schemaFaqsDe, steps:[["EXT:schema installieren","composer req brotkrueml/schema und Extension aktivieren."],["Kerntypen ergänzen","Zuerst Organization, WebSite und BreadcrumbList, dann Article oder FAQ wo echt."],["Werte aus Feldern","Dieselben Felder nutzen, die Redakteure pflegen."],["Validieren","Admin Panel, Rich Results Test und Schema Markup Validator prüfen."]] },
     "/lab/typo3-seo-aeo-geo/": { de:false, title:"TYPO3 SEO, AEO & GEO Guide: Rank and Get Cited", desc:"TYPO3 SEO, AEO and GEO step by step: EXT:seo, sitemap, hreflang, canonicals, structured data, llms.txt and content that search and AI engines can cite.", crumb:"TYPO3 SEO, AEO & GEO", kw:"TYPO3 SEO, TYPO3 AEO, TYPO3 GEO, EXT:seo, sitemap, hreflang, llms.txt", how:"How to optimise TYPO3 for SEO, AEO and GEO", faqs:seoFaqs, steps:[["Install EXT:seo","composer require typo3/cms-seo and include the sitemap site set."],["Verify technical base","Canonicals, hreflang, sitemap, robots and internal links on the live site."],["Add structured data","EXT:schema for Organization, Article, FAQ and Breadcrumb markup."],["Make content citable","Direct answers, question headings, FAQ blocks and llms.txt."]] },
@@ -288,6 +294,8 @@ for (const path of routes) {
         { "@type": "ListItem", position: 3, name: "Free LLM Models in Antigravity: Complete Setup Guide", url: identity.url + "/lab/antigravity-free-llm-models/" },
         { "@type": "ListItem", position: 4, name: "TYPO3 CRM Integration Guide", url: identity.url + "/lab/typo3-crm-integration/" },
         { "@type": "ListItem", position: 5, name: "TYPO3-CRM-Schnittstelle Anleitung", url: identity.url + "/de/typo3-crm-schnittstelle/" },
+        { "@type": "ListItem", position: 6, name: "TYPO3 Performance and Core Web Vitals Guide", url: identity.url + "/lab/typo3-performance-core-web-vitals/" },
+        { "@type": "ListItem", position: 7, name: "TYPO3 Security Hardening Checklist for 2027", url: identity.url + "/lab/typo3-security-hardening-checklist/" },
       ],
     });
   if (project)
@@ -701,7 +709,7 @@ for (const path of routes) {
       { "@type":"ListItem", position:1, name: series.de ? "Start" : "Home", item: identity.url + (series.de ? "/de/" : "/") },
       { "@type":"ListItem", position:2, name:"Lab", item: identity.url + "/lab/" },
       { "@type":"ListItem", position:3, name: series.crumb, item: identity.url + path } ] });
-    graph.push({ "@type":"TechArticle", headline:title, description, url:identity.url+path, author:{ "@id":person["@id"] }, datePublished:"2026-12-30", dateModified:"2026-12-30", inLanguage: series.de ? "de" : "en", proficiencyLevel:"Intermediate", dependencies:"TYPO3 v11-v14, PHP, Composer", keywords: series.kw });
+    graph.push({ "@type":"TechArticle", headline:title, description, url:identity.url+path, author:{ "@id":person["@id"] }, datePublished: series.date ?? "2026-12-30", dateModified: series.date ?? "2026-12-30", inLanguage: series.de ? "de" : "en", proficiencyLevel:"Intermediate", dependencies:"TYPO3 v11-v14, PHP, Composer", keywords: series.kw });
     graph.push({ "@type":"HowTo", name: series.how, description, inLanguage: series.de ? "de" : "en",
       tool:[{ "@type":"HowToTool", name:"TYPO3 v11-v14" },{ "@type":"HowToTool", name:"Composer" }],
       step: series.steps.map(([name,text],i)=>({ "@type":"HowToStep", position:i+1, name, text, url:`${identity.url}${path}#ai-prompt` })) });
@@ -817,6 +825,9 @@ const lastmod = {
   "/de/typo3-seo-aeo-geo/": "2026-12-30",
   "/lab/typo3-search-console-indexnow/": "2026-12-30",
   "/de/typo3-search-console-indexnow/": "2026-12-30",
+  "/lab/typo3-performance-core-web-vitals/": "2026-12-31",
+  "/lab/typo3-security-hardening-checklist/": "2026-12-31",
+  "/lab/": "2026-12-31",
   ...Object.fromEntries(projects.map((p) => [`/work/${p.slug}/`, "2026-12-30"])),
 };
 await writeFile(
@@ -893,6 +904,8 @@ This is Ayush's professional portfolio. Project pages describe engineering work 
 - [TYPO3 Schema JSON-LD Guide](${identity.url}/lab/typo3-schema-json-ld/): Structured data with EXT:schema (brotkrueml/schema), Organization/Article/FAQ/Breadcrumb, validation. German: /de/typo3-schema-json-ld/.
 - [TYPO3 SEO, AEO & GEO Guide](${identity.url}/lab/typo3-seo-aeo-geo/): EXT:seo, sitemap, hreflang, canonicals, structured data, llms.txt, citable content. German: /de/typo3-seo-aeo-geo/.
 - [TYPO3 Search Console, Bing, Yandex & IndexNow](${identity.url}/lab/typo3-search-console-indexnow/): Sitemap submission, verification, IndexNow pings, consent-first Google Analytics. German: /de/typo3-search-console-indexnow/.
+- [TYPO3 Performance and Core Web Vitals Guide](${identity.url}/lab/typo3-performance-core-web-vitals/): Field-data measurement, page cache and TTFB audit, LCP image optimisation, CLS and INP fixes, CSS/fonts and CDN cache headers.
+- [TYPO3 Security Hardening Checklist for 2027](${identity.url}/lab/typo3-security-hardening-checklist/): Supported version and security releases, backend MFA and least privilege, Install Tool and configuration lockdown, extension and Composer audit, HTTPS/HSTS/CSP headers, uploads and file permissions, form input validation, restore-tested backups and monitoring.
 
 ## Case studies
 
@@ -1001,6 +1014,8 @@ ${p.decisions ? `- Key Decisions:\n${p.decisions.map((d) => `  * ${d.title}: ${d
 - Schema JSON-LD: ${identity.url}/lab/typo3-schema-json-ld/ (EN), ${identity.url}/de/typo3-schema-json-ld/ (DE) — EXT:schema brotkrueml/schema, Organization/Article/FAQ/Breadcrumb, Rich Results validation.
 - SEO, AEO & GEO: ${identity.url}/lab/typo3-seo-aeo-geo/ (EN), ${identity.url}/de/typo3-seo-aeo-geo/ (DE) — EXT:seo, cs_seo, sitemap, hreflang, canonicals, llms.txt, citable content.
 - Search Console, Bing, Yandex, IndexNow, Analytics: ${identity.url}/lab/typo3-search-console-indexnow/ (EN), ${identity.url}/de/typo3-search-console-indexnow/ (DE) — verification, sitemap submission, IndexNow key file and pings, consent-first GA.
+- TYPO3 security hardening: ${identity.url}/lab/typo3-security-hardening-checklist/ — supported version, security advisories, BE.requireMfa, least-privilege backend groups, Install Tool lockdown, trustedHostsPattern, composer audit, HTTPS HSTS CSP headers, upload and fileadmin rules, CSRF and form validation, backups and Status Report monitoring.
+- TYPO3 performance and Core Web Vitals: ${identity.url}/lab/typo3-performance-core-web-vitals/ — LCP/INP/CLS thresholds at p75, page cache and TTFB, no_cache/USER_INT audit, f:image srcset and fetchpriority, layout-shift prevention, JavaScript and third-party cost, CDN headers.
 - Upgrade tools: Extension Scanner (built in), TYPO3 Rector ssch/typo3-rector for PHP, TYPO3 Fractor a9f/typo3-fractor for TypoScript/Fluid/YAML — existing maintained tools, dry-run and review, never on production.
 
 ## Frequently Asked Questions (FAQs)
@@ -1085,6 +1100,8 @@ const ragChunks = [
   },
   { id:"typo3-schema-json-ld", title:"TYPO3 Schema JSON-LD Guide", url:`${identity.url}/lab/typo3-schema-json-ld/`, content:"TYPO3 structured data with EXT:schema (brotkrueml/schema): Organization, WebSite, BreadcrumbList, Article, FAQPage JSON-LD, Admin Panel and Rich Results validation, rating markup caution. German: /de/typo3-schema-json-ld/.", keywords:["typo3","schema","json-ld","structured","data","ext:schema","faq"] },
   { id:"typo3-seo-aeo-geo", title:"TYPO3 SEO, AEO & GEO Guide", url:`${identity.url}/lab/typo3-seo-aeo-geo/`, content:"TYPO3 SEO AEO GEO: core EXT:seo fields, canonical, hreflang, XML sitemap, cs_seo editor tools, EXT:schema structured data, llms.txt and citable content for search and AI engines. German: /de/typo3-seo-aeo-geo/.", keywords:["typo3","seo","aeo","geo","sitemap","hreflang","llms"] },
+  { id:"typo3-security-hardening-checklist", title:"TYPO3 Security Hardening Checklist for 2027", url:`${identity.url}/lab/typo3-security-hardening-checklist/`, content:"TYPO3 security hardening checklist 2027: supported version security advisories patching, backend MFA requireMfa least privilege user groups login rate limit, Install Tool ENABLE_INSTALL_TOOL trustedHostsPattern displayErrors secrets, extensions composer audit, HTTPS HSTS CSP Content Security Policy headers, uploads fileadmin permissions, forms CSRF validation escaping, backups restore test monitoring Status Report.", keywords:["typo3","security","hardening","mfa","backend","csp","install tool","extensions","backups","checklist"] },
+  { id:"typo3-performance-core-web-vitals", title:"TYPO3 Performance and Core Web Vitals Guide", url:`${identity.url}/lab/typo3-performance-core-web-vitals/`, content:"TYPO3 performance and Core Web Vitals checklist: LCP INP CLS thresholds, field data vs Lighthouse, page cache TTFB no_cache USER_INT OPcache, hero image srcset WebP AVIF fetchpriority lazy loading, CLS dimensions aspect-ratio font-display, INP JavaScript third parties, CSS fonts, CDN Cache-Control headers.", keywords:["typo3","performance","core web vitals","cache","ttfb","lcp","cls","inp","images","speed"] },
   { id:"typo3-search-console-indexnow", title:"TYPO3 Search Console, Bing, Yandex & IndexNow", url:`${identity.url}/lab/typo3-search-console-indexnow/`, content:"Connect TYPO3 to Google Search Console, Bing Webmaster, Yandex Webmaster, IndexNow key file and URL pings, and consent-first Google Analytics. German: /de/typo3-search-console-indexnow/.", keywords:["typo3","search","console","bing","yandex","indexnow","analytics"] },
   ...faqs.map(([q, a], idx) => ({
     id: `faq-${idx}`,

@@ -563,6 +563,20 @@ export const experiments = [
     "/lab/typo3-search-console-indexnow/",
   ],
   [
+    "TYPO3 Security Hardening Checklist for 2027",
+    "Supported version and security releases, backend MFA and least privilege, Install Tool and config lockdown, extension audit, HTTPS/CSP headers, uploads, forms, backups and monitoring.",
+    "FEATURED GUIDE",
+    "TYPO3 / Security / Hardening",
+    "/lab/typo3-security-hardening-checklist/",
+  ],
+  [
+    "TYPO3 Performance & Core Web Vitals",
+    "Cache, images and TTFB checklist for TYPO3: page cache audit, LCP hero images, CLS and INP fixes, CDN headers and field-data verification.",
+    "FEATURED GUIDE",
+    "TYPO3 / Core Web Vitals / Performance",
+    "/lab/typo3-performance-core-web-vitals/",
+  ],
+  [
     "TYPO3 × AI Migration Assistant",
     "AI-assisted legacy content analysis and mapping.",
     "EXPERIMENT",
