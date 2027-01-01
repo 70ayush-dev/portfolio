@@ -13,6 +13,10 @@ export const hireFaqsDe: [string, string][] = [
     "Persönliche Projektanfragen sind per E-Mail willkommen und werden im Einzelfall geprüft. Ayush Singh arbeitet aktuell als PHP- & TYPO3-Entwickler bei NET2TYPO Web Services und hat über 3 Jahre Erfahrung mit europäischen Kunden; persönliche Anfragen sind von seinem Arbeitgeber getrennt. Senden Sie einfach Umfang und Zeitrahmen Ihres Projekts, um die Verfügbarkeit zu prüfen.",
   ],
   [
+    "Kann ein TYPO3-Freelancer CRM-, ERP- oder SAP-Schnittstellen bauen?",
+    "Ja — Ayush entwickelt TYPO3-Schnittstellen zu CRM-, ERP-, DAM- und weiteren Fremdsystemen über REST-APIs und Webhooks, mit Warteschlange und Wiederholungen, damit keine Anfrage verloren geht. Die Anleitung zur TYPO3-CRM-Schnittstelle und die Fallstudie zum TYPO3-CRM-System auf dieser Website zeigen Muster und Praxisbeispiel.",
+  ],
+  [
     "Mit welchen TYPO3-Versionen arbeitet Ayush?",
     "Mit TYPO3 v11 bis v14 LTS — inklusive eigener Extensions, Content Blocks, Fluid-Templates, Composer-Setups, Backend-Modulen, Scheduler-Tasks, Site Packages, APIs und Upgrades zwischen Hauptversionen.",
   ],

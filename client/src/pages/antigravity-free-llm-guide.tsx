@@ -347,6 +347,14 @@ export default function AntigravityFreeLlmGuide() {
               <p>Yes — with the agy-byom gateway in Option 2 above, free models from your providers appear directly in Antigravity’s model picker. If you only need Gemini, Option 1 uses Antigravity’s built-in API key setting.</p>
             </div></div>
             <div className="guide-step-item"><span className="step-num">Q</span><div>
+              <BitsText as="h3">What do the FreeLLMAPI setup-claude and setup-qwen commands do?</BitsText>
+              <p>Commands like <code>npx freellmapi setup-claude --url http://127.0.0.1:31415</code> and <code>npx freellmapi setup-qwen --url http://127.0.0.1:31415</code> point those coding tools at your local FreeLLMAPI gateway instead of a paid API. The <code>--url</code> is the gateway running on your own machine (desktop port 31415, Docker usually 3001). FreeLLMAPI must be running first, and the tool still needs your unified FreeLLMAPI key — never paste provider keys into prompts or public code.</p>
+            </div></div>
+            <div className="guide-step-item"><span className="step-num">Q</span><div>
+              <BitsText as="h3">What does agy-byom mean?</BitsText>
+              <p>BYOM means "bring your own model". agy-byom is the local gateway that registers your own provider models — free or paid — in Antigravity's model picker. BYOM Studio is its local settings page at <code>http://127.0.0.1:24180/studio</code>, reachable only from your own machine.</p>
+            </div></div>
+            <div className="guide-step-item"><span className="step-num">Q</span><div>
               <BitsText as="h3">How much free usage do I get?</BitsText>
               <p>It depends on the providers you add. Each free tier has its own per-minute and per-day limits, and FreeLLMAPI’s fallback routing spreads requests across them, so adding a few providers gives you plenty of room for daily coding.</p>
             </div></div>

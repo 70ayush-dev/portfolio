@@ -408,6 +408,27 @@ export default function CloudflareEmailGuide() {
             </div>
 
             <div className="spec-item">
+              <BitsText as="h3">Cloudflare Email Routing vs email hosting — what is the difference?</BitsText>
+              <p>
+                Email <strong>hosting</strong> (Google Workspace, Zoho Mail, Microsoft 365) gives you a real mailbox with storage, webmail and per-user accounts. Cloudflare Email <strong>Routing</strong> is not a mailbox: it forwards mail for your custom domain to an inbox you already have, such as Gmail. Routing is free and enough for a portfolio or small business address; choose hosting when a team needs separate mailboxes, shared calendars or compliance controls.
+              </p>
+            </div>
+
+            <div className="spec-item">
+              <BitsText as="h3">Is this a free Zoho Mail or Google Workspace alternative?</BitsText>
+              <p>
+                For one person who mainly needs <code>hello@yourdomain.com</code> to receive and reply, yes — Cloudflare routing plus Gmail "Send mail as" covers it for $0. It is not a full Zoho or Workspace replacement: there is no separate mailbox storage, no team admin console and sending goes through your Gmail account limits.
+              </p>
+            </div>
+
+            <div className="spec-item">
+              <BitsText as="h3">Can I use Gmail with my custom domain for free?</BitsText>
+              <p>
+                Yes. Route the domain address to your Gmail with Cloudflare, then add it under Gmail Settings → Accounts and Import → "Send mail as" with an App Password, as shown above. You read and reply inside Gmail while recipients see your custom domain address.
+              </p>
+            </div>
+
+            <div className="spec-item">
               <BitsText as="h3">Will my personal Gmail leak?</BitsText>
               <p>
                 When sending via Google SMTP with App Passwords, the <code>From:</code> header displays your custom domain (e.g. <code>hello@yourdomain.com</code>). Most recipients only see your professional domain address.

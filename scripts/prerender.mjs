@@ -222,9 +222,9 @@ for (const path of routes) {
         : isMascot
           ? "Animated Mascot in 20 Minutes — Ayush Singh Lab"
       : isCrmGuide
-        ? "TYPO3 CRM Integration Guide + Example Extension"
+        ? "TYPO3 CRM, ERP & DAM Integration Guide + Example"
       : isCrmGuideDe
-        ? "TYPO3-CRM-Schnittstelle: Anleitung + Beispiel-Extension"
+        ? "TYPO3 CRM-, ERP- & DAM-Schnittstelle: Anleitung"
       : isUpgradeGuide
         ? "TYPO3 Upgrade Guide: v11/v12 to v13/v14"
       : isUpgradeGuideDe
@@ -260,9 +260,9 @@ for (const path of routes) {
         : isMascot
       ? "Step-by-step guide to building interactive, procedural SVG animated mascots for web platforms with Cloudflare Workers AI companion integration."
       : isCrmGuide
-        ? "TYPO3 CRM integration step by step: cloneable example extension for HubSpot, Salesforce & custom CRMs, queue-and-retry sync, webhooks and GDPR notes."
+        ? "TYPO3 CRM, ERP, DAM & SAP integration step by step: cloneable example extension, queue-and-retry sync, webhooks, field mapping and GDPR notes."
       : isCrmGuideDe
-        ? "TYPO3-CRM-Schnittstelle Schritt für Schritt: klonbare Beispiel-Extension für HubSpot, Salesforce & eigene CRMs, Warteschlange, Webhooks und DSGVO."
+        ? "TYPO3-Schnittstelle zu CRM, ERP, DAM & SAP Schritt für Schritt: klonbare Beispiel-Extension, Warteschlange, Webhooks, Feld-Mapping und DSGVO-Hinweise."
       : isUpgradeGuide
         ? "TYPO3 upgrade v11/v12 to v13/v14 LTS step by step: PHP requirements, Composer update, upgrade wizards, extension audit, testing and go-live checklist."
       : isUpgradeGuideDe
@@ -270,7 +270,7 @@ for (const path of routes) {
       : isAntigravityGuide
         ? "Add free LLM models to Google Antigravity step by step: Gemini API key route plus FreeLLMAPI + agy-byom setup with copy-paste commands and free-tier limits."
       : isEmailGuide
-        ? "Set up a free custom domain email (hello@yourdomain.com) for $0/mo using Cloudflare Email Routing & Gmail SMTP. Complete DNS, SPF, and DMARC guide."
+        ? "Free custom domain email with Cloudflare & Gmail: routing vs hosting, Zoho alternative, DNS, SPF, DMARC and Send mail as setup, all for $0/mo total."
         : isDeHome
           ? "Ayush Singh, TYPO3- & PHP-Entwickler in Indien, remote für Deutschland und Europa: TYPO3 v11–v14, Extensions, Migrationen, CRM-Schnittstellen."
           : isDeHire
@@ -902,17 +902,17 @@ const lastmod = {
   "/": "2026-12-30",
   "/work/": "2026-12-30",
   "/lab/": "2026-12-28",
-  "/hire-typo3-developer/": "2026-12-30",
+  "/hire-typo3-developer/": "2027-01-01",
   "/de/": "2026-12-30",
-  "/de/typo3-entwickler/": "2026-12-30",
+  "/de/typo3-entwickler/": "2027-01-01",
   "/privacy/": "2026-12-30",
   "/de/datenschutz/": "2026-12-30",
   "/impressum/": "2026-12-30",
   "/lab/mascot/": "2026-10-10",
-  "/lab/custom-domain-email/": "2026-12-26",
+  "/lab/custom-domain-email/": "2027-01-01",
   "/lab/antigravity-free-llm-models/": "2027-01-01",
-  "/lab/typo3-crm-integration/": "2026-12-30",
-  "/de/typo3-crm-schnittstelle/": "2026-12-30",
+  "/lab/typo3-crm-integration/": "2027-01-01",
+  "/de/typo3-crm-schnittstelle/": "2027-01-01",
   "/lab/typo3-upgrade-migration/": "2026-12-30",
   "/de/typo3-update-migration/": "2026-12-30",
   "/lab/typo3-schema-json-ld/": "2026-12-30",
@@ -1021,9 +1021,9 @@ This is Ayush's professional portfolio. Project pages describe engineering work 
 - [Engineering](${identity.url}/#engineering): Technical skills and platform engineering expertise.
 - [Search & AI Visibility](${identity.url}/#search): Technical SEO, AEO and GEO capabilities and services.
 - [Animated Mascot Lab](${identity.url}/lab/mascot/): Step-by-step 20-minute guide, procedural SVG character engine with 23 animated moods, and free Cloudflare Workers AI companion integration.
-- [Free Custom Domain Email Guide](${identity.url}/lab/custom-domain-email/): Step-by-step 10-minute fieldguide to receiving and sending custom domain email (hello@yourdomain.com) for $0/mo forever using Cloudflare Email Routing and Gmail.
+- [Free Custom Domain Email Guide](${identity.url}/lab/custom-domain-email/): Step-by-step 10-minute fieldguide to receiving and sending custom domain email (hello@yourdomain.com) for $0/mo forever using Cloudflare Email Routing and Gmail; routing vs hosting and Zoho alternative explained.
 - [Free LLM Models in Antigravity](${identity.url}/lab/antigravity-free-llm-models/): Complete step-by-step guide — Gemini API key route plus FreeLLMAPI + agy-byom free models in the picker, with copy-paste commands, troubleshooting and free-tier limits.
-- [TYPO3 CRM Integration Guide](${identity.url}/lab/typo3-crm-integration/): TYPO3 CRM integration step by step with cloneable example extension (github.com/70ayush-dev/typo3-crm-integration), queue-and-retry sync, webhooks, ERP/DAM patterns and GDPR notes.
+- [TYPO3 CRM Integration Guide](${identity.url}/lab/typo3-crm-integration/): TYPO3 CRM integration step by step with cloneable example extension (github.com/70ayush-dev/typo3-crm-integration), queue-and-retry sync, webhooks, ERP/DAM/SAP patterns and GDPR notes.
 - [TYPO3-CRM-Schnittstelle Anleitung](${identity.url}/de/typo3-crm-schnittstelle/): Deutsche Anleitung zur TYPO3-CRM-Schnittstelle mit Beispiel-Extension, Warteschlange, Webhooks und DSGVO-Hinweisen.
 - [TYPO3 Upgrade & Migration Guide](${identity.url}/lab/typo3-upgrade-migration/): TYPO3 upgrade from v11/v12 to v13/v14 LTS step by step — PHP 8.2-8.5 requirements, extension audit, Composer update, upgrade wizards, testing and go-live.
 - [TYPO3 Update & Migration Anleitung](${identity.url}/de/typo3-update-migration/): Deutsche Anleitung zum TYPO3-Update von v11/v12 auf v13/v14 LTS mit PHP-Anforderungen, Extension-Audit, Composer und Upgrade-Wizards.
