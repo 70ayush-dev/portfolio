@@ -507,6 +507,13 @@ export const problems = [
 ];
 export const experiments = [
   [
+    "TYPO3 Accessibility & BFSG Guide: WCAG AA Checklist",
+    "BFSG/EAA scope since 28 June 2025, WCAG 2.1/2.2 AA in TYPO3 Fluid templates, keyboard and contrast fixes, axe/WAVE/pa11y checks and the accessibility statement.",
+    "FEATURED GUIDE",
+    "TYPO3 / Accessibility / BFSG",
+    "/lab/typo3-accessibility-bfsg-guide/",
+  ],
+  [
     "Automate TYPO3 Extension Testing: Framework + CI",
     "Unit tests for logic, functional tests with the official TYPO3 Testing Framework and CSV fixtures, mocked external APIs, and a GitHub Actions TYPO3 x PHP matrix — manual testing only for the final UX check.",
     "FEATURED GUIDE",
