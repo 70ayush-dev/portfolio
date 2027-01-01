@@ -30,6 +30,13 @@ import {
   testingFaqsDe,
   a11yFaqs,
   a11yFaqsDe,
+  skillsFaqs,
+  skillsFaqsDe,
+  altFaqs,
+  extFaqs,
+  extFaqsDe,
+  dshFaqs,
+  tinyFaqs,
 } from "../.prerender/entry-server.js";
 const template = await readFile("dist/index.html", "utf8");
 const escape = (text) =>
@@ -75,6 +82,13 @@ const routes = [
   "/de/typo3-extension-tests-automatisieren/",
   "/lab/typo3-accessibility-bfsg-guide/",
   "/de/typo3-barrierefreiheit-bfsg/",
+  "/lab/antigravity-limit-free-llm-alternatives/",
+  "/lab/typo3-ai-agent-skills/",
+  "/de/typo3-ki-agent-skills/",
+  "/lab/typo3-ai-extensions-plugins/",
+  "/de/typo3-ki-extensions-plugins/",
+  "/lab/deepseek-harness-guide/",
+  "/lab/tinyasr-vs-whisper-guide/",
   ...projects.map((p) => `/work/${p.slug}/`),
   "/404.html",
 ];
@@ -182,6 +196,13 @@ for (const path of routes) {
     "/de/typo3-extension-tests-automatisieren/": { de:true, date:"2026-12-31", title:"TYPO3-Extension-Tests automatisieren: Framework + CI", desc:"TYPO3-Extension-Tests automatisieren: offizielles Testing Framework, Unit- und Functional-Tests mit CSV-Fixtures, gemockte APIs und CI-Matrix.", crumb:"TYPO3-Extension-Tests automatisieren", kw:"TYPO3 make:testenv, friendsoftypo3/kickstarter, TYPO3 Testing Framework, typo3/testing-framework, TYPO3 Unit-Tests, TYPO3 Functional-Tests, PHPUnit TYPO3, CSV-Fixtures, TYPO3 CI, GitHub Actions TYPO3, DDEV Tests", how:"TYPO3-Extension-Tests mit Testing Framework und CI automatisieren", faqs:testingFaqsDe, steps:[["Testumgebung erstellen","In einem Projekt im Composer-Modus: composer require --dev friendsoftypo3/kickstarter, dann vendor/bin/typo3 make:testenv [extension_key]; eigenständiges Repository: composer require --dev typo3/testing-framework mit der zur TYPO3-Version passenden Hauptversion (9.x v13/v14, 8.x v12/v13)."],["Statische Checks ergänzen","PHPStan, Code-Style, Extension Scanner und composer audit bei jedem Push."],["Unit-Tests für Logik schreiben","Validatoren, Mapper und Payload-Builder mit Data-Providern, ohne TYPO3-Boot."],["Functional-Tests mit Fixtures","FunctionalTestCase, testExtensionsToLoad, importCSVDataSet und assertCSVDataSet gegen echte Datenbank."],["Externe APIs mocken","Fake-HTTP-Client in Unit-Tests, lokaler Mock-Server mit aufgezeichneten Fixtures in Functional-Tests."],["CI-Versionsmatrix ausführen","GitHub Actions pro TYPO3-/PHP-Kombination, passende testing-framework-Version, SQLite-Functional-Tests."]] },
     "/lab/typo3-accessibility-bfsg-guide/": { de:false, date:"2027-01-01", title:"TYPO3 Accessibility & BFSG Guide: WCAG AA Checklist", desc:"TYPO3 accessibility and BFSG/EAA guide: who is in scope since 28 June 2025, WCAG 2.1/2.2 AA templates, checker tools and the accessibility statement.", crumb:"TYPO3 Accessibility & BFSG", kw:"TYPO3 accessibility, BFSG TYPO3, European Accessibility Act, EAA, WCAG 2.2 AA, EN 301 549, Barrierefreiheit TYPO3, accessibility statement, Anlage 3 BFSG, axe-core TYPO3, pa11y", how:"How to make a TYPO3 website accessible for BFSG/EAA", faqs:a11yFaqs, steps:[["Check BFSG scope","Consumer contract via website/app since 28 June 2025; microenterprise services under 10 staff and EUR 2 million exempt; pure info/B2B generally out."],["Fix the template frame","Skip link, landmarks, heading order, lang, visible focus, contrast at least 4.5:1 in Fluid/CSS."],["Make components keyboard-operable","Menus, sliders, accordions, consent banner and checkout with keyboard alone, no traps."],["Label forms and content","Visible labels, error summary, alt text, descriptive links, captions, tagged new PDFs."],["Test with existing tools","axe/WAVE and Lighthouse per template, pa11y in CI, plus manual keyboard and screen-reader tests."],["Publish Annex 3 information","Accessibility statement with service description, how requirements are met, known barriers and MLBF authority."]] },
     "/de/typo3-barrierefreiheit-bfsg/": { de:true, date:"2027-01-01", title:"TYPO3 Barrierefreiheit & BFSG: WCAG-AA-Checkliste", desc:"TYPO3 Barrierefreiheit und BFSG/EAA Anleitung: Geltung seit 28. Juni 2025, WCAG 2.1/2.2 AA Templates, Checker-Tools und Erklärung zur Barrierefreiheit.", crumb:"TYPO3 Barrierefreiheit & BFSG", kw:"TYPO3 Barrierefreiheit, BFSG TYPO3, Barrierefreiheitsstärkungsgesetz, European Accessibility Act, WCAG 2.2 AA, EN 301 549, Erklärung zur Barrierefreiheit, Anlage 3 BFSG, axe-core, pa11y", how:"TYPO3-Website für BFSG/EAA barrierefrei machen", faqs:a11yFaqsDe, steps:[["BFSG-Geltung prüfen","Verbrauchervertrag über Website/App seit 28. Juni 2025; Kleinstunternehmen unter 10 Beschäftigten und 2 Mio. Euro ausgenommen; reine Info/B2B meist draußen."],["Template-Rahmen beheben","Skip-Link, Landmarks, Überschriften, lang, sichtbarer Fokus, Kontrast mindestens 4,5:1 in Fluid/CSS."],["Komponenten tastaturbedienbar machen","Menüs, Slider, Akkordeons, Consent-Banner und Checkout allein per Tastatur, keine Fallen."],["Formulare und Inhalte beschriften","Sichtbare Labels, Fehlerzusammenfassung, Alternativtexte, beschreibende Links, Untertitel, getaggte neue PDFs."],["Mit vorhandenen Tools testen","axe/WAVE und Lighthouse pro Template, pa11y in der CI, plus manuelle Tastatur- und Screenreader-Tests."],["Anlage-3-Informationen veröffentlichen","Erklärung mit Leistungsbeschreibung, Erfüllung der Anforderungen, bekannten Barrieren und MLBF-Behörde."]] },
+    "/lab/antigravity-limit-free-llm-alternatives/": { de:false, date:"2027-01-01", title:"Antigravity Limit Over? Free LLM API Alternatives", desc:"Antigravity limit finished? Best free LLM APIs for coding in 2027: Gemini, OpenRouter, Groq, Cerebras and GitHub Models, with limits and setup.", crumb:"Antigravity Free LLM Alternatives", kw:"Antigravity limit, free LLM API, Gemini API free tier, OpenRouter free models, Groq free tier, Cerebras free trial, GitHub Models retired, OpenCode, Cline, Continue", how:"How to keep coding free when Antigravity limit is over", faqs:altFaqs, steps:[["Add Gemini key", "Free AI Studio key, official route."], ["Add OpenRouter :free", "20 req/min, 50/day or 1000/day after $10 credits."], ["Add Groq key", "Fast, 10 req/min 100/day free plan Dec 2026."], ["Configure fallback", "Router retries next provider on 429."], ["Verify limits", "Test each provider, keys in env vars only."]] },
+    "/lab/typo3-ai-agent-skills/": { de:false, date:"2027-01-01", title:"TYPO3 AI Agent Skills: AGENTS.md & SKILL.md Guide", desc:"TYPO3 skills for AI coding agents: AGENTS.md and SKILL.md examples for upgrades, extensions, TCA, Fluid and testing, plus MCP context that works.", crumb:"TYPO3 AI Agent Skills", kw:"TYPO3 AI agent skills, AGENTS.md TYPO3, SKILL.md, Claude Code skills TYPO3, Cursor rules TYPO3, TYPO3 MCP, AI coding agent TYPO3", how:"How to create TYPO3 AI agent skills with AGENTS.md and SKILL.md", faqs:skillsFaqs, steps:[["Write AGENTS.md", "Versions, commands, conventions, guardrails."], ["Add CLAUDE.md pointer", "One source of truth for all tools."], ["Create SKILL.md playbooks", "Upgrade, extension, TCA/Fluid, testing."], ["Connect MCP", "Least-privilege TYPO3 MCP, workspace drafts."], ["Test on staging", "Real task, fix skill where agent guesses."]] },
+    "/de/typo3-ki-agent-skills/": { de:true, date:"2027-01-01", title:"TYPO3-KI-Agent-Skills: AGENTS.md & SKILL.md", desc:"TYPO3-Skills für KI-Coding-Agenten: AGENTS.md- und SKILL.md-Beispiele für Updates, Extensions, TCA, Fluid und Tests, plus MCP-Kontext, der funktioniert.", crumb:"TYPO3-KI-Agent-Skills", kw:"TYPO3 KI Agent Skills, AGENTS.md TYPO3, SKILL.md, Claude Code Skills TYPO3, TYPO3 MCP, KI Coding Agent TYPO3", how:"TYPO3-KI-Agent-Skills mit AGENTS.md und SKILL.md erstellen", faqs:skillsFaqsDe, steps:[["AGENTS.md schreiben", "Versionen, Befehle, Konventionen, Guardrails."], ["CLAUDE.md-Zeiger", "Eine Quelle der Wahrheit für alle Tools."], ["SKILL.md-Playbooks", "Upgrade, Extension, TCA/Fluid, Testing."], ["MCP verbinden", "TYPO3-MCP minimale Rechte, Workspace-Entwürfe."], ["Staging-Test", "Echte Aufgabe, Skill korrigieren."]] },
+    "/lab/typo3-ai-extensions-plugins/": { de:false, date:"2027-01-01", title:"TYPO3 AI Extensions & Plugins: The Real List 2027", desc:"Real TYPO3 AI extensions and plugins in 2027: MCP, chatbot/RAG, translation, alt text and content tools with install commands, costs and cautions.", crumb:"TYPO3 AI Extensions & Plugins", kw:"TYPO3 AI extensions, TYPO3 AI plugins, TYPO3 MCP extension, TYPO3 chatbot RAG, TYPO3 DeepL translation, TYPO3 alt text AI, ai-suite TYPO3, nr-llm", how:"How to choose and install TYPO3 AI extensions safely", faqs:extFaqs, steps:[["Job first", "MCP, editorial, chatbot, translation or foundation."], ["Verify package", "Packagist/TER versions, licence, last release."], ["Staging install", "Composer, limited backend user, workspace drafts."], ["Provider keys", "Env vars, spend cap, GDPR data flow."], ["Editor review", "AI output approved before Live."]] },
+    "/de/typo3-ki-extensions-plugins/": { de:true, date:"2027-01-01", title:"TYPO3-KI-Extensions & Plugins: Die echte Liste 2027", desc:"Echte TYPO3-KI-Extensions und Plugins 2027: MCP, Chatbot/RAG, Übersetzung, Alt-Text und Content-Tools mit Install-Befehlen, Kosten und Warnungen.", crumb:"TYPO3-KI-Extensions & Plugins", kw:"TYPO3 KI Extensions, TYPO3 KI Plugins, TYPO3 MCP Extension, TYPO3 Chatbot RAG, TYPO3 DeepL Übersetzung, TYPO3 Alt-Text KI, ai-suite TYPO3", how:"TYPO3-KI-Extensions sicher auswählen und installieren", faqs:extFaqsDe, steps:[["Aufgabe zuerst", "MCP, Redaktion, Chatbot, Übersetzung oder Basis."], ["Paket verifizieren", "Packagist/TER Versionen, Lizenz, letztes Release."], ["Staging-Installation", "Composer, begrenzter Benutzer, Workspace-Entwürfe."], ["Provider-Keys", "Umgebungsvariablen, Kosten-Cap, DSGVO-Datenfluss."], ["Redaktions-Review", "KI-Output vor Live freigeben."]] },
+    "/lab/deepseek-harness-guide/": { de:false, date:"2027-01-01", title:"DeepSeek Harness (dsh): Setup, Cost & TYPO3 Use", desc:"DeepSeek Harness (dsh) guide: what DeepSeek AI open-source agent harness is, npx setup, API cost, MCP import, safety and TYPO3 use with skills.", crumb:"DeepSeek Harness (dsh)", kw:"DeepSeek Harness, dsh, DeepSeek agent harness, deepseek-ai deepseek-harness, Cordis plugins, DeepSeek API cost, MCP import, TYPO3 AI agent", how:"How to set up DeepSeek Harness (dsh) safely", faqs:dshFaqs, steps:[["Read SAFETY.md", "Developer preview, can run commands."], ["Start Web UI", "npx @deepseek-ai/dsh web, localhost 3080."], ["Add API key", "Env var only, deepseek-flash default, balance cap."], ["Permissions", "Workspace-write with approvals, staging folder."], ["TYPO3 context", "AGENTS.md, skills, least-privilege MCP drafts."]] },
+    "/lab/tinyasr-vs-whisper-guide/": { de:false, date:"2027-01-01", title:"TinyASR vs Whisper: 35 MB Offline Speech Model Guide", desc:"TinyASR vs Whisper compared: Telegram 35 MB offline speech packs for 75 languages incl Hindi, size, speed, WER, licence, self-hosting and TYPO3 use.", crumb:"TinyASR vs Whisper", kw:"TinyASR, Telegram TinyASR, TinyASR vs Whisper, offline speech recognition, Hindi speech to text, Whisper tiny base small medium large, self-hosted ASR, TYPO3 transcription", how:"How to self-host TinyASR and compare it with Whisper", faqs:tinyFaqs, steps:[["Pick language pack", "One 30-38 MiB pack, e.g. hi-mr-ur for Hindi."], ["Build library", "cargo build --release --features c-api."], ["Convert audio", "FFmpeg mono 16 kHz PCM."], ["Benchmark own files", "TinyASR vs Whisper small, real WER and timing."], ["TYPO3 queue worker", "Transcribe uploads on CPU, editor review."]] },
   }[path];
   const isWorkHub = path === "/work/";
   const isLabHub = path === "/lab/";
@@ -354,6 +375,13 @@ for (const path of routes) {
         { "@type": "ListItem", position: 17, name: "TYPO3-Extension-Tests automatisieren Anleitung", url: identity.url + "/de/typo3-extension-tests-automatisieren/" },
         { "@type": "ListItem", position: 18, name: "TYPO3 Accessibility & BFSG Guide", url: identity.url + "/lab/typo3-accessibility-bfsg-guide/" },
         { "@type": "ListItem", position: 19, name: "TYPO3 Barrierefreiheit & BFSG Anleitung", url: identity.url + "/de/typo3-barrierefreiheit-bfsg/" },
+        { "@type": "ListItem", position: 20, name: "Antigravity Limit Over? Free LLM API Alternatives", url: identity.url + "/lab/antigravity-limit-free-llm-alternatives/" },
+        { "@type": "ListItem", position: 21, name: "TYPO3 AI Agent Skills: AGENTS.md & SKILL.md Guide", url: identity.url + "/lab/typo3-ai-agent-skills/" },
+        { "@type": "ListItem", position: 22, name: "TYPO3-KI-Agent-Skills: AGENTS.md & SKILL.md", url: identity.url + "/de/typo3-ki-agent-skills/" },
+        { "@type": "ListItem", position: 23, name: "TYPO3 AI Extensions & Plugins: The Real List 2027", url: identity.url + "/lab/typo3-ai-extensions-plugins/" },
+        { "@type": "ListItem", position: 24, name: "TYPO3-KI-Extensions & Plugins: Die echte Liste 2027", url: identity.url + "/de/typo3-ki-extensions-plugins/" },
+        { "@type": "ListItem", position: 25, name: "DeepSeek Harness (dsh): Setup, Cost & TYPO3 Use", url: identity.url + "/lab/deepseek-harness-guide/" },
+        { "@type": "ListItem", position: 26, name: "TinyASR vs Whisper: 35 MB Offline Speech Model Guide", url: identity.url + "/lab/tinyasr-vs-whisper-guide/" },
       ],
     });
   if (project)
@@ -413,6 +441,7 @@ for (const path of routes) {
       description,
       url: identity.url + path,
       author: { "@id": person["@id"] },
+      datePublished: "2026-10-10", dateModified: "2026-10-10",
       proficiencyLevel: "Beginner",
       dependencies: "React, SVG",
       keywords: "Animated Mascot, Procedural SVG, React Animation, Character Design",
@@ -501,6 +530,7 @@ for (const path of routes) {
       description,
       url: identity.url + path,
       author: { "@id": person["@id"] },
+      datePublished: "2026-12-26", dateModified: "2026-12-26",
       proficiencyLevel: "Beginner",
       dependencies: "Cloudflare Email Routing, Gmail, DNS, SPF, DKIM, DMARC",
       keywords: "Cloudflare Email Routing, Free Custom Domain Email, Gmail SMTP, Professional Email, SPF DMARC",
@@ -617,7 +647,7 @@ for (const path of routes) {
       url: identity.url + path,
       author: { "@id": person["@id"] },
       datePublished: "2026-12-28",
-      dateModified: "2026-12-28",
+      dateModified: "2027-01-01",
       proficiencyLevel: "Intermediate",
       dependencies: "Google Antigravity, Google AI Studio, FreeLLMAPI, agy-byom, Node.js 18+",
       keywords: "Google Antigravity, free LLM API, FreeLLMAPI, agy-byom, BYOK, Gemini API key, OpenRouter free models, model picker",
@@ -841,6 +871,10 @@ for (const path of routes) {
     "/de/typo3-extension-tests-automatisieren/": [["en", "/lab/typo3-extension-testing-automation/"], ["de", "/de/typo3-extension-tests-automatisieren/"], ["x-default", "/lab/typo3-extension-testing-automation/"]],
     "/lab/typo3-accessibility-bfsg-guide/": [["en", "/lab/typo3-accessibility-bfsg-guide/"], ["de", "/de/typo3-barrierefreiheit-bfsg/"], ["x-default", "/lab/typo3-accessibility-bfsg-guide/"]],
     "/de/typo3-barrierefreiheit-bfsg/": [["en", "/lab/typo3-accessibility-bfsg-guide/"], ["de", "/de/typo3-barrierefreiheit-bfsg/"], ["x-default", "/lab/typo3-accessibility-bfsg-guide/"]],
+    "/lab/typo3-ai-agent-skills/": [["en", "/lab/typo3-ai-agent-skills/"], ["de", "/de/typo3-ki-agent-skills/"], ["x-default", "/lab/typo3-ai-agent-skills/"]],
+    "/de/typo3-ki-agent-skills/": [["en", "/lab/typo3-ai-agent-skills/"], ["de", "/de/typo3-ki-agent-skills/"], ["x-default", "/lab/typo3-ai-agent-skills/"]],
+    "/lab/typo3-ai-extensions-plugins/": [["en", "/lab/typo3-ai-extensions-plugins/"], ["de", "/de/typo3-ki-extensions-plugins/"], ["x-default", "/lab/typo3-ai-extensions-plugins/"]],
+    "/de/typo3-ki-extensions-plugins/": [["en", "/lab/typo3-ai-extensions-plugins/"], ["de", "/de/typo3-ki-extensions-plugins/"], ["x-default", "/lab/typo3-ai-extensions-plugins/"]],
     "/privacy/": [["en", "/privacy/"], ["de", "/de/datenschutz/"], ["x-default", "/privacy/"]],
     "/de/datenschutz/": [["en", "/privacy/"], ["de", "/de/datenschutz/"], ["x-default", "/privacy/"]],
   }[path] || [];
@@ -876,7 +910,7 @@ const lastmod = {
   "/impressum/": "2026-12-30",
   "/lab/mascot/": "2026-10-10",
   "/lab/custom-domain-email/": "2026-12-26",
-  "/lab/antigravity-free-llm-models/": "2026-12-28",
+  "/lab/antigravity-free-llm-models/": "2027-01-01",
   "/lab/typo3-crm-integration/": "2026-12-30",
   "/de/typo3-crm-schnittstelle/": "2026-12-30",
   "/lab/typo3-upgrade-migration/": "2026-12-30",
@@ -901,6 +935,14 @@ const lastmod = {
   "/de/typo3-extension-tests-automatisieren/": "2026-12-31",
   "/lab/typo3-accessibility-bfsg-guide/": "2027-01-01",
   "/de/typo3-barrierefreiheit-bfsg/": "2027-01-01",
+  "/lab/antigravity-limit-free-llm-alternatives/": "2027-01-01",
+  "/lab/typo3-ai-agent-skills/": "2027-01-01",
+  "/de/typo3-ki-agent-skills/": "2027-01-01",
+  "/lab/typo3-ai-extensions-plugins/": "2027-01-01",
+  "/de/typo3-ki-extensions-plugins/": "2027-01-01",
+  "/lab/deepseek-harness-guide/": "2027-01-01",
+  "/lab/tinyasr-vs-whisper-guide/": "2027-01-01",
+
   "/lab/": "2027-01-01",
   ...Object.fromEntries(projects.map((p) => [`/work/${p.slug}/`, "2026-12-30"])),
 };
@@ -945,6 +987,10 @@ ${routes
         "/de/typo3-extension-tests-automatisieren/": [["en", "/lab/typo3-extension-testing-automation/"], ["de", "/de/typo3-extension-tests-automatisieren/"], ["x-default", "/lab/typo3-extension-testing-automation/"]],
         "/lab/typo3-accessibility-bfsg-guide/": [["en", "/lab/typo3-accessibility-bfsg-guide/"], ["de", "/de/typo3-barrierefreiheit-bfsg/"], ["x-default", "/lab/typo3-accessibility-bfsg-guide/"]],
         "/de/typo3-barrierefreiheit-bfsg/": [["en", "/lab/typo3-accessibility-bfsg-guide/"], ["de", "/de/typo3-barrierefreiheit-bfsg/"], ["x-default", "/lab/typo3-accessibility-bfsg-guide/"]],
+        "/lab/typo3-ai-agent-skills/": [["en", "/lab/typo3-ai-agent-skills/"], ["de", "/de/typo3-ki-agent-skills/"], ["x-default", "/lab/typo3-ai-agent-skills/"]],
+        "/de/typo3-ki-agent-skills/": [["en", "/lab/typo3-ai-agent-skills/"], ["de", "/de/typo3-ki-agent-skills/"], ["x-default", "/lab/typo3-ai-agent-skills/"]],
+        "/lab/typo3-ai-extensions-plugins/": [["en", "/lab/typo3-ai-extensions-plugins/"], ["de", "/de/typo3-ki-extensions-plugins/"], ["x-default", "/lab/typo3-ai-extensions-plugins/"]],
+        "/de/typo3-ki-extensions-plugins/": [["en", "/lab/typo3-ai-extensions-plugins/"], ["de", "/de/typo3-ki-extensions-plugins/"], ["x-default", "/lab/typo3-ai-extensions-plugins/"]],
         "/privacy/": [["en", "/privacy/"], ["de", "/de/datenschutz/"], ["x-default", "/privacy/"]],
         "/de/datenschutz/": [["en", "/privacy/"], ["de", "/de/datenschutz/"], ["x-default", "/privacy/"]],
       }[r] || [];
@@ -1001,6 +1047,13 @@ This is Ayush's professional portfolio. Project pages describe engineering work 
 - [TYPO3-Extension-Tests automatisieren: Framework + CI](${identity.url}/de/typo3-extension-tests-automatisieren/): Unit- und Functional-Tests mit dem TYPO3 Testing Framework und CI auf Deutsch.
 - [TYPO3 Accessibility & BFSG Guide: WCAG AA Checklist](${identity.url}/lab/typo3-accessibility-bfsg-guide/): BFSG/European Accessibility Act scope since 28 June 2025, microenterprise exemption, WCAG 2.1/2.2 AA and EN 301 549, semantic Fluid templates, keyboard and contrast remediation, axe/WAVE/Lighthouse/pa11y checks, Annex 3 accessibility statement, no overlay widgets. German: /de/typo3-barrierefreiheit-bfsg/.
 - [TYPO3 Barrierefreiheit & BFSG: WCAG-AA-Checkliste](${identity.url}/de/typo3-barrierefreiheit-bfsg/): BFSG-Geltung, WCAG AA, Checker-Tools und Erklärung zur Barrierefreiheit auf Deutsch.
+- [Antigravity Limit Over? Free LLM API Alternatives](${identity.url}/lab/antigravity-limit-free-llm-alternatives/): Antigravity limit finished? Best free LLM APIs for coding in 2027: Gemini, OpenRouter, Groq, Cerebras and GitHub Models, with limits and setup.
+- [TYPO3 AI Agent Skills: AGENTS.md & SKILL.md Guide](${identity.url}/lab/typo3-ai-agent-skills/): TYPO3 skills for AI coding agents: AGENTS.md and SKILL.md examples for upgrades, extensions, TCA, Fluid and testing, plus MCP context that works.
+- [TYPO3-KI-Agent-Skills: AGENTS.md & SKILL.md](${identity.url}/de/typo3-ki-agent-skills/): TYPO3-Skills für KI-Coding-Agenten: AGENTS.md- und SKILL.md-Beispiele für Updates, Extensions, TCA, Fluid und Tests, plus MCP-Kontext, der funktioniert.
+- [TYPO3 AI Extensions & Plugins: The Real List 2027](${identity.url}/lab/typo3-ai-extensions-plugins/): Real TYPO3 AI extensions and plugins in 2027: MCP, chatbot/RAG, translation, alt text and content tools with install commands, costs and cautions.
+- [TYPO3-KI-Extensions & Plugins: Die echte Liste 2027](${identity.url}/de/typo3-ki-extensions-plugins/): Echte TYPO3-KI-Extensions und Plugins 2027: MCP, Chatbot/RAG, Übersetzung, Alt-Text und Content-Tools mit Install-Befehlen, Kosten und Warnungen.
+- [DeepSeek Harness (dsh): Setup, Cost & TYPO3 Use](${identity.url}/lab/deepseek-harness-guide/): DeepSeek Harness (dsh) guide: what DeepSeek AI open-source agent harness is, npx setup, API cost, MCP import, safety and TYPO3 use with skills.
+- [TinyASR vs Whisper: 35 MB Offline Speech Model Guide](${identity.url}/lab/tinyasr-vs-whisper-guide/): TinyASR vs Whisper compared: Telegram 35 MB offline speech packs for 75 languages incl Hindi, size, speed, WER, licence, self-hosting and TYPO3 use.
 
 ## Case studies
 
@@ -1124,6 +1177,14 @@ ${p.decisions ? `- Key Decisions:\n${p.decisions.map((d) => `  * ${d.title}: ${d
 - Headless TYPO3 Nuxt/Vue: ${identity.url}/lab/headless-typo3-nuxt-vue/ — EXT:headless JSON API, Nuxt SSR/SSG, SEO metadata, editor preview, layered caching and publish invalidation.
 - PHP AI agents in production: ${identity.url}/lab/php-ai-agents-in-production/ — typed least-privilege tools, queued runs, guardrails outside the model, pre-call budget checks, audit logs, evaluation sets.
 - TYPO3 accessibility BFSG: ${identity.url}/lab/typo3-accessibility-bfsg-guide/ (EN), ${identity.url}/de/typo3-barrierefreiheit-bfsg/ (DE) — BFSG/EAA since 28 June 2025, e-commerce consumer services, microenterprise exemption under 10 staff EUR 2 million, WCAG 2.1 AA EN 301 549, WCAG 2.2 AA forward target, Fluid landmarks skip link focus contrast, axe WAVE Lighthouse pa11y, a11y_by_default backend checker, Annex 3 statement MLBF, overlay widget not compliance.
+- Antigravity Limit Over? Free LLM API Alternatives: ${identity.url}/lab/antigravity-limit-free-llm-alternatives/ — Antigravity limit finished? Best free LLM APIs for coding in 2027: Gemini, OpenRouter, Groq, Cerebras and GitHub Models, with limits and setup. Keywords: Antigravity limit, free LLM API, Gemini API free tier, OpenRouter free models, Groq free tier, Cerebras free trial, GitHub Models retired, OpenCode, Cline, Continue.
+- TYPO3 AI Agent Skills: AGENTS.md & SKILL.md Guide: ${identity.url}/lab/typo3-ai-agent-skills/ — TYPO3 skills for AI coding agents: AGENTS.md and SKILL.md examples for upgrades, extensions, TCA, Fluid and testing, plus MCP context that works. Keywords: TYPO3 AI agent skills, AGENTS.md TYPO3, SKILL.md, Claude Code skills TYPO3, Cursor rules TYPO3, TYPO3 MCP, AI coding agent TYPO3.
+- TYPO3-KI-Agent-Skills: AGENTS.md & SKILL.md: ${identity.url}/de/typo3-ki-agent-skills/ — TYPO3-Skills für KI-Coding-Agenten: AGENTS.md- und SKILL.md-Beispiele für Updates, Extensions, TCA, Fluid und Tests, plus MCP-Kontext, der funktioniert. Keywords: TYPO3 KI Agent Skills, AGENTS.md TYPO3, SKILL.md, Claude Code Skills TYPO3, TYPO3 MCP, KI Coding Agent TYPO3.
+- TYPO3 AI Extensions & Plugins: The Real List 2027: ${identity.url}/lab/typo3-ai-extensions-plugins/ — Real TYPO3 AI extensions and plugins in 2027: MCP, chatbot/RAG, translation, alt text and content tools with install commands, costs and cautions. Keywords: TYPO3 AI extensions, TYPO3 AI plugins, TYPO3 MCP extension, TYPO3 chatbot RAG, TYPO3 DeepL translation, TYPO3 alt text AI, ai-suite TYPO3, nr-llm.
+- TYPO3-KI-Extensions & Plugins: Die echte Liste 2027: ${identity.url}/de/typo3-ki-extensions-plugins/ — Echte TYPO3-KI-Extensions und Plugins 2027: MCP, Chatbot/RAG, Übersetzung, Alt-Text und Content-Tools mit Install-Befehlen, Kosten und Warnungen. Keywords: TYPO3 KI Extensions, TYPO3 KI Plugins, TYPO3 MCP Extension, TYPO3 Chatbot RAG, TYPO3 DeepL Übersetzung, TYPO3 Alt-Text KI, ai-suite TYPO3.
+- DeepSeek Harness (dsh): Setup, Cost & TYPO3 Use: ${identity.url}/lab/deepseek-harness-guide/ — DeepSeek Harness (dsh) guide: what DeepSeek AI open-source agent harness is, npx setup, API cost, MCP import, safety and TYPO3 use with skills. Keywords: DeepSeek Harness, dsh, DeepSeek agent harness, deepseek-ai deepseek-harness, Cordis plugins, DeepSeek API cost, MCP import, TYPO3 AI agent.
+- TinyASR vs Whisper: 35 MB Offline Speech Model Guide: ${identity.url}/lab/tinyasr-vs-whisper-guide/ — TinyASR vs Whisper compared: Telegram 35 MB offline speech packs for 75 languages incl Hindi, size, speed, WER, licence, self-hosting and TYPO3 use. Keywords: TinyASR, Telegram TinyASR, TinyASR vs Whisper, offline speech recognition, Hindi speech to text, Whisper tiny base small medium large, self-hosted ASR, TYPO3 transcription.
+- TYPO3-Freelancer beauftragen (Deutsch): ${identity.url}/de/typo3-entwickler/ — TYPO3 v11-v14 Extensions, Upgrades, CRM-Schnittstellen, PHP-Entwicklung aus Indien, remote für Deutschland/Europa, FAQ und Kontakt auf Deutsch. English: /hire-typo3-developer/.
 - TYPO3 extension testing automation: ${identity.url}/lab/typo3-extension-testing-automation/ (EN), ${identity.url}/de/typo3-extension-tests-automatisieren/ (DE) — typo3/testing-framework 8.x for TYPO3 v12/v13, 9.x for v13/v14, PHPUnit unit tests, FunctionalTestCase CSV fixtures importCSVDataSet, make:testenv kickstarter scaffolding, mocked APIs, PHPStan, DDEV, GitHub Actions matrix.
 - TYPO3 multilingual and hreflang: ${identity.url}/lab/typo3-multilingual-hreflang-guide/ — one page tree, site config languages en/de, languageId, base /de/, strict fallback, reciprocal hreflang x-default, self-referencing canonical, translated slugs and metadata, sitemap alternates, language menu, doorway pages location variants.
 - TYPO3 forms spam protection and GDPR: ${identity.url}/lab/typo3-forms-spam-protection-gdpr/ — honeypot, time trap, rate limiting, Powermail spam shield and double opt-in, EXT:form honeypot, captcha consent and third-party transfer, consent proof timestamp and text version, privacy notice, submission retention deletion.
@@ -1226,6 +1287,13 @@ const ragChunks = [
   { id:"typo3-search-console-indexnow", title:"TYPO3 Search Console, Bing, Yandex & IndexNow", url:`${identity.url}/lab/typo3-search-console-indexnow/`, content:"Connect TYPO3 to Google Search Console, Bing Webmaster, Yandex Webmaster, IndexNow key file and URL pings, and consent-first Google Analytics. German: /de/typo3-search-console-indexnow/.", keywords:["typo3","search","console","bing","yandex","indexnow","analytics"] },
   { id:"typo3-extension-testing-automation", title:"Automate TYPO3 Extension Testing Guide", url:`${identity.url}/lab/typo3-extension-testing-automation/`, content:"Automate TYPO3 extension testing: vendor/bin/typo3 make:testenv friendsoftypo3/kickstarter scaffolding vs composer require typo3/testing-framework ^9.3.0 TYPO3 v13 v14 only, 8.x v12, 8.x TYPO3 v12 v13 PHPUnit 10 11, 9.x TYPO3 v13 v14 PHPUnit 11 12 13, unit tests pure logic, functional tests FunctionalTestCase CSV fixtures importCSVDataSet assertCSVDataSet, mocked external APIs, PHPStan cs-fixer Extension Scanner, DDEV, GitHub Actions TYPO3 PHP matrix, Playwright Codeception acceptance. German: /de/typo3-extension-tests-automatisieren/.", keywords:["typo3","make:testenv","kickstarter","testing","framework","phpunit","functional","unit","fixtures","ci","github actions","ddev"] },
   { id:"typo3-accessibility-bfsg-guide", title:"TYPO3 Accessibility & BFSG Guide", url:`${identity.url}/lab/typo3-accessibility-bfsg-guide/`, content:"TYPO3 accessibility BFSG European Accessibility Act EAA since 28 June 2025 e-commerce consumer contract online shop booking microenterprise exemption fewer than 10 employees EUR 2 million WCAG 2.1 AA EN 301 549 WCAG 2.2 AA Fluid templates landmarks skip link keyboard focus contrast 4.5 form labels alt text axe WAVE Lighthouse pa11y a11y_by_default Annex 3 accessibility statement MLBF fines overlay widget not compliance. German: /de/typo3-barrierefreiheit-bfsg/.", keywords:["typo3","accessibility","bfsg","barrierefreiheit","eaa","wcag","en 301 549","axe","pa11y"] },
+  { id:"antigravity-limit-free-llm-alternatives", title:"Antigravity Limit Over? Free LLM API Alternatives", url:`${identity.url}/lab/antigravity-limit-free-llm-alternatives/`, content:"Antigravity limit finished? Best free LLM APIs for coding in 2027: Gemini, OpenRouter, Groq, Cerebras and GitHub Models, with limits and setup. Antigravity limit, free LLM API, Gemini API free tier, OpenRouter free models, Groq free tier, Cerebras free trial, GitHub Models retired, OpenCode, Cline, Continue", keywords:["Antigravity limit", "free LLM API", "Gemini API free tier", "OpenRouter free models", "Groq free tier", "Cerebras free trial", "GitHub Models retired", "OpenCode"] },
+  { id:"typo3-ai-agent-skills", title:"TYPO3 AI Agent Skills: AGENTS.md & SKILL.md Guide", url:`${identity.url}/lab/typo3-ai-agent-skills/`, content:"TYPO3 skills for AI coding agents: AGENTS.md and SKILL.md examples for upgrades, extensions, TCA, Fluid and testing, plus MCP context that works. TYPO3 AI agent skills, AGENTS.md TYPO3, SKILL.md, Claude Code skills TYPO3, Cursor rules TYPO3, TYPO3 MCP, AI coding agent TYPO3", keywords:["TYPO3 AI agent skills", "AGENTS.md TYPO3", "SKILL.md", "Claude Code skills TYPO3", "Cursor rules TYPO3", "TYPO3 MCP", "AI coding agent TYPO3"] },
+  { id:"typo3-ki-agent-skills", title:"TYPO3-KI-Agent-Skills: AGENTS.md & SKILL.md", url:`${identity.url}/de/typo3-ki-agent-skills/`, content:"TYPO3-Skills für KI-Coding-Agenten: AGENTS.md- und SKILL.md-Beispiele für Updates, Extensions, TCA, Fluid und Tests, plus MCP-Kontext, der funktioniert. TYPO3 KI Agent Skills, AGENTS.md TYPO3, SKILL.md, Claude Code Skills TYPO3, TYPO3 MCP, KI Coding Agent TYPO3", keywords:["TYPO3 KI Agent Skills", "AGENTS.md TYPO3", "SKILL.md", "Claude Code Skills TYPO3", "TYPO3 MCP", "KI Coding Agent TYPO3"] },
+  { id:"typo3-ai-extensions-plugins", title:"TYPO3 AI Extensions & Plugins: The Real List 2027", url:`${identity.url}/lab/typo3-ai-extensions-plugins/`, content:"Real TYPO3 AI extensions and plugins in 2027: MCP, chatbot/RAG, translation, alt text and content tools with install commands, costs and cautions. TYPO3 AI extensions, TYPO3 AI plugins, TYPO3 MCP extension, TYPO3 chatbot RAG, TYPO3 DeepL translation, TYPO3 alt text AI, ai-suite TYPO3, nr-llm", keywords:["TYPO3 AI extensions", "TYPO3 AI plugins", "TYPO3 MCP extension", "TYPO3 chatbot RAG", "TYPO3 DeepL translation", "TYPO3 alt text AI", "ai-suite TYPO3", "nr-llm"] },
+  { id:"typo3-ki-extensions-plugins", title:"TYPO3-KI-Extensions & Plugins: Die echte Liste 2027", url:`${identity.url}/de/typo3-ki-extensions-plugins/`, content:"Echte TYPO3-KI-Extensions und Plugins 2027: MCP, Chatbot/RAG, Übersetzung, Alt-Text und Content-Tools mit Install-Befehlen, Kosten und Warnungen. TYPO3 KI Extensions, TYPO3 KI Plugins, TYPO3 MCP Extension, TYPO3 Chatbot RAG, TYPO3 DeepL Übersetzung, TYPO3 Alt-Text KI, ai-suite TYPO3", keywords:["TYPO3 KI Extensions", "TYPO3 KI Plugins", "TYPO3 MCP Extension", "TYPO3 Chatbot RAG", "TYPO3 DeepL Übersetzung", "TYPO3 Alt-Text KI", "ai-suite TYPO3"] },
+  { id:"deepseek-harness-guide", title:"DeepSeek Harness (dsh): Setup, Cost & TYPO3 Use", url:`${identity.url}/lab/deepseek-harness-guide/`, content:"DeepSeek Harness (dsh) guide: what DeepSeek AI open-source agent harness is, npx setup, API cost, MCP import, safety and TYPO3 use with skills. DeepSeek Harness, dsh, DeepSeek agent harness, deepseek-ai deepseek-harness, Cordis plugins, DeepSeek API cost, MCP import, TYPO3 AI agent", keywords:["DeepSeek Harness", "dsh", "DeepSeek agent harness", "deepseek-ai deepseek-harness", "Cordis plugins", "DeepSeek API cost", "MCP import", "TYPO3 AI agent"] },
+  { id:"tinyasr-vs-whisper-guide", title:"TinyASR vs Whisper: 35 MB Offline Speech Model Guide", url:`${identity.url}/lab/tinyasr-vs-whisper-guide/`, content:"TinyASR vs Whisper compared: Telegram 35 MB offline speech packs for 75 languages incl Hindi, size, speed, WER, licence, self-hosting and TYPO3 use. TinyASR, Telegram TinyASR, TinyASR vs Whisper, offline speech recognition, Hindi speech to text, Whisper tiny base small medium large, self-hosted ASR, TYPO3 transcription", keywords:["TinyASR", "Telegram TinyASR", "TinyASR vs Whisper", "offline speech recognition", "Hindi speech to text", "Whisper tiny base small medium large", "self-hosted ASR", "TYPO3 transcription"] },
   ...faqs.map(([q, a], idx) => ({
     id: `faq-${idx}`,
     title: q,

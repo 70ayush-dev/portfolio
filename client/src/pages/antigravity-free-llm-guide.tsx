@@ -153,7 +153,7 @@ export default function AntigravityFreeLlmGuide() {
           <div className="guide-meta-strip">
             <span>Engineering fieldguide by Ayush Singh</span><span>·</span>
             <span>Google Antigravity · FreeLLMAPI · agy-byom</span><span>·</span>
-            <span>Updated 28 Dec 2026</span>
+            <span>Updated 1 Jan 2027</span>
           </div>
           <ShareBar />
         </header>
@@ -324,6 +324,17 @@ export default function AntigravityFreeLlmGuide() {
             screenshots, chats or public code. Free models are great for learning, prototypes and
             everyday coding; for client or production work, a paid API gives you higher limits and
             stronger privacy terms.
+          </p>
+        </section>
+
+        <section className="section guide-section" id="related">
+          <div className="guide-step-tag">RELATED GUIDES</div>
+          <BitsText as="h2">Limit finished? Keep coding free.</BitsText>
+          <p className="guide-body">
+            If your Antigravity quota ends again, see <a href="/lab/antigravity-limit-free-llm-alternatives/">Antigravity limit over: free LLM API alternatives</a> for
+            current Gemini, OpenRouter and Groq limits, <a href="/lab/deepseek-harness-guide/">DeepSeek Harness (dsh)</a> for DeepSeek's open-source agent
+            harness, and <a href="/lab/typo3-ai-agent-skills/">TYPO3 AI agent skills</a> plus <a href="/lab/typo3-ai-extensions-plugins/">TYPO3 AI extensions</a> if
+            you code TYPO3 with AI agents.
           </p>
         </section>
 

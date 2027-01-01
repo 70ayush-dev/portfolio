@@ -43,6 +43,28 @@ Disallow: /404.html
 Disallow: /api/
 Disallow: /*.json$
 
+# AI training crawlers (matches Content-Signal ai-train=no below).
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: meta-externalagent
+Disallow: /
+
 Content-Signal: search=yes, ai-input=yes, ai-train=no
 
 Sitemap: https://ayush404.in/sitemap.xml

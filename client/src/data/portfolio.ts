@@ -507,6 +507,41 @@ export const problems = [
 ];
 export const experiments = [
   [
+    "TinyASR vs Whisper: 35 MB Offline Speech Model Guide",
+    "Telegram TinyASR explained: 38 offline speech packs for 75 languages incl Hindi, honest Whisper comparison, self-hosting cost and TYPO3 integration.",
+    "NEW TODAY",
+    "AI Models / Speech to Text",
+    "/lab/tinyasr-vs-whisper-guide/",
+  ],
+  [
+    "DeepSeek Harness (dsh): Setup, Cost & TYPO3 Use",
+    "DeepSeek AI open-source agent harness explained: npx setup, plugin architecture, MCP import, API cost, safety and TYPO3 use with agent skills.",
+    "NEW GUIDE",
+    "AI Agents / DeepSeek / MCP",
+    "/lab/deepseek-harness-guide/",
+  ],
+  [
+    "TYPO3 AI Extensions & Plugins: The Real List 2027",
+    "Real installable TYPO3 AI extensions: MCP servers, editorial AI suite, RAG chatbot, DeepL translation and alt text, with Composer commands and cautions.",
+    "NEW GUIDE",
+    "TYPO3 / AI Extensions",
+    "/lab/typo3-ai-extensions-plugins/",
+  ],
+  [
+    "Antigravity Limit Over? Free LLM API Alternatives",
+    "Free LLM APIs when Antigravity quota ends: Gemini, OpenRouter :free and Groq limits checked Jan 2027, setup for Antigravity, OpenCode, Cline and Continue.",
+    "NEW GUIDE",
+    "AI Coding / Free APIs",
+    "/lab/antigravity-limit-free-llm-alternatives/",
+  ],
+  [
+    "TYPO3 AI Agent Skills: AGENTS.md & SKILL.md Guide",
+    "TYPO3 skills for AI coding agents: AGENTS.md and SKILL.md examples for upgrades, extensions, TCA, Fluid and testing, plus MCP guardrails.",
+    "NEW GUIDE",
+    "TYPO3 / AI Agents / Skills",
+    "/lab/typo3-ai-agent-skills/",
+  ],
+  [
     "TYPO3 Accessibility & BFSG Guide: WCAG AA Checklist",
     "BFSG/EAA scope since 28 June 2025, WCAG 2.1/2.2 AA in TYPO3 Fluid templates, keyboard and contrast fixes, axe/WAVE/pa11y checks and the accessibility statement.",
     "FEATURED GUIDE",

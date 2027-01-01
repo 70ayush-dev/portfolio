@@ -5,8 +5,8 @@ import { Copy, Check, Link2, Share2, Sparkles, Layers, Zap, ShieldCheck } from "
 
 type Section = { id: string; tag: string; title: string; body: string[]; code?: [string, string]; steps?: [string, string][]; callout?: string };
 type Guide = { badge: string; title: string; lead: string; meta: string; url: string; shareTitle: string; prompt: string; sections: Section[]; faqs: [string,string][]; ctaTitle: string; cta: string; de?: boolean; updated?: string };
-const CLUSTER_EN: [string,string][] = [["TYPO3 upgrade & migration","/lab/typo3-upgrade-migration/"],["TYPO3 schema JSON-LD","/lab/typo3-schema-json-ld/"],["TYPO3 SEO, AEO & GEO","/lab/typo3-seo-aeo-geo/"],["Search Console, Bing, Yandex & IndexNow","/lab/typo3-search-console-indexnow/"],["TYPO3 CRM integration","/lab/typo3-crm-integration/"],["TYPO3 performance & Core Web Vitals","/lab/typo3-performance-core-web-vitals/"],["TYPO3 security hardening","/lab/typo3-security-hardening-checklist/"],["TYPO3 forms spam & GDPR","/lab/typo3-forms-spam-protection-gdpr/"],["TYPO3 multilingual & hreflang","/lab/typo3-multilingual-hreflang-guide/"],["TYPO3 MCP server","/lab/typo3-mcp-server/"],["TYPO3 AI chatbot RAG","/lab/typo3-ai-chatbot-rag-citations/"],["TYPO3 llms.txt","/lab/typo3-llms-txt-guide/"],["TYPO3 Content Blocks","/lab/typo3-content-blocks-guide/"],["Headless TYPO3 Nuxt/Vue","/lab/headless-typo3-nuxt-vue/"],["PHP AI agents in production","/lab/php-ai-agents-in-production/"],["TYPO3 extension testing automation","/lab/typo3-extension-testing-automation/"],["TYPO3 accessibility & BFSG","/lab/typo3-accessibility-bfsg-guide/"]];
-const CLUSTER_DE: [string,string][] = [["TYPO3-Update & Migration","/de/typo3-update-migration/"],["TYPO3 Schema JSON-LD","/de/typo3-schema-json-ld/"],["TYPO3 SEO, AEO & GEO","/de/typo3-seo-aeo-geo/"],["Search Console, Bing, Yandex & IndexNow","/de/typo3-search-console-indexnow/"],["TYPO3-CRM-Schnittstelle","/de/typo3-crm-schnittstelle/"],["TYPO3-Extension-Tests automatisieren","/de/typo3-extension-tests-automatisieren/"],["TYPO3 Barrierefreiheit & BFSG","/de/typo3-barrierefreiheit-bfsg/"]];
+const CLUSTER_EN: [string,string][] = [["TYPO3 upgrade & migration","/lab/typo3-upgrade-migration/"],["TYPO3 schema JSON-LD","/lab/typo3-schema-json-ld/"],["TYPO3 SEO, AEO & GEO","/lab/typo3-seo-aeo-geo/"],["Search Console, Bing, Yandex & IndexNow","/lab/typo3-search-console-indexnow/"],["TYPO3 CRM integration","/lab/typo3-crm-integration/"],["TYPO3 performance & Core Web Vitals","/lab/typo3-performance-core-web-vitals/"],["TYPO3 security hardening","/lab/typo3-security-hardening-checklist/"],["TYPO3 forms spam & GDPR","/lab/typo3-forms-spam-protection-gdpr/"],["TYPO3 multilingual & hreflang","/lab/typo3-multilingual-hreflang-guide/"],["TYPO3 MCP server","/lab/typo3-mcp-server/"],["TYPO3 AI chatbot RAG","/lab/typo3-ai-chatbot-rag-citations/"],["TYPO3 llms.txt","/lab/typo3-llms-txt-guide/"],["TYPO3 Content Blocks","/lab/typo3-content-blocks-guide/"],["Headless TYPO3 Nuxt/Vue","/lab/headless-typo3-nuxt-vue/"],["PHP AI agents in production","/lab/php-ai-agents-in-production/"],["TYPO3 extension testing automation","/lab/typo3-extension-testing-automation/"],["TYPO3 accessibility & BFSG","/lab/typo3-accessibility-bfsg-guide/"],["TYPO3 AI agent skills","/lab/typo3-ai-agent-skills/"],["TYPO3 AI extensions & plugins","/lab/typo3-ai-extensions-plugins/"],["Antigravity limit: free LLM alternatives","/lab/antigravity-limit-free-llm-alternatives/"],["DeepSeek Harness (dsh)","/lab/deepseek-harness-guide/"],["TinyASR vs Whisper","/lab/tinyasr-vs-whisper-guide/"],["Free LLM models in Antigravity","/lab/antigravity-free-llm-models/"]];
+const CLUSTER_DE: [string,string][] = [["TYPO3-Update & Migration","/de/typo3-update-migration/"],["TYPO3 Schema JSON-LD","/de/typo3-schema-json-ld/"],["TYPO3 SEO, AEO & GEO","/de/typo3-seo-aeo-geo/"],["Search Console, Bing, Yandex & IndexNow","/de/typo3-search-console-indexnow/"],["TYPO3-CRM-Schnittstelle","/de/typo3-crm-schnittstelle/"],["TYPO3-Extension-Tests automatisieren","/de/typo3-extension-tests-automatisieren/"],["TYPO3 Barrierefreiheit & BFSG","/de/typo3-barrierefreiheit-bfsg/"],["TYPO3-KI-Agent-Skills","/de/typo3-ki-agent-skills/"],["TYPO3-KI-Extensions & Plugins","/de/typo3-ki-extensions-plugins/"]];
 function CodeBlock({ title, code }: { title: string; code: string }) {
   const [copied, setCopied] = useState(false);
   return (
@@ -1304,3 +1304,413 @@ npx pa11y --standard WCAG2AA https://staging.example.de/shop/
  cta:"Ich baue und saniere TYPO3-Templates für europäische Kunden — semantisches Fluid, Tastaturwege, Kontrast und Formulare mit echten Tools geprüft. Aktuell PHP- & TYPO3-Entwickler bei NET2TYPO Web Services; persönliche Projektanfragen sind willkommen, werden einzeln geprüft und sind von meinem Arbeitgeber getrennt.",
 };
 export function Typo3A11yGuideDe(){ return <GuidePage g={a11yDe}/>; }
+
+export const SKILLS_FAQS_EN: [string,string][] = [
+ ["What is the difference between AGENTS.md and SKILL.md?", "AGENTS.md is project memory: one file in the repo root that tells every AI coding agent how this TYPO3 project works — versions, commands, conventions, do-not-touch areas. SKILL.md is a reusable procedure: a folder with instructions an agent loads only when the task matches, such as a TYPO3 upgrade or extension scaffolding skill. AGENTS.md is always-on context; skills are on-demand playbooks."],
+ ["Which AI tools read AGENTS.md and skills?", "AGENTS.md is read by a growing list of coding agents including Codex, Cursor, GitHub Copilot, Gemini CLI and others; Claude Code uses CLAUDE.md and supports skills with SKILL.md frontmatter. Keep one source of truth: write AGENTS.md, then a one-line CLAUDE.md that points to it, so tools never drift apart."],
+ ["What TYPO3 skills should I create first?", "Start with the tasks you repeat: TYPO3 upgrade (Extension Scanner, Rector, Fractor, wizards), extension scaffolding (composer.json, ext_emconf, TCA, Services.yaml), TCA and Content Blocks, Fluid templates with accessibility rules, testing (unit, functional, CI matrix), and deployment/cache clearing. One skill per workflow, with exact commands and verification steps."],
+ ["How do skills relate to MCP in TYPO3?", "Skills teach the agent how to work; MCP gives it tools to act — reading pages, creating workspace drafts, checking records. A TYPO3 MCP server with least-privilege backend user plus good skills is the combination: skills encode your process, MCP executes inside TYPO3 with permissions and audit."],
+ ["Can a skill break my production site?", "A skill is instructions, so a bad skill can instruct bad actions. Keep guardrails inside every skill: work on staging or a copy, never production without explicit approval, no credentials in files, run tests and show real output, stop before destructive or paid steps. Review skills like code, in git, with pull requests."],
+];
+const skillsEn: Guide = {
+ badge:"TYPO3 AI · AGENT SKILLS", updated:"1 Jan 2027",
+ title:"TYPO3 AI Agent Skills: AGENTS.md & SKILL.md Guide",
+ lead:"AI coding agents are only as good as the context you give them. For TYPO3 that context belongs in two places: an AGENTS.md in the project root with versions, commands and conventions, and reusable SKILL.md playbooks for the workflows you repeat — upgrades, extension scaffolding, TCA, Fluid, testing. This guide shows the exact file formats, copy-paste TYPO3 examples, which tools read them, and how skills combine with a TYPO3 MCP server so the agent follows your process instead of guessing.",
+ meta:"AGENTS.md · SKILL.md · MCP · TYPO3 workflows",
+ url:"https://ayush404.in/lab/typo3-ai-agent-skills/",
+ shareTitle:"TYPO3 AI Agent Skills Guide — Ayush Singh",
+ prompt: promptFor("https://ayush404.in/lab/typo3-ai-agent-skills/", "Then create TYPO3 agent skills for my project following the guide: write an AGENTS.md with my TYPO3/PHP versions, install and test commands, coding conventions and do-not-touch areas, a CLAUDE.md that points to it, and SKILL.md playbooks for my repeated workflows (upgrade, extension scaffolding, TCA/Content Blocks, Fluid accessibility, testing/CI) with exact commands, guardrails and verification steps. Show me each file before writing, never include credentials, and test one skill on a staging copy.", ""),
+ sections: [
+  { id:"two-files", tag:"01 / TWO FILES, TWO JOBS", title:"AGENTS.md is memory, SKILL.md is procedure.",
+    body:["Every TYPO3 project has facts an agent must never guess: TYPO3 and PHP versions, Composer or classic mode, where the sitepackage lives, how tests run, which branch deploys, what is client-sensitive. AGENTS.md in the repository root is where those facts live, in plain Markdown, read automatically by tools such as Codex, Cursor, GitHub Copilot and Gemini CLI. Claude Code reads CLAUDE.md, so keep AGENTS.md as the source and make CLAUDE.md a pointer to it — one truth, no drift.",
+    "Skills are different: a SKILL.md file with name and description frontmatter that the agent loads only when a task matches. A TYPO3 upgrade skill, for example, carries the full procedure — backup, Extension Scanner, Rector and Fractor dry-runs, upgrade wizards, functional tests, go-live checklist — and stays out of context for unrelated tasks. That separation keeps prompts small and procedures consistent across projects and team members."],
+    steps:[["AGENTS.md","Always-on project facts: versions, commands, conventions, boundaries."],["CLAUDE.md","One-line pointer to AGENTS.md for Claude Code."],["SKILL.md","On-demand playbook per workflow, loaded when the task matches."],["MCP","Tools to act inside TYPO3, with permissions — skills say how, MCP does."]] },
+  { id:"agents-md", tag:"02 / AGENTS.MD FOR TYPO3", title:"Write the file your future agent will thank you for.",
+    body:["Keep AGENTS.md short, factual and command-heavy. State the stack, the exact install/test/lint commands, directory map, coding standards (PSR-12, strict types, dependency injection over GeneralUtility::makeInstance where the project does that), Fluid and TypoScript conventions, and the guardrails: staging first, no production writes without approval, no secrets in code, run tests and show output. Update it whenever a command changes — a stale AGENTS.md is worse than none, because the agent will trust it."],
+    code:["AGENTS.md — TYPO3 project example", `# Project: TYPO3 website (Composer mode)
+- TYPO3 13.4 LTS, PHP 8.3, MariaDB 10.11, DDEV local
+- Sitepackage: packages/sitepackage (Fluid, TypoScript, SCSS)
+- Install: ddev composer install && ddev typo3 setup
+- Tests: ddev exec vendor/bin/phpunit -c Build/phpunit/UnitTests.xml
+- Functional: typo3DatabaseDriver=pdo_sqlite vendor/bin/phpunit -c Build/phpunit/FunctionalTests.xml
+- Lint: vendor/bin/phpstan analyse && vendor/bin/php-cs-fixer fix --dry-run
+- Cache: vendor/bin/typo3 cache:flush
+
+## Conventions
+- declare(strict_types=1); constructor injection; no makeInstance in new code
+- TCA in Configuration/TCA, labels in Resources/Private/Language/*.xlf
+- Fluid: semantic HTML, one h1, alt text from file metadata, visible focus
+- Never edit vendor/, never commit .env or credentials
+
+## Guardrails
+- Work on staging/copy first; production only with my explicit OK
+- Show the plan before changing files; run tests and show real output
+- Stop before destructive, paid or account-changing steps`],
+    callout:"Commit AGENTS.md and skills to git and review changes like code. The file is instructions to a machine that will follow them literally." },
+  { id:"skill-md", tag:"03 / SKILL.MD PLAYBOOKS", title:"One skill per repeated TYPO3 workflow.",
+    body:["A skill folder contains SKILL.md with YAML frontmatter — name and a description that says when to use it — followed by the procedure: inputs to ask, steps with exact commands, verification, and stop conditions. The description is the trigger, so write it like a search query: 'Use when upgrading TYPO3 LTS versions' beats 'TYPO3 help'. Keep each skill focused; five small skills load faster and trigger more reliably than one giant manual."],
+    code:["SKILL.md — TYPO3 upgrade skill example", `---
+name: typo3-upgrade
+description: Use when upgrading a TYPO3 site between LTS versions (v11/v12 to v13/v14), including extension audit, Rector/Fractor dry-runs, upgrade wizards and go-live checks.
+---
+
+# TYPO3 Upgrade
+1. Ask: current/target TYPO3 + PHP versions, staging URL, backup status.
+2. Backup database and files; work only on staging or a copy.
+3. Audit extensions: vendor/bin/typo3 extension:setup --dry-run equivalent,
+   Extension Scanner report, composer outdated.
+4. Dry-run code fixes: ssch/typo3-rector and a9f/typo3-fractor, review diff.
+5. composer update to target TYPO3, run upgrade wizards:
+   vendor/bin/typo3 upgrade:run
+6. Verify: functional tests, backend login, frontend smoke test, cache flush.
+7. Stop before production; summarise changes, risks and rollback plan.`],
+    steps:[["typo3-upgrade","Scanner, Rector/Fractor, wizards, go-live checklist."],["typo3-extension","Scaffold composer.json, TCA, Services.yaml, tests."],["typo3-tca-fluid","TCA, Content Blocks, Fluid accessibility rules."],["typo3-testing","Unit/functional suites, fixtures, CI matrix."],["typo3-deploy","Cache, scheduler, deployment and rollback steps."]] },
+  { id:"mcp", tag:"04 / SKILLS + MCP", title:"Skills teach process, MCP gives hands.",
+    body:["With a TYPO3 MCP server connected, the agent can read pages and records and create workspace drafts using a least-privilege backend user — no direct database access, no admin account. Skills make that safe and repeatable: the translation skill says create drafts in a workspace and never publish; the SEO skill says check title, meta and schema fields and report before writing. Read tools first, draft-only writing, tool allowlists and audit logs are the pattern from my TYPO3 MCP server guide.",
+    "The same split works for editor-facing AI inside TYPO3: backend AI extensions handle content tasks, while your skills govern how developers and agents change code and configuration. Keep the boundary clear — content automation in the backend, engineering process in skills, permissions in MCP."],
+    callout:"Never give an agent an admin backend user or production database credentials because a skill says so. Permissions live in TYPO3, not in Markdown." },
+  { id:"rollout", tag:"05 / ROLLOUT", title:"Start with one project, one skill, one staging test.",
+    body:["Do not write twenty skills on day one. Add AGENTS.md to the project you touch most, create the one skill for the workflow that ate last week, and test it on a staging copy with a real task. Fix the skill where the agent went wrong — that correction is the value. Share proven skills across projects by copying the folder or keeping a small internal skills repository; version them with the projects they serve."],
+    steps:[["1. AGENTS.md","Facts and commands for one real project."],["2. One skill","The most repeated workflow, exact commands."],["3. Staging test","Real task, watch where the agent guesses."],["4. Fix the skill","Turn every correction into an instruction."],["5. Share","Copy to next project, review in git."]] },
+ ],
+ faqs: SKILLS_FAQS_EN, ctaTitle:"TYPO3 project your AI agent keeps guessing about?",
+ cta:"I set up TYPO3 projects with AGENTS.md, agent skills and MCP guardrails so AI tools follow the real process. Currently PHP & TYPO3 Developer at NET2TYPO Web Services; personal project enquiries are welcome, reviewed case by case, and separate from my employer.",
+};
+export function Typo3SkillsGuideEn(){ return <GuidePage g={skillsEn}/>; }
+
+export const SKILLS_FAQS_DE: [string,string][] = [
+ ["Was ist der Unterschied zwischen AGENTS.md und SKILL.md?", "AGENTS.md ist Projektgedächtnis: eine Datei im Repo-Root, die jedem KI-Coding-Agenten sagt, wie dieses TYPO3-Projekt funktioniert — Versionen, Befehle, Konventionen, Tabu-Bereiche. SKILL.md ist ein wiederverwendbares Verfahren: ein Ordner mit Anweisungen, die der Agent nur lädt, wenn die Aufgabe passt, etwa ein TYPO3-Upgrade- oder Extension-Scaffolding-Skill. AGENTS.md ist immer aktiver Kontext; Skills sind Playbooks auf Abruf."],
+ ["Welche KI-Tools lesen AGENTS.md und Skills?", "AGENTS.md wird von einer wachsenden Liste von Coding-Agenten gelesen, darunter Codex, Cursor, GitHub Copilot und Gemini CLI; Claude Code nutzt CLAUDE.md und unterstützt Skills mit SKILL.md-Frontmatter. Eine Quelle der Wahrheit: AGENTS.md schreiben, dann eine einzeilige CLAUDE.md, die darauf zeigt, damit Tools nie auseinanderlaufen."],
+ ["Welche TYPO3-Skills sollte ich zuerst erstellen?", "Beginnen Sie mit den wiederholten Aufgaben: TYPO3-Upgrade (Extension Scanner, Rector, Fractor, Wizards), Extension-Scaffolding (composer.json, ext_emconf, TCA, Services.yaml), TCA und Content Blocks, Fluid-Templates mit Barrierefreiheitsregeln, Testing (Unit, Functional, CI-Matrix) und Deployment/Cache-Leeren. Ein Skill pro Workflow, mit exakten Befehlen und Verifikationsschritten."],
+ ["Wie verhalten sich Skills zu MCP in TYPO3?", "Skills lehren den Agenten, wie er arbeitet; MCP gibt ihm Tools zum Handeln — Seiten lesen, Workspace-Entwürfe erstellen, Datensätze prüfen. Ein TYPO3-MCP-Server mit Backend-Benutzer minimaler Rechte plus gute Skills ist die Kombination: Skills kodieren Ihren Prozess, MCP führt in TYPO3 mit Berechtigungen und Audit aus."],
+ ["Kann ein Skill meine Produktiv-Site beschädigen?", "Ein Skill ist eine Anweisung, also kann ein schlechter Skill schlechte Aktionen anweisen. Guardrails in jeden Skill: auf Staging oder Kopie arbeiten, nie Produktion ohne ausdrückliche Freigabe, keine Zugangsdaten in Dateien, Tests ausführen und echte Ausgabe zeigen, vor destruktiven oder kostenpflichtigen Schritten stoppen. Skills wie Code in git mit Pull Requests reviewen."],
+];
+const skillsDe: Guide = {
+ badge:"TYPO3 KI · AGENT-SKILLS", updated:"1. Jan. 2027", de:true,
+ title:"TYPO3-KI-Agent-Skills: AGENTS.md & SKILL.md",
+ lead:"KI-Coding-Agenten sind nur so gut wie der Kontext, den Sie ihnen geben. Für TYPO3 gehört dieser Kontext an zwei Orte: eine AGENTS.md im Projekt-Root mit Versionen, Befehlen und Konventionen und wiederverwendbare SKILL.md-Playbooks für die Workflows, die sich wiederholen — Upgrades, Extension-Scaffolding, TCA, Fluid, Testing. Diese Anleitung zeigt die exakten Dateiformate, TYPO3-Beispiele zum Kopieren, welche Tools sie lesen und wie Skills mit einem TYPO3-MCP-Server zusammenspielen, damit der Agent Ihrem Prozess folgt statt zu raten.",
+ meta:"AGENTS.md · SKILL.md · MCP · TYPO3-Workflows",
+ url:"https://ayush404.in/de/typo3-ki-agent-skills/",
+ shareTitle:"TYPO3-KI-Agent-Skills Anleitung — Ayush Singh",
+ prompt: promptFor("https://ayush404.in/de/typo3-ki-agent-skills/", "Then create TYPO3 agent skills for my project following the guide: write an AGENTS.md with my TYPO3/PHP versions, install and test commands, coding conventions and do-not-touch areas, a CLAUDE.md that points to it, and SKILL.md playbooks for my repeated workflows (upgrade, extension scaffolding, TCA/Content Blocks, Fluid accessibility, testing/CI) with exact commands, guardrails and verification steps. Show me each file before writing, never include credentials, and test one skill on a staging copy.", "Antworten Sie auf Deutsch, Befehle und Dateinamen bleiben englisch."),
+ sections: [
+  { id:"zwei-dateien", tag:"01 / ZWEI DATEIEN, ZWEI AUFGABEN", title:"AGENTS.md ist Gedächtnis, SKILL.md ist Verfahren.",
+    body:["Jedes TYPO3-Projekt hat Fakten, die ein Agent nie raten darf: TYPO3- und PHP-Versionen, Composer- oder Classic-Modus, wo das Sitepackage liegt, wie Tests laufen, welcher Branch deployt, was kundensensibel ist. AGENTS.md im Repository-Root ist der Ort für diese Fakten, in reinem Markdown, automatisch gelesen von Tools wie Codex, Cursor, GitHub Copilot und Gemini CLI. Claude Code liest CLAUDE.md, also AGENTS.md als Quelle und CLAUDE.md als Zeiger darauf — eine Wahrheit, kein Auseinanderlaufen.",
+    "Skills sind anders: eine SKILL.md-Datei mit Name- und Description-Frontmatter, die der Agent nur lädt, wenn eine Aufgabe passt. Ein TYPO3-Upgrade-Skill trägt zum Beispiel das ganze Verfahren — Backup, Extension Scanner, Rector- und Fractor-Dry-Runs, Upgrade-Wizards, Functional-Tests, Go-Live-Checkliste — und bleibt für andere Aufgaben aus dem Kontext. Diese Trennung hält Prompts klein und Verfahren über Projekte und Teammitglieder konsistent."],
+    steps:[["AGENTS.md","Immer aktive Projektfakten: Versionen, Befehle, Konventionen, Grenzen."],["CLAUDE.md","Einzeiliger Zeiger auf AGENTS.md für Claude Code."],["SKILL.md","Playbook pro Workflow auf Abruf, geladen wenn die Aufgabe passt."],["MCP","Tools zum Handeln in TYPO3, mit Berechtigungen — Skills sagen wie, MCP tut."]] },
+  { id:"agents-md", tag:"02 / AGENTS.MD FÜR TYPO3", title:"Schreiben Sie die Datei, für die Ihr künftiger Agent dankt.",
+    body:["AGENTS.md kurz, faktisch und befehlslastig halten. Stack nennen, exakte Install-/Test-/Lint-Befehle, Verzeichnis-Karte, Coding-Standards (PSR-12, strict types, Dependency Injection statt GeneralUtility::makeInstance, wo das Projekt das so macht), Fluid- und TypoScript-Konventionen und die Guardrails: erst Staging, keine Produktions-Schreibzugriffe ohne Freigabe, keine Secrets im Code, Tests ausführen und Ausgabe zeigen. Bei jeder Befehlsänderung aktualisieren — eine veraltete AGENTS.md ist schlimmer als keine, weil der Agent ihr vertraut."],
+    code:["AGENTS.md — TYPO3-Projektbeispiel", `# Project: TYPO3 website (Composer mode)
+- TYPO3 13.4 LTS, PHP 8.3, MariaDB 10.11, DDEV local
+- Sitepackage: packages/sitepackage (Fluid, TypoScript, SCSS)
+- Install: ddev composer install && ddev typo3 setup
+- Tests: ddev exec vendor/bin/phpunit -c Build/phpunit/UnitTests.xml
+- Functional: typo3DatabaseDriver=pdo_sqlite vendor/bin/phpunit -c Build/phpunit/FunctionalTests.xml
+- Lint: vendor/bin/phpstan analyse && vendor/bin/php-cs-fixer fix --dry-run
+- Cache: vendor/bin/typo3 cache:flush
+
+## Conventions
+- declare(strict_types=1); constructor injection; no makeInstance in new code
+- TCA in Configuration/TCA, labels in Resources/Private/Language/*.xlf
+- Fluid: semantic HTML, one h1, alt text from file metadata, visible focus
+- Never edit vendor/, never commit .env or credentials
+
+## Guardrails
+- Work on staging/copy first; production only with my explicit OK
+- Show the plan before changing files; run tests and show real output
+- Stop before destructive, paid or account-changing steps`],
+    callout:"AGENTS.md und Skills in git committen und Änderungen wie Code reviewen. Die Datei ist eine Anweisung an eine Maschine, die sie wörtlich befolgt." },
+  { id:"skill-md", tag:"03 / SKILL.MD-PLAYBOOKS", title:"Ein Skill pro wiederholtem TYPO3-Workflow.",
+    body:["Ein Skill-Ordner enthält SKILL.md mit YAML-Frontmatter — Name und eine Description, die sagt, wann er zu nutzen ist — gefolgt vom Verfahren: zu erfragende Inputs, Schritte mit exakten Befehlen, Verifikation und Stopp-Bedingungen. Die Description ist der Trigger, also wie eine Suchanfrage schreiben: 'Use when upgrading TYPO3 LTS versions' schlägt 'TYPO3 help'. Jeden Skill fokussiert halten; fünf kleine Skills laden schneller und triggern zuverlässiger als ein Riesenhandbuch."],
+    code:["SKILL.md — TYPO3-Upgrade-Skill-Beispiel", `---
+name: typo3-upgrade
+description: Use when upgrading a TYPO3 site between LTS versions (v11/v12 to v13/v14), including extension audit, Rector/Fractor dry-runs, upgrade wizards and go-live checks.
+---
+
+# TYPO3 Upgrade
+1. Ask: current/target TYPO3 + PHP versions, staging URL, backup status.
+2. Backup database and files; work only on staging or a copy.
+3. Audit extensions: Extension Scanner report, composer outdated.
+4. Dry-run code fixes: ssch/typo3-rector and a9f/typo3-fractor, review diff.
+5. composer update to target TYPO3, run upgrade wizards:
+   vendor/bin/typo3 upgrade:run
+6. Verify: functional tests, backend login, frontend smoke test, cache flush.
+7. Stop before production; summarise changes, risks and rollback plan.`],
+    steps:[["typo3-upgrade","Scanner, Rector/Fractor, Wizards, Go-Live-Checkliste."],["typo3-extension","composer.json, TCA, Services.yaml, Tests scaffolden."],["typo3-tca-fluid","TCA, Content Blocks, Fluid-Barrierefreiheitsregeln."],["typo3-testing","Unit-/Functional-Suiten, Fixtures, CI-Matrix."],["typo3-deploy","Cache, Scheduler, Deployment- und Rollback-Schritte."]] },
+  { id:"mcp", tag:"04 / SKILLS + MCP", title:"Skills lehren den Prozess, MCP gibt die Hände.",
+    body:["Mit verbundenem TYPO3-MCP-Server kann der Agent Seiten und Datensätze lesen und Workspace-Entwürfe mit einem Backend-Benutzer minimaler Rechte erstellen — kein direkter Datenbankzugriff, kein Admin-Konto. Skills machen das sicher und wiederholbar: Der Übersetzungs-Skill sagt Entwürfe im Workspace erstellen und nie veröffentlichen; der SEO-Skill sagt Titel-, Meta- und Schema-Felder prüfen und vor dem Schreiben berichten. Erst Lese-Tools, Schreiben nur als Entwurf, Tool-Allowlisten und Audit-Logs sind das Muster aus meiner TYPO3-MCP-Server-Anleitung.",
+    "Dieselbe Trennung funktioniert für redaktionsseitige KI in TYPO3: Backend-KI-Extensions übernehmen Content-Aufgaben, während Ihre Skills steuern, wie Entwickler und Agenten Code und Konfiguration ändern. Grenze klar halten — Content-Automatisierung im Backend, Engineering-Prozess in Skills, Berechtigungen in MCP."],
+    callout:"Geben Sie einem Agenten nie einen Admin-Backend-Benutzer oder Produktions-Datenbankzugang, weil ein Skill es sagt. Berechtigungen leben in TYPO3, nicht in Markdown." },
+  { id:"rollout", tag:"05 / EINFÜHRUNG", title:"Start mit einem Projekt, einem Skill, einem Staging-Test.",
+    body:["Nicht am ersten Tag zwanzig Skills schreiben. AGENTS.md in das Projekt, das Sie am meisten anfassen, den einen Skill für den Workflow, der letzte Woche gefressen hat, und auf einer Staging-Kopie mit echter Aufgabe testen. Den Skill dort fixen, wo der Agent falsch lag — diese Korrektur ist der Wert. Bewährte Skills projektübergreifend teilen, Ordner kopieren oder kleines internes Skills-Repository; mit den Projekten versionieren, denen sie dienen."],
+    steps:[["1. AGENTS.md","Fakten und Befehle für ein echtes Projekt."],["2. Ein Skill","Der meistwiederholte Workflow, exakte Befehle."],["3. Staging-Test","Echte Aufgabe, beobachten wo der Agent rät."],["4. Skill fixen","Jede Korrektur in eine Anweisung verwandeln."],["5. Teilen","Ins nächste Projekt kopieren, in git reviewen."]] },
+ ],
+ faqs: SKILLS_FAQS_DE, ctaTitle:"TYPO3-Projekt, bei dem Ihr KI-Agent ständig rät?",
+ cta:"Ich richte TYPO3-Projekte mit AGENTS.md, Agent-Skills und MCP-Guardrails ein, damit KI-Tools dem echten Prozess folgen. Aktuell PHP- & TYPO3-Entwickler bei NET2TYPO Web Services; persönliche Projektanfragen sind willkommen, werden einzeln geprüft und sind von meinem Arbeitgeber getrennt.",
+};
+export function Typo3SkillsGuideDe(){ return <GuidePage g={skillsDe}/>; }
+
+export const ALT_FAQS_EN: [string,string][] = [
+ ["Antigravity limit is over — what is the fastest free fix?", "Add your own free Gemini API key from Google AI Studio, or connect a free provider through FreeLLMAPI + agy-byom as in my Antigravity free LLM guide. If you are willing to switch editor for the day, OpenCode, Cline, Roo Code or Continue with an OpenRouter :free model or Groq key gets you coding in minutes."],
+ ["Which free LLM API is best for coding in 2027?", "For volume, OpenRouter :free models (20 requests/minute, 50/day, or 1,000/day after a one-time $10 credit purchase) and Gemini AI Studio free models are the practical picks. Groq is very fast but its free plan was cut in December 2026 to 10 requests/minute and 100/day on main chat models. Treat every free tier as a bridge, not infrastructure."],
+ ["Is GitHub Models still free?", "No. GitHub fully retired GitHub Models on 30 July 2026 — playground, catalog, inference API and BYOK are gone for all customers. Guides still recommending a GitHub token for free GPT calls are stale. Use OpenRouter, Groq or Gemini instead; a Copilot subscription is a separate product and does not restore GitHub Models."],
+ ["Does Cerebras still have a free tier?", "Not a permanent one. Cerebras replaced it with a one-time $5 trial credit after adding a verified payment method, expiring after 30 days, with tight trial limits (5 requests/minute, 1M tokens/day per model). Good for a fast evaluation, not a free-forever coding setup."],
+ ["Can I use several free APIs together?", "Yes — that is the smart setup. A router such as FreeLLMAPI or OpenRouter's openrouter/free model falls back across providers when one quota ends. Keep keys in environment variables, never in prompts or git, and respect each provider's terms: free tiers are for your own use, not for reselling or account farming."],
+];
+const altEn: Guide = {
+ badge:"AI CODING · FREE APIs", updated:"1 Jan 2027",
+ title:"Antigravity Limit Over? Free LLM API Alternatives",
+ lead:"Antigravity quota finished mid-project is now a normal Tuesday. The good news: several genuinely free LLM APIs can keep you coding — Gemini from AI Studio, OpenRouter :free models, Groq — and they plug into Antigravity via agy-byom or into OpenCode, Cline, Roo Code and Continue directly. The bad news: free tiers shrank through 2026, GitHub Models retired completely, and Cerebras is trial-only. Here is the honest January 2027 table, with limits, setup commands and which tool each API fits.",
+ meta:"Gemini · OpenRouter · Groq · honest limits",
+ url:"https://ayush404.in/lab/antigravity-limit-free-llm-alternatives/",
+ shareTitle:"Antigravity Limit Over? Free LLM API Alternatives — Ayush Singh",
+ prompt: promptFor("https://ayush404.in/lab/antigravity-limit-free-llm-alternatives/", "Then set up free LLM API alternatives for my coding following the guide: check which tools I use (Antigravity, OpenCode, Cline, Roo Code, Continue), help me create free keys for Gemini AI Studio, OpenRouter and Groq myself, store keys only in environment variables (never print, commit or paste them into prompts), configure a fallback order, and verify each provider with a small test request showing real output and remaining limits.", ""),
+ sections: [
+  { id:"table", tag:"01 / THE HONEST TABLE", title:"Free tiers as checked on 1 January 2027.",
+    body:["Limits change without notice — Groq cut its free plan in December 2026, GitHub Models retired in July 2026 — so verify on the provider page before building a workflow on any number here. All of these are OpenAI-compatible or supported natively by the coding tools named, which is why one key works in several editors."],
+    steps:[["Gemini AI Studio","Free selected Flash/Flash-Lite models, per-project RPM/TPM/RPD shown in AI Studio dashboard; free-tier content may be used to improve products. Best first key."],
+    ["OpenRouter :free","20 req/min, 50 req/day; 1,000/day after one-time $10 credits. Many models, one key, openrouter/free router with fallbacks."],
+    ["Groq","Free plan cut Dec 2026: 10 req/min, 100 req/day, 8K tokens/min, 200K/day on main chat models. Very fast, small allowance."],
+    ["Cerebras","No permanent free tier: one-time $5 trial credit, payment method required, expires 30 days, 5 req/min, 1M tokens/day."],
+    ["GitHub Models","Retired 30 July 2026. Do not use; old guides are stale."],
+    ["Mistral / NVIDIA / Cloudflare","Free or trial tiers exist with their own caps and signup rules — check current terms; useful as extra fallback keys."]] },
+  { id:"antigravity", tag:"02 / STAY IN ANTIGRAVITY", title:"Two routes keep you in the same editor.",
+    body:["Route A is your own Gemini API key from Google AI Studio — the official, supported path. Route B is FreeLLMAPI + agy-byom, the unofficial community gateway that adds free models from Groq, OpenRouter, NVIDIA and others into Antigravity's model picker; my step-by-step Antigravity free LLM guide covers install, doctor/verify checks and removal. Unofficial means it can break with an Antigravity update and you should read its code before trusting it with keys — keys stay local, in environment variables, never pasted into a prompt."],
+    code:["Add OpenRouter free models via agy-byom", `# Create the key yourself at openrouter.ai, then:
+export OPENROUTER_API_KEY=<redacted>
+agy-byom add-provider --preset openrouter \\
+  --api-key-env OPENROUTER_API_KEY \\
+  --model openrouter/free --sync
+agy-byom doctor
+agy-byom verify`],
+    callout:"Never paste an API key into an AI prompt, a GitHub issue or a screenshot. Environment variable or the tool's local key store only, and rotate any key that leaked." },
+  { id:"switch-tools", tag:"03 / SWITCH TOOL FOR THE DAY", title:"OpenCode, Cline, Roo Code, Continue take any key.",
+    body:["If Antigravity itself is the bottleneck, the same free keys work in open coding tools. OpenCode and Continue accept OpenAI-compatible endpoints, so OpenRouter, Groq and Gemini (via its OpenAI-compatible endpoint) all fit. Cline and Roo Code in VS Code have provider pickers for OpenRouter, Groq and Gemini built in. Configure the strongest free model for planning and a fast small model for edits, and set a fallback so a 429 from one provider retries on the next instead of stopping your session."],
+    code:["Environment variables for any tool", `# ~/.zshrc or ~/.bashrc — fill in your own keys
+export GEMINI_API_KEY=<redacted>
+export OPENROUTER_API_KEY=<redacted>
+export GROQ_API_KEY=<redacted>
+
+# Quick test (OpenRouter free router)
+curl -s https://openrouter.ai/api/v1/chat/completions \\
+  -H "Authorization: Bearer <redacted>" \\
+  -H "Content-Type: application/json" \\
+  -d '{"model":"openrouter/free","messages":[{"role":"user","content":"Reply OK"}]}'`],
+    steps:[["OpenCode","Terminal agent, OpenAI-compatible providers, good fallback config."],["Cline / Roo Code","VS Code agents, built-in OpenRouter/Groq/Gemini pickers."],["Continue","VS Code/JetBrains assistant, YAML model config, any endpoint."],["Aider","Terminal pair-programming, works with OpenRouter/Groq/Gemini keys."]] },
+  { id:"strategy", tag:"04 / MAKE FREE LAST", title:"Stack quotas, spend them on the right model.",
+    body:["Free coding works when you treat requests as budget: plan with the strong model, generate boilerplate and tests with the fast one, keep context small by pointing the agent at specific files instead of the whole repo, and let a router fall back across providers. Fifty OpenRouter requests a day is plenty for focused work and nothing for an agent loop left running — set iteration limits. When free stops being enough, the cheapest step up is usually OpenRouter's one-time $10 credit purchase lifting free models to 1,000 requests/day, or a small paid Gemini/Groq balance; compare before subscribing to anything."],
+    steps:[["1. Gemini key","Official route, generous for Flash-class models."],["2. OpenRouter :free","Model variety plus fallback router."],["3. Groq key","Speed for small edits and summaries."],["4. Router/fallback","429 on one provider, next one answers."],["5. Paid step-up","Only when free limits cost real time."]] },
+ ],
+ faqs: ALT_FAQS_EN, ctaTitle:"Free models set up, but the project needs real engineering?",
+ cta:"I build TYPO3 and PHP systems and set up AI coding workflows with honest limits and guardrails. Currently PHP & TYPO3 Developer at NET2TYPO Web Services; personal project enquiries are welcome, reviewed case by case, and separate from my employer.",
+};
+export function AntigravityAlternativesGuide(){ return <GuidePage g={altEn}/>; }
+
+export const EXT_FAQS_EN: [string,string][] = [
+ ["What are the best TYPO3 AI extensions in 2027?", "It depends on the job. For MCP/agent access: marekskopal/typo3-mcp-server, ns_t3af (T3AF) or hn/typo3-agent. For editorial AI: autodudesde/ai-suite. For a visitor chatbot with RAG: dreistein/d-ai. For translation: web-vision/deepltranslate-core. For a shared provider foundation: netresearch/nr-llm. All are real, installable via Composer; check TYPO3 version support before installing."],
+ ["Are TYPO3 AI extensions free?", "The extensions listed here are open source (mostly GPL) and free to install; you pay the LLM provider for API usage, or run a local model via Ollama where supported. Some ecosystems add paid companion extensions or hosted services. Budget for tokens, and set provider spend limits before editors start generating."],
+ ["Can an AI extension make my TYPO3 site compliant or rank better?", "No. AI alt text still needs human review, AI content needs editorial ownership, and no extension guarantees BFSG/WCAG compliance or SEO rankings. Use AI for drafts, metadata suggestions and translation first passes, with workspace review before publishing."],
+ ["What should I check before installing a TYPO3 AI extension?", "TYPO3 and PHP version support, last release activity, whether it writes to Live or a workspace, which data leaves your server to which provider (GDPR/DPA), API key storage, cost controls and audit logs. Test on staging with a least-privilege backend user."],
+];
+const extEn: Guide = {
+ badge:"TYPO3 AI · EXTENSIONS", updated:"1 Jan 2027",
+ title:"TYPO3 AI Extensions & Plugins: The Real List 2027",
+ lead:"Search 'TYPO3 AI plugin' and you get marketing pages. This is the other list: real, installable TYPO3 AI extensions verified on Packagist, TER and GitHub in January 2027 — MCP servers that let agents work in TYPO3, editorial AI suites for metadata, alt text and translation, a RAG chatbot over your own pages, DeepL translation, and the shared LLM foundation extensions build on. With Composer commands, free/paid reality and the cautions that matter before production.",
+ meta:"MCP · Chatbot RAG · Translation · Alt text",
+ url:"https://ayush404.in/lab/typo3-ai-extensions-plugins/",
+ shareTitle:"TYPO3 AI Extensions & Plugins 2027 — Ayush Singh",
+ prompt: promptFor("https://ayush404.in/lab/typo3-ai-extensions-plugins/", "Then evaluate TYPO3 AI extensions for my project following the guide: check my TYPO3/PHP versions, shortlist only real maintained extensions for my use case (MCP, editorial AI, chatbot RAG, translation, alt text), verify Composer package names and version support on Packagist/TER, plan staging install with least-privilege backend user, provider API keys in environment variables, GDPR data-flow check and cost limits. Show me the plan before installing anything.", ""),
+ sections: [
+  { id:"mcp", tag:"01 / MCP & AGENTS", title:"Let AI agents work inside TYPO3, with permissions.",
+    body:["MCP (Model Context Protocol) servers expose TYPO3 pages, content, files and records as tools for Claude, Cursor, Copilot and other clients, acting with a backend user's permissions. marekskopal/typo3-mcp-server (TER: ms_mcp_server) is a focused server with OAuth remote access; create a limited backend user, never admin, and remember changes can be live immediately unless you work in a workspace. ns_t3af (T3AF, T3Planet/NITSAN) is a broader MCP-first AI foundation with provider, prompt, permission and budget management in one backend module, GPL and free, powering companion extensions. hn/typo3-agent is an editor-facing agent that writes only into a workspace for review, provider-neutral via OpenAI-compatible APIs, currently beta."],
+    code:["Install an MCP server (pick one, staging first)", `composer require marekskopal/typo3-mcp-server
+vendor/bin/typo3 extension:setup
+
+# or the AI foundation:
+composer require nitsan/ns-t3af
+
+# or the workspace-only editor agent:
+composer require hn/typo3-agent
+vendor/bin/typo3 extension:setup`],
+    callout:"Least-privilege backend user, workspace drafts, tool allowlist, audit log. An MCP server with an admin user is remote control of your CMS." },
+  { id:"editorial", tag:"02 / EDITORIAL AI", title:"Metadata, alt text, translation, content drafts.",
+    body:["autodudesde/ai-suite integrates AI providers into the TYPO3 backend for the chores that scale badly by hand: page and file metadata including alt text (single and bulk, optionally on upload), content translation with DeepL glossary sync, Easy Language rewrites, content creation in the element wizard and RTE, image generation and page-tree generation, with branches per TYPO3 major (12/13/14 lines). netresearch/nr-llm is the shared foundation approach: configure providers once (OpenAI, Anthropic, Gemini, Ollama and more), other extensions inject the service, API keys are not stored raw. Generated alt text and metadata are drafts — an editor reviews meaning and context before publishing, especially for accessibility."],
+    code:["Editorial AI building blocks", `# AI Suite (check the branch matching your TYPO3 major)
+composer require autodudesde/ai-suite
+
+# Shared LLM foundation for your own extensions
+composer require netresearch/nr-llm
+vendor/bin/typo3 extension:setup`],
+    steps:[["Alt text","Bulk-generate, human-review meaning and context."],["SEO metadata","Title/description/OG suggestions, editor approves."],["Translation","First pass plus glossary, native review for money pages."],["Easy Language","Accessible rewrites, check BFSG statement claims."]] },
+  { id:"chatbot", tag:"03 / CHATBOT & RAG", title:"Answers from your own TYPO3 content, with sources.",
+    body:["dreistein/d-ai is a free GPL chatbot extension that reads your page tree directly, embeds into PostgreSQL with pgvector, and answers via RAG or CAG with Mistral, OpenAI, Gemini or Claude, with source references and a backend usage module; it needs TYPO3 12.4–14, PHP 8.2+ and PostgreSQL/pgvector, and you pay your provider per call. Open-source EasyChat (undkonsorten) takes the self-hosted route with Symfony AI, Qdrant and a model-agnostic setup for high data-protection environments. boehmmatthias/smartsearch is alpha RAG infrastructure for developers building their own semantic search. Whichever route: citations to real pages, refusal when content does not answer, and evaluation questions before launch — my RAG citations guide covers the pattern."],
+    code:["RAG chatbot over your pages", `composer require dreistein/d-ai
+# Requires PostgreSQL + pgvector and a provider API key
+# in environment variables, never in TypoScript or git.`] },
+  { id:"translation", tag:"04 / TRANSLATION & A11Y", title:"DeepL in the backend, accessibility checker beside it.",
+    body:["web-vision/deepltranslate-core (formerly wv_deepltranslate) is the maintained DeepL integration: translation buttons in the backend, glossaries, site-language aware, with 5.x/6.x lines for TYPO3 12.5/13.4/14.3 — note the package rename when upgrading from 4.x. You need a DeepL API plan; free DeepL tiers have character limits. Pair it with a11y_by_default, the backend accessibility checker using axe-core or HTML CodeSniffer page scans, so translated pages get the same heading, alt-text and contrast checks as the original. Neither tool replaces native review or a manual accessibility audit."],
+    code:["DeepL translation + a11y checker", `composer require web-vision/deepltranslate-core
+composer require fgtclb/a11y-by-default
+vendor/bin/typo3 extension:setup`],
+    callout:"Check the exact Composer package name on Packagist before running — AI extension names change, and typosquatting is real." },
+  { id:"choose", tag:"05 / HOW TO CHOOSE", title:"One job, one extension, staging proof.",
+    body:["Start from the job, not the feature list: agents editing content (MCP), editors producing faster (AI Suite), visitors asking questions (dAI/EasyChat), multilingual rollout (DeepL), building your own AI features (nr-llm). Verify TYPO3/PHP support and recent releases, install on staging, connect the provider with keys in environment variables and a spend cap, test with real content and a limited backend user, and write down what data goes to which provider for your GDPR records. Free extension plus paid tokens is the normal model; anyone promising free unlimited AI inside TYPO3 is selling something else."],
+    steps:[["1. Job first","MCP, editorial, chatbot, translation or foundation."],["2. Verify","Packagist/TER, versions, last release, licence."],["3. Staging","Limited user, workspace drafts, cost cap."],["4. Data flow","Provider, region, DPA, key storage."],["5. Review loop","Editor approves AI output before Live."]] },
+ ],
+ faqs: EXT_FAQS_EN, ctaTitle:"Want AI in TYPO3 without the marketing fog?",
+ cta:"I evaluate, install and guardrail TYPO3 AI extensions — MCP, chatbot RAG, translation and editorial AI — on staging first. Currently PHP & TYPO3 Developer at NET2TYPO Web Services; personal project enquiries are welcome, reviewed case by case, and separate from my employer.",
+};
+export function Typo3AiExtensionsGuideEn(){ return <GuidePage g={extEn}/>; }
+
+export const EXT_FAQS_DE: [string,string][] = [
+ ["Was sind die besten TYPO3-KI-Extensions 2027?", "Kommt auf die Aufgabe an. Für MCP/Agenten: marekskopal/typo3-mcp-server, ns_t3af (T3AF) oder hn/typo3-agent. Für redaktionelle KI: autodudesde/ai-suite. Für Besucher-Chatbot mit RAG: dreistein/d-ai. Für Übersetzung: web-vision/deepltranslate-core. Als gemeinsame Provider-Basis: netresearch/nr-llm. Alle real, per Composer installierbar; TYPO3-Versions-Support vor Installation prüfen."],
+ ["Sind TYPO3-KI-Extensions kostenlos?", "Die hier gelisteten Extensions sind Open Source (meist GPL) und kostenlos installierbar; Sie zahlen den LLM-Provider für API-Nutzung oder betreiben wo unterstützt ein lokales Modell per Ollama. Manche Ökosysteme ergänzen kostenpflichtige Companion-Extensions oder Hosted Services. Token-Budget einplanen und Provider-Spend-Limits setzen, bevor Redakteure generieren."],
+ ["Kann eine KI-Extension meine TYPO3-Site compliant machen oder besser ranken lassen?", "Nein. KI-Alt-Texte brauchen menschliche Prüfung, KI-Content braucht redaktionelle Verantwortung, und keine Extension garantiert BFSG/WCAG-Konformität oder SEO-Rankings. KI für Entwürfe, Metadaten-Vorschläge und Übersetzungs-Erstfassungen nutzen, mit Workspace-Review vor Veröffentlichung."],
+ ["Was vor Installation einer TYPO3-KI-Extension prüfen?", "TYPO3- und PHP-Versions-Support, letzte Release-Aktivität, ob sie in Live oder Workspace schreibt, welche Daten an welchen Provider gehen (DSGVO/AVV), API-Key-Speicherung, Kostenkontrollen und Audit-Logs. Auf Staging mit Backend-Benutzer minimaler Rechte testen."],
+];
+const extDe: Guide = {
+ badge:"TYPO3 KI · EXTENSIONS", updated:"1. Jan. 2027", de:true,
+ title:"TYPO3-KI-Extensions & Plugins: Die echte Liste 2027",
+ lead:"Wer 'TYPO3 AI Plugin' sucht, bekommt Marketingseiten. Dies ist die andere Liste: echte, installierbare TYPO3-KI-Extensions, im Januar 2027 auf Packagist, TER und GitHub verifiziert — MCP-Server, mit denen Agenten in TYPO3 arbeiten, redaktionelle KI-Suiten für Metadaten, Alt-Text und Übersetzung, ein RAG-Chatbot über Ihre eigenen Seiten, DeepL-Übersetzung und die gemeinsame LLM-Basis, auf der Extensions aufbauen. Mit Composer-Befehlen, Kosten-Realität und den Warnungen, die vor Produktion zählen.",
+ meta:"MCP · Chatbot RAG · Übersetzung · Alt-Text",
+ url:"https://ayush404.in/de/typo3-ki-extensions-plugins/",
+ shareTitle:"TYPO3-KI-Extensions & Plugins 2027 — Ayush Singh",
+ prompt: promptFor("https://ayush404.in/de/typo3-ki-extensions-plugins/", "Then evaluate TYPO3 AI extensions for my project following the guide: check my TYPO3/PHP versions, shortlist only real maintained extensions for my use case (MCP, editorial AI, chatbot RAG, translation, alt text), verify Composer package names and version support on Packagist/TER, plan staging install with least-privilege backend user, provider API keys in environment variables, GDPR data-flow check and cost limits. Show me the plan before installing anything.", "Antworten Sie auf Deutsch, Befehle und Paketnamen bleiben englisch."),
+ sections: [
+  { id:"mcp", tag:"01 / MCP & AGENTEN", title:"KI-Agenten in TYPO3 arbeiten lassen, mit Berechtigungen.",
+    body:["MCP-Server (Model Context Protocol) stellen TYPO3-Seiten, Inhalte, Dateien und Datensätze als Tools für Claude, Cursor, Copilot und andere Clients bereit, handelnd mit den Rechten eines Backend-Benutzers. marekskopal/typo3-mcp-server (TER: ms_mcp_server) ist ein fokussierter Server mit OAuth-Fernzugriff; begrenzten Backend-Benutzer anlegen, nie Admin, und beachten: Änderungen können sofort live sein, außer Sie arbeiten im Workspace. ns_t3af (T3AF, T3Planet/NITSAN) ist eine breitere MCP-first KI-Basis mit Provider-, Prompt-, Berechtigungs- und Budget-Verwaltung in einem Backend-Modul, GPL und kostenlos, Basis für Companion-Extensions. hn/typo3-agent ist ein redaktionsseitiger Agent, der nur in einen Workspace zur Prüfung schreibt, provider-neutral über OpenAI-kompatible APIs, aktuell Beta."],
+    code:["MCP-Server installieren (einen wählen, erst Staging)", `composer require marekskopal/typo3-mcp-server
+vendor/bin/typo3 extension:setup
+
+# oder die KI-Basis:
+composer require nitsan/ns-t3af
+
+# oder der Workspace-only Redaktions-Agent:
+composer require hn/typo3-agent
+vendor/bin/typo3 extension:setup`],
+    callout:"Backend-Benutzer minimaler Rechte, Workspace-Entwürfe, Tool-Allowlist, Audit-Log. Ein MCP-Server mit Admin-Benutzer ist Fernsteuerung Ihres CMS." },
+  { id:"redaktion", tag:"02 / REDAKTIONELLE KI", title:"Metadaten, Alt-Text, Übersetzung, Content-Entwürfe.",
+    body:["autodudesde/ai-suite integriert KI-Provider ins TYPO3-Backend für die Aufgaben, die von Hand schlecht skalieren: Seiten- und Datei-Metadaten inklusive Alt-Text (einzeln und Bulk, optional beim Upload), Content-Übersetzung mit DeepL-Glossar-Sync, Leichte-Sprache-Umschreibungen, Content-Erstellung im Element-Wizard und RTE, Bildgenerierung und Seitenbaum-Generierung, mit Branches pro TYPO3-Major (12/13/14). netresearch/nr-llm ist der gemeinsame Basis-Ansatz: Provider einmal konfigurieren (OpenAI, Anthropic, Gemini, Ollama und mehr), andere Extensions injizieren den Service, API-Keys werden nicht roh gespeichert. Generierte Alt-Texte und Metadaten sind Entwürfe — ein Redakteur prüft Bedeutung und Kontext vor Veröffentlichung, besonders für Barrierefreiheit."],
+    code:["Redaktionelle KI-Bausteine", `# AI Suite (Branch passend zu Ihrer TYPO3-Version prüfen)
+composer require autodudesde/ai-suite
+
+# Gemeinsame LLM-Basis für eigene Extensions
+composer require netresearch/nr-llm
+vendor/bin/typo3 extension:setup`],
+    steps:[["Alt-Text","Bulk generieren, Bedeutung und Kontext menschlich prüfen."],["SEO-Metadaten","Titel-/Beschreibung-/OG-Vorschläge, Redakteur gibt frei."],["Übersetzung","Erstfassung plus Glossar, Native-Review für Money-Pages."],["Leichte Sprache","Barrierefreie Umschreibungen, BFSG-Aussagen prüfen."]] },
+  { id:"chatbot", tag:"03 / CHATBOT & RAG", title:"Antworten aus Ihren eigenen TYPO3-Inhalten, mit Quellen.",
+    body:["dreistein/d-ai ist eine kostenlose GPL-Chatbot-Extension, die Ihren Seitenbaum direkt liest, in PostgreSQL mit pgvector einbettet und per RAG oder CAG mit Mistral, OpenAI, Gemini oder Claude antwortet, mit Quellenangaben und Backend-Nutzungsmodul; braucht TYPO3 12.4–14, PHP 8.2+ und PostgreSQL/pgvector, Provider-Kosten pro Aufruf zahlen Sie. Open-Source EasyChat (undkonsorten) geht den Self-Hosted-Weg mit Symfony AI, Qdrant und modell-agnostischem Setup für Umgebungen mit hohen Datenschutzanforderungen. boehmmatthias/smartsearch ist Alpha-RAG-Infrastruktur für Entwickler eigener semantischer Suche. Welcher Weg auch: Zitate auf echte Seiten, Verweigerung wenn Inhalte nicht antworten, Evaluationsfragen vor Launch — meine RAG-Citations-Anleitung zeigt das Muster."],
+    code:["RAG-Chatbot über Ihre Seiten", `composer require dreistein/d-ai
+# Braucht PostgreSQL + pgvector und einen Provider-API-Key
+# in Umgebungsvariablen, nie in TypoScript oder git.`] },
+  { id:"uebersetzung", tag:"04 / ÜBERSETZUNG & A11Y", title:"DeepL im Backend, Accessibility-Checker daneben.",
+    body:["web-vision/deepltranslate-core (früher wv_deepltranslate) ist die gepflegte DeepL-Integration: Übersetzungs-Buttons im Backend, Glossare, Site-Sprachen-bewusst, mit 5.x/6.x-Linien für TYPO3 12.5/13.4/14.3 — Paket-Umbenennung beim Upgrade von 4.x beachten. Sie brauchen einen DeepL-API-Plan; kostenlose DeepL-Tiers haben Zeichenlimits. Kombinieren mit a11y_by_default, dem Backend-Accessibility-Checker mit axe-core- oder HTML-CodeSniffer-Seiten-Scans, damit übersetzte Seiten dieselben Überschriften-, Alt-Text- und Kontrast-Checks bekommen wie das Original. Kein Tool ersetzt Native-Review oder manuelles Barrierefreiheits-Audit."],
+    code:["DeepL-Übersetzung + A11y-Checker", `composer require web-vision/deepltranslate-core
+composer require fgtclb/a11y-by-default
+vendor/bin/typo3 extension:setup`],
+    callout:"Exakten Composer-Paketnamen auf Packagist prüfen vor Ausführung — KI-Extension-Namen ändern sich, und Typosquatting ist real." },
+  { id:"auswahl", tag:"05 / AUSWAHL", title:"Eine Aufgabe, eine Extension, Staging-Beweis.",
+    body:["Von der Aufgabe starten, nicht der Feature-Liste: Agenten editieren Inhalte (MCP), Redakteure produzieren schneller (AI Suite), Besucher stellen Fragen (dAI/EasyChat), mehrsprachiger Rollout (DeepL), eigene KI-Features bauen (nr-llm). TYPO3/PHP-Support und aktuelle Releases verifizieren, auf Staging installieren, Provider mit Keys in Umgebungsvariablen und Spend-Cap verbinden, mit echtem Content und begrenztem Backend-Benutzer testen und dokumentieren, welche Daten an welchen Provider gehen, für Ihre DSGVO-Unterlagen. Kostenlose Extension plus bezahlte Tokens ist das Normalmodell; wer kostenlos unbegrenzte KI in TYPO3 verspricht, verkauft etwas anderes."],
+    steps:[["1. Aufgabe zuerst","MCP, Redaktion, Chatbot, Übersetzung oder Basis."],["2. Verifizieren","Packagist/TER, Versionen, letztes Release, Lizenz."],["3. Staging","Begrenzter Benutzer, Workspace-Entwürfe, Kosten-Cap."],["4. Datenfluss","Provider, Region, AVV, Key-Speicherung."],["5. Review-Schleife","Redakteur gibt KI-Output vor Live frei."]] },
+ ],
+ faqs: EXT_FAQS_DE, ctaTitle:"KI in TYPO3 ohne Marketing-Nebel?",
+ cta:"Ich evaluiere, installiere und guardraile TYPO3-KI-Extensions — MCP, Chatbot-RAG, Übersetzung und redaktionelle KI — erst auf Staging. Aktuell PHP- & TYPO3-Entwickler bei NET2TYPO Web Services; persönliche Projektanfragen sind willkommen, werden einzeln geprüft und sind von meinem Arbeitgeber getrennt.",
+};
+export function Typo3AiExtensionsGuideDe(){ return <GuidePage g={extDe}/>; }
+
+export const DSH_FAQS_EN: [string,string][] = [
+ ["What is DeepSeek Harness (dsh)?", "DeepSeek Harness is DeepSeek AI's official open-source agent harness, MIT licensed, command dsh. Everything is a plugin on the Cordis runtime: model adapter, tools, skills, sessions, sandbox, scheduling and UI are replaceable plugins. It ships a local Web UI, CLI/headless mode, desktop app, Python SDK and ACP server. It is a developer preview with compatibility-breaking changes expected."],
+ ["How do I install DeepSeek Harness?", "With Node.js installed, run npx @deepseek-ai/dsh web and open the local Web UI (default http://127.0.0.1:3080). Or build from source: git clone https://github.com/deepseek-ai/deepseek-harness, pnpm install, pnpm run build, pnpm dsh web. Read SAFETY.md first: it can run model-generated commands and modify files, and has not had a security audit."],
+ ["Is DeepSeek Harness free?", "The harness itself is free and MIT open source. The models are pay-as-you-go: deepseek-flash about $0.15 input / $0.60 output per million tokens off-peak (double at peak), deepseek-v4-pro $0.66 / $1.98 off-peak, checked December 2026. The DeepSeek chat app is free, but API coding use needs a prepaid balance."],
+ ["DeepSeek Harness vs OpenCode, Cline or Antigravity?", "OpenCode, Cline and Antigravity are coding tools you use; DeepSeek Harness is a plugin-first agent runtime you can reshape — swap the loop, tools, skills and UI. Recent releases add MCP server import (including from Antigravity), multi-folder workspaces and session search. For stable daily coding today, OpenCode/Cline are safer; dsh is for experimenting and building your own agent."],
+ ["Can I use DeepSeek Harness for TYPO3 development?", "Yes, as an experimental coding agent on a staging copy: give it AGENTS.md context, TYPO3 skills, and a least-privilege TYPO3 MCP server for draft-only content work. Keep permission mode workspace-write with approvals, never production credentials, and verify with PHPUnit/functional tests. Developer-preview software does not get production access."],
+];
+const dshEn: Guide = {
+ badge:"AI AGENTS · DEEPSEEK HARNESS", updated:"1 Jan 2027",
+ title:"DeepSeek Harness (dsh): Setup, Cost & TYPO3 Use",
+ lead:"DeepSeek Harness — command dsh — is DeepSeek AI's official open-source agent harness: not just another coding chat, but a plugin-first runtime where the model adapter, tools, skills, sessions, sandbox and even the agent loop are replaceable Cordis plugins. It is MIT licensed, runs a local Web UI with one npx command, imports MCP servers, and pairs with DeepSeek's cheap Flash and V4-Pro APIs. It is also an explicit developer preview. Here is what it actually is in January 2027, how to set it up safely, what it costs, and how a TYPO3 developer can use it without handing it production.",
+ meta:"dsh · Everything is a plugin · MCP · TYPO3",
+ url:"https://ayush404.in/lab/deepseek-harness-guide/",
+ shareTitle:"DeepSeek Harness (dsh) Guide — Ayush Singh",
+ prompt: promptFor("https://ayush404.in/lab/deepseek-harness-guide/", "Then set up DeepSeek Harness (dsh) for me following the guide: check Node.js, read the repo SAFETY.md, start the local Web UI with npx @deepseek-ai/dsh web on a staging/test folder only, help me create my DeepSeek API key myself and store it in an environment variable (never print or commit it), configure deepseek-flash as default with workspace-write permissions and approvals on, import my MCP servers if I have them, and verify with a small read-only task showing real output.", ""),
+ sections: [
+  { id:"what", tag:"01 / WHAT IT IS", title:"A harness is the program around the model.",
+    body:["An agent harness gives a model tools, file access, command execution, session memory, permissions and a user interface. DeepSeek Harness, open-sourced in August 2026 at github.com/deepseek-ai/deepseek-harness, takes the idea to its limit: 'Everything is a plugin.' Model connection, tool registry, skills, session log, sandbox, storage, scheduling, UI and the main loop itself are Cordis plugins you can add, remove or replace — no privileged core. Surfaces include the dsh CLI, a local Web UI, an Electron desktop app, a Python SDK and an ACP server for programmatic sessions.",
+    "Recent release candidates (v0.4.0-rc.1, late December 2026) added full-text session search, multi-folder workspaces, per-task auxiliary model selection and MCP server import from tools including Antigravity. The README still warns in plain language: developer preview, compatibility-breaking changes will happen, and SAFETY.md says it has not had a security audit and can run model-generated code that modifies or deletes files. Treat it accordingly."],
+    steps:[["Plugin-first","Loop, tools, skills, UI — all replaceable Cordis plugins."],["Local Web UI","Browser interface on your machine, headless mode for scripts."],["MCP import","Bring existing MCP servers, including from Antigravity."],["Developer preview","Breaking changes expected; read SAFETY.md before running."]] },
+  { id:"setup", tag:"02 / SETUP", title:"One npx command, then lock permissions down.",
+    body:["You need Node.js and a DeepSeek API key from platform.deepseek.com. Start the Web UI, add the key through the app or environment — never paste it into a prompt or commit it — pick deepseek-flash for everyday work, and set permission mode to workspace-write with approvals on. Point it at a test or staging folder first, not your main client checkout. Building from source with pnpm is the route if you want to hack on plugins."],
+    code:["Install and run DeepSeek Harness", `# Quick start (Node.js required)
+npx @deepseek-ai/dsh web
+# Web UI: http://127.0.0.1:3080
+
+# API key in environment, never in prompts or git
+export DEEPSEEK_API_KEY=<redacted>
+
+# From source (plugin development)
+git clone https://github.com/deepseek-ai/deepseek-harness.git
+cd deepseek-harness
+pnpm install && pnpm run build
+pnpm dsh web`],
+    callout:"An agent that can run shell commands is only as safe as its permission mode and the folder you give it. Staging copy, approvals on, no production credentials." },
+  { id:"cost", tag:"03 / COST", title:"Free harness, cheap API, peak hours double.",
+    body:["The harness is MIT open source; you pay for model tokens. As checked in December 2026 on DeepSeek's pricing page: deepseek-flash (V4.1-Flash) about $0.15 per million input tokens and $0.60 output off-peak, deepseek-v4-pro $0.66 input and $1.98 output off-peak, with cached input far cheaper and peak weekday windows (01:00–04:00 and 06:00–10:00 UTC) at double. Both models offer 1M-token context and OpenAI/Anthropic-compatible endpoints, so the same key also works in OpenCode, Cline or Continue if dsh breaks mid-preview. The DeepSeek chat app remains free; there is no free API tier to plan around, so set a prepaid balance cap."],
+    steps:[["deepseek-flash","Everyday coding, cheapest, 1M context."],["deepseek-v4-pro","Hard reasoning and complex refactors."],["Off-peak","Half price outside weekday peak UTC windows."],["Balance cap","Prepaid limit so an agent loop cannot surprise you."]] },
+  { id:"typo3", tag:"04 / TYPO3 USE CASE", title:"TYPO3 skills + MCP drafts, staging only.",
+    body:["For TYPO3 work, dsh becomes interesting where its plugin model meets your process: load TYPO3 agent skills (AGENTS.md context, SKILL.md playbooks for upgrade, TCA, Fluid and testing), import a least-privilege TYPO3 MCP server so content changes land as workspace drafts, and let Flash do boilerplate while V4-Pro handles the hard debugging. Verify every change with unit and functional tests, exactly as with any coding agent. Because dsh is a developer preview without a security audit, it gets staging copies and draft permissions — production TYPO3, client data and admin users stay out of reach until it matures."],
+    steps:[["Context","AGENTS.md with TYPO3/PHP versions and commands."],["Skills","Upgrade, extension, TCA/Fluid, testing playbooks."],["MCP","TYPO3 MCP server, limited user, workspace drafts."],["Verify","PHPUnit + functional tests, show real output."]] },
+  { id:"vs", tag:"05 / VS THE ALTERNATIVES", title:"When to pick dsh, when to stay put.",
+    body:["Pick DeepSeek Harness if you want to build or reshape your own agent, experiment with plugins and skills, or run DeepSeek models in a local UI you control. Stay with OpenCode, Cline, Roo Code or Antigravity for stable daily coding, team workflows and editor integration today — and remember the same DeepSeek API key works in those tools, so you are choosing a harness, not locking into a model. My free LLM alternatives guide covers the quota side when Antigravity limits hit."],
+    steps:[["Experiment / build agents","DeepSeek Harness (dsh), plugin-first."],["Stable daily coding","OpenCode, Cline, Roo Code, Antigravity."],["Same key everywhere","DeepSeek API is OpenAI/Anthropic-compatible."],["Re-check monthly","Preview software changes fast; README is truth."]] },
+ ],
+ faqs: DSH_FAQS_EN, ctaTitle:"Want an AI agent setup for TYPO3 that stays safe?",
+ cta:"I set up TYPO3 projects with agent skills, MCP guardrails and honest cost limits — DeepSeek Harness included, staging first. Currently PHP & TYPO3 Developer at NET2TYPO Web Services; personal project enquiries are welcome, reviewed case by case, and separate from my employer.",
+};
+export function DeepSeekHarnessGuide(){ return <GuidePage g={dshEn}/>; }
+
+export const TINY_FAQS_EN: [string,string][] = [
+ ["What is TinyASR?", "TinyASR is Telegram's open-source on-device speech recognition library and model collection, published on Hugging Face (TelegramMessenger/TinyASR) on 17 December 2026 with a Rust runtime on GitHub (dkaraush/tinyasr). It ships 38 INT4-quantized language packs of about 30-38 MiB each covering 75 languages and script variants, running offline on CPU in mobile, desktop and browser (WebAssembly) apps."],
+ ["Does TinyASR support Hindi?", "Yes. Hindi is covered in the hi-mr-ur pack (Hindi, Marathi, Urdu). The publisher's FLEURS benchmark reports about 10.4% word error rate for Hindi; Kannada, Telugu, Tamil and Malayalam packs are also published. These are publisher numbers, not independent evaluation, so test on your own audio."],
+ ["TinyASR vs Whisper: which is more accurate?", "On the publisher's English FLEURS table, TinyASR reports 7.77% WER against Whisper Tiny 14.15% and Whisper Base 11.67%; larger Whisper models (small/medium/large/turbo) are generally stronger, especially on meetings and noisy multi-speaker audio, where TinyASR reports weaker AMI results and has no speaker diarization. Compare on your own recordings before choosing."],
+ ["What licence is TinyASR under?", "Apache License 2.0 since 29 December 2026, covering the library, quantized models and float32 checkpoints — usable in closed-source and commercial apps. It first launched under GPL-3.0, and some downstream package metadata (for example the crates.io listing) may still show GPL, so build from the GitHub repository and check the LICENSE file."],
+ ["Can I self-host TinyASR for a TYPO3 or PHP site?", "Yes. Build the Rust library with its C API (cargo build --release --features c-api), download one language pack, and call it from a small service or PHP FFI/queue worker: TYPO3 uploads audio, a scheduler/queue job transcribes on CPU, and the transcript is stored as a record with timestamps. No GPU and no per-minute API cost; you pay only for your server."],
+];
+const tinyEn: Guide = {
+ badge:"AI MODELS · SPEECH TO TEXT", updated:"1 Jan 2027",
+ title:"TinyASR vs Whisper: 35 MB Offline Speech Model Guide",
+ lead:"Telegram quietly published the speech models behind its offline dictation: TinyASR, 38 language packs of roughly 30-38 MiB each, INT4-quantized Zipformer models of about 60 million parameters, running on CPU in a phone, laptop or browser — no cloud, no GPU, no per-minute bill. Hindi included, Apache 2.0 since 29 December 2026. This guide explains what TinyASR is, how it honestly compares with OpenAI Whisper tiny to large, what self-hosting costs, and how to wire it into a TYPO3 or PHP site.",
+ meta:"Telegram TinyASR · Whisper comparison · Hindi ASR",
+ url:"https://ayush404.in/lab/tinyasr-vs-whisper-guide/",
+ shareTitle:"TinyASR vs Whisper Guide — Ayush Singh",
+ prompt: promptFor("https://ayush404.in/lab/tinyasr-vs-whisper-guide/", "Then evaluate TinyASR vs Whisper for my use case following the guide: check my languages (including Hindi if needed), audio type and hosting (CPU only or GPU), build TinyASR from github.com/dkaraush/tinyasr with the C API, download only the language pack I need from TelegramMessenger/TinyASR on Hugging Face, transcribe three of my sample files, compare against Whisper small on the same files with real output and timings, and recommend which to self-host with cost and licence notes.", ""),
+ sections: [
+  { id:"what", tag:"01 / WHAT TINYASR IS", title:"Telegram's offline dictation stack, open-sourced.",
+    body:["TinyASR appeared on Telegram's Hugging Face account on 17 December 2026, with the Rust runtime at github.com/dkaraush/tinyasr and a WebAssembly browser demo. Instead of one giant multilingual model, it ships 38 specialised packs — en-ru-uk, en-es-it-pt, hi-mr-ur, single packs for Japanese, Korean, Chinese and others — each about 30-38 MiB, INT4 weights kept quantized in memory, roughly 46-100 MiB RAM depending on which project page you read. Extras ship alongside: tinylid spoken-language identification, tinypar paragraph splitting, Silero VAD, punctuation and capitalisation, word timestamps, streaming transcription plus a full-context second pass for finished recordings.",
+    "The licence story matters: it launched under GPL-3.0, which would have forced source disclosure in distributed apps, then moved to Apache 2.0 on 29 December 2026 for library, quantized models and float32 checkpoints. Some package metadata still shows GPL, so build from GitHub and read the LICENSE file in the repo you actually ship."],
+    steps:[["38 packs, 75 languages","One pack per language family, 30-38 MiB download."],["CPU only","Multi-threaded Rust, ARM/x86 SIMD, WebAssembly build."],["Streaming + second pass","Live text while speaking, cleaned final transcript."],["Apache 2.0","Since 29 Dec 2026; verify LICENSE before shipping."]] },
+  { id:"compare", tag:"02 / TINYASR VS WHISPER", title:"Size, speed and accuracy — sourced numbers only.",
+    body:["Whisper's official table: tiny 39M parameters (~1 GB VRAM), base 74M (~1 GB), small 244M (~2 GB), medium 769M (~5 GB), large 1550M (~10 GB), turbo 809M (~6 GB), relative speed on an A100 from about 10x (tiny) down to 1x (large). TinyASR packs are about 60M parameters but INT4-quantized to a 30-38 MiB download and CPU inference — the publisher claims about 48x real time on a Galaxy Z Fold7 in file mode and up to 120x on an Apple M5 Pro; treat both as author claims until you benchmark your hardware.",
+    "Accuracy: on the publisher's English FLEURS table TinyASR reports 7.77% word error rate versus Whisper Tiny 14.15% and Whisper Base 11.67%, and Hindi FLEURS about 10.4%. Larger Whisper models remain the safer pick for meetings, overlapping speakers and noisy audio — TinyASR has no speaker diarization and reports about 27.7% WER on the English AMI meeting corpus. All TinyASR numbers are publisher benchmarks on up to 400 clips per set, not independent evaluation. Your own three sample files beat any table."],
+    steps:[["TinyASR pack","~60M params, 30-38 MiB, CPU, offline, streaming."],["Whisper tiny/base","39M/74M params, ~1 GB VRAM, weaker WER than TinyASR on publisher FLEURS."],["Whisper small","244M params, ~2 GB VRAM, strong general default."],["Whisper medium/large/turbo","769M-1550M params, 5-10 GB VRAM, best accuracy, GPU territory."],["Meetings/diarization","Whisper ecosystem; TinyASR has no diarization."]] },
+  { id:"hosting", tag:"03 / SELF-HOSTING COST", title:"A 35 MB pack on a small CPU server.",
+    body:["Self-hosting TinyASR costs a language pack download and CPU time: no GPU instance, no per-minute transcription API, audio never leaves your server — a real GDPR advantage for European clients. A small VPS or the same server running TYPO3 can transcribe queued uploads; scale by adding queue workers, not GPUs. Whisper small on CPU is workable for batch jobs, medium/large realistically want a GPU, which is where hosting cost jumps. Browser-side, the WebAssembly build can transcribe on the visitor's device, keeping audio entirely local."],
+    code:["Build TinyASR and fetch one pack", `git clone https://github.com/dkaraush/tinyasr.git
+cd tinyasr
+cargo build --release --features c-api
+# library: target/release/libtinyasr.a
+# headers: include/tinyasr.h, include/tinylid.h
+
+# Download only the pack you need, e.g. Hindi/Marathi/Urdu
+hf download TelegramMessenger/TinyASR models/hi-mr-ur.tzf.gz --local-dir .`],
+    callout:"Input format is mono 16 kHz float PCM. Convert uploads with FFmpeg first, and keep the original file plus transcript for audit." },
+  { id:"typo3", tag:"04 / TYPO3 & PHP INTEGRATION", title:"Upload in TYPO3, transcribe in a queue worker.",
+    body:["A practical TYPO3 pattern: an editor or visitor uploads audio as a file record, a Scheduler task or message-queue worker converts it to 16 kHz mono with FFmpeg, calls the TinyASR C library through a small CLI wrapper or PHP FFI, and stores transcript, word timestamps and detected language back on the record. The frontend then shows searchable transcripts, captions for video content elements, or voice-note-to-text for forms — all on your server, which keeps BFSG caption work and GDPR data flow simple. For live dictation in the backend, the WebAssembly build runs in the editor's browser with no upload at all."],
+    steps:[["1. Upload","TYPO3 file record, virus/size checks, consent note."],["2. Convert","FFmpeg to mono 16 kHz PCM."],["3. Transcribe","Queue worker calls TinyASR C API, CPU only."],["4. Store","Transcript + timestamps + language on the record."],["5. Review","Editor corrects before publishing captions."]] },
+  { id:"choose", tag:"05 / WHEN TO USE WHICH", title:"TinyASR for offline and Hindi, Whisper for hard audio.",
+    body:["Choose TinyASR when download size, offline use, CPU-only hosting, browser transcription or Hindi/Indian-language packs matter, and when audio is mostly one clear speaker: dictation, voice notes, lectures, captions. Choose Whisper small/turbo/large when accuracy on noisy, multi-speaker or meeting audio matters more than size, or when you need its ecosystem of diarization and translation tooling. Many production setups will run both: TinyASR instant on-device, Whisper as the server-side second pass for important recordings."],
+    steps:[["Offline / mobile / browser","TinyASR pack + WASM or native library."],["Hindi voice notes","TinyASR hi-mr-ur, test on your speakers."],["Meetings, noisy audio","Whisper medium/large/turbo with GPU."],["TYPO3 captions at scale","TinyASR queue worker, editor review."]] },
+ ],
+ faqs: TINY_FAQS_EN, ctaTitle:"Want speech-to-text in TYPO3 without cloud bills?",
+ cta:"I integrate self-hosted AI into TYPO3 and PHP — TinyASR transcription, RAG chatbots and agent workflows with honest benchmarks. Currently PHP & TYPO3 Developer at NET2TYPO Web Services; personal project enquiries are welcome, reviewed case by case, and separate from my employer.",
+};
+export function TinyAsrGuide(){ return <GuidePage g={tinyEn}/>; }
