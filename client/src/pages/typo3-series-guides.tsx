@@ -67,7 +67,7 @@ function GuidePage({ g }: { g: Guide }) {
       <ShareBar de={g.de} url={g.url} title={g.shareTitle} />
     </header>
     <ReadingProgress />
-    <nav className="blog-toc" aria-label={g.de ? "Auf dieser Seite" : "On this page"}><span>{g.de ? "Auf dieser Seite" : "On this page"}</span>{toc.map(([id,label]) => (<a key={id} href={`#${id}`}>{label}</a>))}</nav>
+    <nav className="blog-toc" aria-label={g.de ? "Auf dieser Seite" : "On this page"}><span>{g.de ? "Auf dieser Seite" : "On this page"}</span><ul>{toc.map(([id,label]) => (<li key={id}><a href={`#${id}`}>{label}</a></li>))}</ul></nav>
     <section className="section guide-section" id="ai-prompt">
       <div className="guide-step-tag">⚡ {g.de ? "SCHNELLWEG" : "FAST WAY"}</div>
       <BitsText as="h2">{g.de ? "Diesen Prompt an Ihre KI geben." : "Paste this prompt to your AI."}</BitsText>
