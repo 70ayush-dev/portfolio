@@ -218,3 +218,5 @@ A: Selected work includes Fit with Nishika, an end-to-end Next.js and Firebase p
 A: Ayush is exploring RAG-based content retrieval, conversational CMS interfaces, AI-assisted migration, content workflows and developer automation.
 
 - TYPO3 extension testing automation: https://ayush404.in/lab/typo3-extension-testing-automation/ (EN), https://ayush404.in/de/typo3-extension-tests-automatisieren/ (DE) — typo3/testing-framework version matrix, unit/functional tests, CSV fixtures, mocked APIs, CI matrix.
+- SEO, AEO & GEO Complete Setup: https://ayush404.in/lab/seo-aeo-geo-complete-setup/ — Search Console, consent-first GA4/Clarity, Bing import, Yandex meta tag, IndexNow. German: https://ayush404.in/de/seo-aeo-geo-komplett-setup/.
+- Search Console Regex Long-Tail Hack: https://ayush404.in/lab/google-search-console-regex-long-tail-hack/ — eight-plus-word queries over 16 months, adding missing answers. German: https://ayush404.in/de/google-search-console-regex-long-tail/.

@@ -37,6 +37,10 @@ import {
   extFaqsDe,
   dshFaqs,
   tinyFaqs,
+  setupFaqs,
+  setupFaqsDe,
+  regexFaqs,
+  regexFaqsDe,
 } from "../.prerender/entry-server.js";
 const template = await readFile("dist/index.html", "utf8");
 const escape = (text) =>
@@ -89,6 +93,10 @@ const routes = [
   "/de/typo3-ki-extensions-plugins/",
   "/lab/deepseek-harness-guide/",
   "/lab/tinyasr-vs-whisper-guide/",
+  "/lab/seo-aeo-geo-complete-setup/",
+  "/de/seo-aeo-geo-komplett-setup/",
+  "/lab/google-search-console-regex-long-tail-hack/",
+  "/de/google-search-console-regex-long-tail/",
   ...projects.map((p) => `/work/${p.slug}/`),
   "/404.html",
 ];
@@ -203,6 +211,10 @@ for (const path of routes) {
     "/de/typo3-ki-extensions-plugins/": { de:true, date:"2027-01-01", title:"TYPO3-KI-Extensions & Plugins: Die echte Liste 2027", desc:"Echte TYPO3-KI-Extensions und Plugins 2027: MCP, Chatbot/RAG, Übersetzung, Alt-Text und Content-Tools mit Install-Befehlen, Kosten und Warnungen.", crumb:"TYPO3-KI-Extensions & Plugins", kw:"TYPO3 KI Extensions, TYPO3 KI Plugins, TYPO3 MCP Extension, TYPO3 Chatbot RAG, TYPO3 DeepL Übersetzung, TYPO3 Alt-Text KI, ai-suite TYPO3", how:"TYPO3-KI-Extensions sicher auswählen und installieren", faqs:extFaqsDe, steps:[["Aufgabe zuerst", "MCP, Redaktion, Chatbot, Übersetzung oder Basis."], ["Paket verifizieren", "Packagist/TER Versionen, Lizenz, letztes Release."], ["Staging-Installation", "Composer, begrenzter Benutzer, Workspace-Entwürfe."], ["Provider-Keys", "Umgebungsvariablen, Kosten-Cap, DSGVO-Datenfluss."], ["Redaktions-Review", "KI-Output vor Live freigeben."]] },
     "/lab/deepseek-harness-guide/": { de:false, date:"2027-01-01", title:"DeepSeek Harness (dsh): Setup, Cost & TYPO3 Use", desc:"DeepSeek Harness (dsh) guide: what DeepSeek AI open-source agent harness is, npx setup, API cost, MCP import, safety and TYPO3 use with skills.", crumb:"DeepSeek Harness (dsh)", kw:"DeepSeek Harness, dsh, DeepSeek agent harness, deepseek-ai deepseek-harness, Cordis plugins, DeepSeek API cost, MCP import, TYPO3 AI agent", how:"How to set up DeepSeek Harness (dsh) safely", faqs:dshFaqs, steps:[["Read SAFETY.md", "Developer preview, can run commands."], ["Start Web UI", "npx @deepseek-ai/dsh web, localhost 3080."], ["Add API key", "Env var only, deepseek-flash default, balance cap."], ["Permissions", "Workspace-write with approvals, staging folder."], ["TYPO3 context", "AGENTS.md, skills, least-privilege MCP drafts."]] },
     "/lab/tinyasr-vs-whisper-guide/": { de:false, date:"2027-01-01", title:"TinyASR vs Whisper: 35 MB Offline Speech Model Guide", desc:"TinyASR vs Whisper compared: Telegram 35 MB offline speech packs for 75 languages incl Hindi, size, speed, WER, licence, self-hosting and TYPO3 use.", crumb:"TinyASR vs Whisper", kw:"TinyASR, Telegram TinyASR, TinyASR vs Whisper, offline speech recognition, Hindi speech to text, Whisper tiny base small medium large, self-hosted ASR, TYPO3 transcription", how:"How to self-host TinyASR and compare it with Whisper", faqs:tinyFaqs, steps:[["Pick language pack", "One 30-38 MiB pack, e.g. hi-mr-ur for Hindi."], ["Build library", "cargo build --release --features c-api."], ["Convert audio", "FFmpeg mono 16 kHz PCM."], ["Benchmark own files", "TinyASR vs Whisper small, real WER and timing."], ["TYPO3 queue worker", "Transcribe uploads on CPU, editor review."]] },
+    "/lab/seo-aeo-geo-complete-setup/": { de:false, date:"2027-01-01", title:"SEO, AEO & GEO Setup: Search Console, Clarity, Bing, Yandex, IndexNow", desc:"Add your site to Google Search Console, Analytics, Microsoft Clarity, Bing and Yandex Webmaster and IndexNow, step by step from my own ayush404.in setup.", crumb:"SEO, AEO & GEO Complete Setup", kw:"add site to Google Search Console, Bing Webmaster Tools import, Yandex Webmaster verification, IndexNow setup, Microsoft Clarity setup, Google Analytics consent, AEO GEO setup", how:"How to add a site to Search Console, Analytics, Clarity, Bing, Yandex and IndexNow", faqs:setupFaqs, steps:[["Search Console first","Domain property via DNS TXT, submit sitemap.xml, read 16-month queries."],["Analytics and Clarity","GA4 and Clarity IDs, loaded only after consent."],["Bing and Yandex","Bing imports from Search Console; Yandex via verification meta tag."],["IndexNow","Host the key file, ping changed URLs on publish."]] },
+    "/de/seo-aeo-geo-komplett-setup/": { de:true, date:"2027-01-01", title:"SEO-, AEO- & GEO-Setup: Search Console, Clarity, Bing, Yandex, IndexNow", desc:"Website bei Google Search Console, Analytics, Microsoft Clarity, Bing und Yandex Webmaster sowie IndexNow anmelden, Schritt für Schritt aus meinem eigenen Setup.", crumb:"SEO, AEO & GEO Komplett-Setup", kw:"Website Google Search Console anmelden, Bing Webmaster Tools Import, Yandex Webmaster Verifizierung, IndexNow einrichten, Microsoft Clarity, Google Analytics Consent", how:"Website bei Search Console, Analytics, Clarity, Bing, Yandex und IndexNow anmelden", faqs:setupFaqsDe, steps:[["Search Console zuerst","Domain-Property per DNS-TXT, sitemap.xml einreichen, Suchanfragen lesen."],["Analytics und Clarity","GA4- und Clarity-IDs, nur nach Consent laden."],["Bing und Yandex","Bing importiert aus der Search Console; Yandex per Meta-Tag."],["IndexNow","Key-Datei hosten, geänderte URLs beim Veröffentlichen melden."]] },
+    "/lab/google-search-console-regex-long-tail-hack/": { de:false, date:"2027-01-01", title:"Search Console Regex Hack: Find Unanswered Long-Tail Questions", desc:"Use one regex on 16 months of Google Search Console data to find eight-plus-word questions your page already shows for, then add the missing answer.", crumb:"Search Console Regex Hack", kw:"Search Console regex, long tail queries regex, Google Search Console hack, 16 months queries, unanswered questions SEO, regex 8 words", how:"How to find unanswered long-tail questions in Google Search Console with regex", faqs:regexFaqs, steps:[["Set 16 months","Performance report, longest range Search Console offers."],["Apply the regex","Query custom regex filter for eight-plus-word queries."],["Check the page","Pages tab shows where Google thinks the answer belongs."],["Add the answer","Plain answer first, your own experience after, then request indexing."]] },
+    "/de/google-search-console-regex-long-tail/": { de:true, date:"2027-01-01", title:"Search-Console-Regex: Unbeantwortete Long-Tail-Fragen finden", desc:"Mit einer Regex 16 Monate Google-Search-Console-Daten nach Fragen mit acht plus Wörtern filtern, für die Ihre Seite schon erscheint, und die fehlende Antwort ergänzen.", crumb:"Search-Console-Regex", kw:"Search Console Regex, Long Tail Suchanfragen, Google Search Console Hack, 16 Monate Suchanfragen, unbeantwortete Fragen SEO", how:"Unbeantwortete Long-Tail-Fragen in der Google Search Console mit Regex finden", faqs:regexFaqsDe, steps:[["16 Monate einstellen","Leistungsbericht, längster Zeitraum der Search Console."],["Regex anwenden","Benutzerdefinierter Regex-Filter für Anfragen mit acht plus Wörtern."],["Seite prüfen","Tab Seiten zeigt, wohin die Antwort laut Google gehört."],["Antwort ergänzen","Klare Antwort zuerst, eigene Erfahrung danach, Indexierung anfordern."]] },
   }[path];
   const isWorkHub = path === "/work/";
   const isLabHub = path === "/lab/";
@@ -382,6 +394,10 @@ for (const path of routes) {
         { "@type": "ListItem", position: 24, name: "TYPO3-KI-Extensions & Plugins: Die echte Liste 2027", url: identity.url + "/de/typo3-ki-extensions-plugins/" },
         { "@type": "ListItem", position: 25, name: "DeepSeek Harness (dsh): Setup, Cost & TYPO3 Use", url: identity.url + "/lab/deepseek-harness-guide/" },
         { "@type": "ListItem", position: 26, name: "TinyASR vs Whisper: 35 MB Offline Speech Model Guide", url: identity.url + "/lab/tinyasr-vs-whisper-guide/" },
+        { "@type": "ListItem", position: 27, name: "SEO, AEO & GEO Complete Setup Guide", url: identity.url + "/lab/seo-aeo-geo-complete-setup/" },
+        { "@type": "ListItem", position: 28, name: "SEO, AEO & GEO Komplett-Setup Anleitung", url: identity.url + "/de/seo-aeo-geo-komplett-setup/" },
+        { "@type": "ListItem", position: 29, name: "Search Console Regex Long-Tail Hack", url: identity.url + "/lab/google-search-console-regex-long-tail-hack/" },
+        { "@type": "ListItem", position: 30, name: "Search-Console-Regex Long-Tail Anleitung", url: identity.url + "/de/google-search-console-regex-long-tail/" },
       ],
     });
   if (project)
@@ -875,6 +891,10 @@ for (const path of routes) {
     "/de/typo3-ki-agent-skills/": [["en", "/lab/typo3-ai-agent-skills/"], ["de", "/de/typo3-ki-agent-skills/"], ["x-default", "/lab/typo3-ai-agent-skills/"]],
     "/lab/typo3-ai-extensions-plugins/": [["en", "/lab/typo3-ai-extensions-plugins/"], ["de", "/de/typo3-ki-extensions-plugins/"], ["x-default", "/lab/typo3-ai-extensions-plugins/"]],
     "/de/typo3-ki-extensions-plugins/": [["en", "/lab/typo3-ai-extensions-plugins/"], ["de", "/de/typo3-ki-extensions-plugins/"], ["x-default", "/lab/typo3-ai-extensions-plugins/"]],
+    "/lab/seo-aeo-geo-complete-setup/": [["en", "/lab/seo-aeo-geo-complete-setup/"], ["de", "/de/seo-aeo-geo-komplett-setup/"], ["x-default", "/lab/seo-aeo-geo-complete-setup/"]],
+    "/de/seo-aeo-geo-komplett-setup/": [["en", "/lab/seo-aeo-geo-complete-setup/"], ["de", "/de/seo-aeo-geo-komplett-setup/"], ["x-default", "/lab/seo-aeo-geo-complete-setup/"]],
+    "/lab/google-search-console-regex-long-tail-hack/": [["en", "/lab/google-search-console-regex-long-tail-hack/"], ["de", "/de/google-search-console-regex-long-tail/"], ["x-default", "/lab/google-search-console-regex-long-tail-hack/"]],
+    "/de/google-search-console-regex-long-tail/": [["en", "/lab/google-search-console-regex-long-tail-hack/"], ["de", "/de/google-search-console-regex-long-tail/"], ["x-default", "/lab/google-search-console-regex-long-tail-hack/"]],
     "/privacy/": [["en", "/privacy/"], ["de", "/de/datenschutz/"], ["x-default", "/privacy/"]],
     "/de/datenschutz/": [["en", "/privacy/"], ["de", "/de/datenschutz/"], ["x-default", "/privacy/"]],
   }[path] || [];
@@ -942,6 +962,10 @@ const lastmod = {
   "/de/typo3-ki-extensions-plugins/": "2027-01-01",
   "/lab/deepseek-harness-guide/": "2027-01-01",
   "/lab/tinyasr-vs-whisper-guide/": "2027-01-01",
+  "/lab/seo-aeo-geo-complete-setup/": "2027-01-01",
+  "/de/seo-aeo-geo-komplett-setup/": "2027-01-01",
+  "/lab/google-search-console-regex-long-tail-hack/": "2027-01-01",
+  "/de/google-search-console-regex-long-tail/": "2027-01-01",
 
   "/lab/": "2027-01-01",
   ...Object.fromEntries(projects.map((p) => [`/work/${p.slug}/`, "2026-12-30"])),
@@ -991,6 +1015,10 @@ ${routes
         "/de/typo3-ki-agent-skills/": [["en", "/lab/typo3-ai-agent-skills/"], ["de", "/de/typo3-ki-agent-skills/"], ["x-default", "/lab/typo3-ai-agent-skills/"]],
         "/lab/typo3-ai-extensions-plugins/": [["en", "/lab/typo3-ai-extensions-plugins/"], ["de", "/de/typo3-ki-extensions-plugins/"], ["x-default", "/lab/typo3-ai-extensions-plugins/"]],
         "/de/typo3-ki-extensions-plugins/": [["en", "/lab/typo3-ai-extensions-plugins/"], ["de", "/de/typo3-ki-extensions-plugins/"], ["x-default", "/lab/typo3-ai-extensions-plugins/"]],
+        "/lab/seo-aeo-geo-complete-setup/": [["en", "/lab/seo-aeo-geo-complete-setup/"], ["de", "/de/seo-aeo-geo-komplett-setup/"], ["x-default", "/lab/seo-aeo-geo-complete-setup/"]],
+        "/de/seo-aeo-geo-komplett-setup/": [["en", "/lab/seo-aeo-geo-complete-setup/"], ["de", "/de/seo-aeo-geo-komplett-setup/"], ["x-default", "/lab/seo-aeo-geo-complete-setup/"]],
+        "/lab/google-search-console-regex-long-tail-hack/": [["en", "/lab/google-search-console-regex-long-tail-hack/"], ["de", "/de/google-search-console-regex-long-tail/"], ["x-default", "/lab/google-search-console-regex-long-tail-hack/"]],
+        "/de/google-search-console-regex-long-tail/": [["en", "/lab/google-search-console-regex-long-tail-hack/"], ["de", "/de/google-search-console-regex-long-tail/"], ["x-default", "/lab/google-search-console-regex-long-tail-hack/"]],
         "/privacy/": [["en", "/privacy/"], ["de", "/de/datenschutz/"], ["x-default", "/privacy/"]],
         "/de/datenschutz/": [["en", "/privacy/"], ["de", "/de/datenschutz/"], ["x-default", "/privacy/"]],
       }[r] || [];
@@ -1054,6 +1082,10 @@ This is Ayush's professional portfolio. Project pages describe engineering work 
 - [TYPO3-KI-Extensions & Plugins: Die echte Liste 2027](${identity.url}/de/typo3-ki-extensions-plugins/): Echte TYPO3-KI-Extensions und Plugins 2027: MCP, Chatbot/RAG, Übersetzung, Alt-Text und Content-Tools mit Install-Befehlen, Kosten und Warnungen.
 - [DeepSeek Harness (dsh): Setup, Cost & TYPO3 Use](${identity.url}/lab/deepseek-harness-guide/): DeepSeek Harness (dsh) guide: what DeepSeek AI open-source agent harness is, npx setup, API cost, MCP import, safety and TYPO3 use with skills.
 - [TinyASR vs Whisper: 35 MB Offline Speech Model Guide](${identity.url}/lab/tinyasr-vs-whisper-guide/): TinyASR vs Whisper compared: Telegram 35 MB offline speech packs for 75 languages incl Hindi, size, speed, WER, licence, self-hosting and TYPO3 use.
+- [SEO, AEO & GEO Complete Setup](${identity.url}/lab/seo-aeo-geo-complete-setup/): Add a site to Google Search Console, Analytics, Microsoft Clarity, Bing and Yandex Webmaster and IndexNow, from Ayush's own setup. German: /de/seo-aeo-geo-komplett-setup/.
+- [SEO, AEO & GEO Komplett-Setup](${identity.url}/de/seo-aeo-geo-komplett-setup/): Website bei Search Console, Analytics, Clarity, Bing, Yandex und IndexNow anmelden auf Deutsch.
+- [Search Console Regex Long-Tail Hack](${identity.url}/lab/google-search-console-regex-long-tail-hack/): One regex over 16 months of Search Console data finds eight-plus-word questions a page already shows for but has not answered. German: /de/google-search-console-regex-long-tail/.
+- [Search-Console-Regex Long-Tail](${identity.url}/de/google-search-console-regex-long-tail/): Long-Tail-Fragen in der Search Console mit Regex finden auf Deutsch.
 
 ## Case studies
 
@@ -1184,6 +1216,8 @@ ${p.decisions ? `- Key Decisions:\n${p.decisions.map((d) => `  * ${d.title}: ${d
 - TYPO3-KI-Extensions & Plugins: Die echte Liste 2027: ${identity.url}/de/typo3-ki-extensions-plugins/ — Echte TYPO3-KI-Extensions und Plugins 2027: MCP, Chatbot/RAG, Übersetzung, Alt-Text und Content-Tools mit Install-Befehlen, Kosten und Warnungen. Keywords: TYPO3 KI Extensions, TYPO3 KI Plugins, TYPO3 MCP Extension, TYPO3 Chatbot RAG, TYPO3 DeepL Übersetzung, TYPO3 Alt-Text KI, ai-suite TYPO3.
 - DeepSeek Harness (dsh): Setup, Cost & TYPO3 Use: ${identity.url}/lab/deepseek-harness-guide/ — DeepSeek Harness (dsh) guide: what DeepSeek AI open-source agent harness is, npx setup, API cost, MCP import, safety and TYPO3 use with skills. Keywords: DeepSeek Harness, dsh, DeepSeek agent harness, deepseek-ai deepseek-harness, Cordis plugins, DeepSeek API cost, MCP import, TYPO3 AI agent.
 - TinyASR vs Whisper: 35 MB Offline Speech Model Guide: ${identity.url}/lab/tinyasr-vs-whisper-guide/ — TinyASR vs Whisper compared: Telegram 35 MB offline speech packs for 75 languages incl Hindi, size, speed, WER, licence, self-hosting and TYPO3 use. Keywords: TinyASR, Telegram TinyASR, TinyASR vs Whisper, offline speech recognition, Hindi speech to text, Whisper tiny base small medium large, self-hosted ASR, TYPO3 transcription.
+- SEO, AEO & GEO Complete Setup: ${identity.url}/lab/seo-aeo-geo-complete-setup/ — Search Console domain verification, consent-first GA4 and Clarity, Bing import, Yandex meta tag, IndexNow key file and pings. German: ${identity.url}/de/seo-aeo-geo-komplett-setup/.
+- Search Console Regex Long-Tail Hack: ${identity.url}/lab/google-search-console-regex-long-tail-hack/ — regex for eight-plus-word queries over 16 months, page-choice check, adding the missing answer from first-hand experience. German: ${identity.url}/de/google-search-console-regex-long-tail/.
 - TYPO3-Freelancer beauftragen (Deutsch): ${identity.url}/de/typo3-entwickler/ — TYPO3 v11-v14 Extensions, Upgrades, CRM-Schnittstellen, PHP-Entwicklung aus Indien, remote für Deutschland/Europa, FAQ und Kontakt auf Deutsch. English: /hire-typo3-developer/.
 - TYPO3 extension testing automation: ${identity.url}/lab/typo3-extension-testing-automation/ (EN), ${identity.url}/de/typo3-extension-tests-automatisieren/ (DE) — typo3/testing-framework 8.x for TYPO3 v12/v13, 9.x for v13/v14, PHPUnit unit tests, FunctionalTestCase CSV fixtures importCSVDataSet, make:testenv kickstarter scaffolding, mocked APIs, PHPStan, DDEV, GitHub Actions matrix.
 - TYPO3 multilingual and hreflang: ${identity.url}/lab/typo3-multilingual-hreflang-guide/ — one page tree, site config languages en/de, languageId, base /de/, strict fallback, reciprocal hreflang x-default, self-referencing canonical, translated slugs and metadata, sitemap alternates, language menu, doorway pages location variants.
@@ -1294,6 +1328,8 @@ const ragChunks = [
   { id:"typo3-ki-extensions-plugins", title:"TYPO3-KI-Extensions & Plugins: Die echte Liste 2027", url:`${identity.url}/de/typo3-ki-extensions-plugins/`, content:"Echte TYPO3-KI-Extensions und Plugins 2027: MCP, Chatbot/RAG, Übersetzung, Alt-Text und Content-Tools mit Install-Befehlen, Kosten und Warnungen. TYPO3 KI Extensions, TYPO3 KI Plugins, TYPO3 MCP Extension, TYPO3 Chatbot RAG, TYPO3 DeepL Übersetzung, TYPO3 Alt-Text KI, ai-suite TYPO3", keywords:["TYPO3 KI Extensions", "TYPO3 KI Plugins", "TYPO3 MCP Extension", "TYPO3 Chatbot RAG", "TYPO3 DeepL Übersetzung", "TYPO3 Alt-Text KI", "ai-suite TYPO3"] },
   { id:"deepseek-harness-guide", title:"DeepSeek Harness (dsh): Setup, Cost & TYPO3 Use", url:`${identity.url}/lab/deepseek-harness-guide/`, content:"DeepSeek Harness (dsh) guide: what DeepSeek AI open-source agent harness is, npx setup, API cost, MCP import, safety and TYPO3 use with skills. DeepSeek Harness, dsh, DeepSeek agent harness, deepseek-ai deepseek-harness, Cordis plugins, DeepSeek API cost, MCP import, TYPO3 AI agent", keywords:["DeepSeek Harness", "dsh", "DeepSeek agent harness", "deepseek-ai deepseek-harness", "Cordis plugins", "DeepSeek API cost", "MCP import", "TYPO3 AI agent"] },
   { id:"tinyasr-vs-whisper-guide", title:"TinyASR vs Whisper: 35 MB Offline Speech Model Guide", url:`${identity.url}/lab/tinyasr-vs-whisper-guide/`, content:"TinyASR vs Whisper compared: Telegram 35 MB offline speech packs for 75 languages incl Hindi, size, speed, WER, licence, self-hosting and TYPO3 use. TinyASR, Telegram TinyASR, TinyASR vs Whisper, offline speech recognition, Hindi speech to text, Whisper tiny base small medium large, self-hosted ASR, TYPO3 transcription", keywords:["TinyASR", "Telegram TinyASR", "TinyASR vs Whisper", "offline speech recognition", "Hindi speech to text", "Whisper tiny base small medium large", "self-hosted ASR", "TYPO3 transcription"] },
+  { id:"seo-aeo-geo-complete-setup", title:"SEO, AEO & GEO Setup: Search Console, Clarity, Bing, Yandex, IndexNow", url:`${identity.url}/lab/seo-aeo-geo-complete-setup/`, content:"Add your site to Google Search Console, Google Analytics, Microsoft Clarity, Bing Webmaster Tools, Yandex Webmaster and IndexNow step by step, consent-first. German: /de/seo-aeo-geo-komplett-setup/.", keywords:["search console","bing webmaster","yandex","indexnow","clarity","analytics","aeo","geo"] },
+  { id:"google-search-console-regex-long-tail-hack", title:"Search Console Regex Hack: Find Unanswered Long-Tail Questions", url:`${identity.url}/lab/google-search-console-regex-long-tail-hack/`, content:"Regex filter for eight-plus-word queries in 16 months of Google Search Console data to find questions your page shows for but has not answered. German: /de/google-search-console-regex-long-tail/.", keywords:["search console regex","long tail","google seo hack","queries","16 months"] },
   ...faqs.map(([q, a], idx) => ({
     id: `faq-${idx}`,
     title: q,

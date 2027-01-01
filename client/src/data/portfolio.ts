@@ -507,6 +507,20 @@ export const problems = [
 ];
 export const experiments = [
   [
+    "SEO, AEO & GEO Setup: Search Console, Clarity, Bing, Yandex, IndexNow",
+    "My exact ayush404.in setup step by step: Search Console verification, consent-first Analytics and Clarity, Bing import, Yandex meta tag and IndexNow pings.",
+    "NEW TODAY",
+    "SEO / AEO / GEO",
+    "/lab/seo-aeo-geo-complete-setup/",
+  ],
+  [
+    "Search Console Regex Hack: Find Unanswered Long-Tail Questions",
+    "One regex filters 16 months of Search Console queries to eight-plus-word questions Google already shows your page for, so you can add the missing answer.",
+    "NEW TODAY",
+    "Google SEO / Search Console",
+    "/lab/google-search-console-regex-long-tail-hack/",
+  ],
+  [
     "TinyASR vs Whisper: 35 MB Offline Speech Model Guide",
     "Telegram TinyASR explained: 38 offline speech packs for 75 languages incl Hindi, honest Whisper comparison, self-hosting cost and TYPO3 integration.",
     "NEW TODAY",

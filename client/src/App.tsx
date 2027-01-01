@@ -5,7 +5,7 @@ import CloudflareEmailGuide from "./pages/cloudflare-email-guide";
 import AntigravityFreeLlmGuide from "./pages/antigravity-free-llm-guide";
 import { Typo3CrmGuideEn, Typo3CrmGuideDe } from "./pages/typo3-crm-guide";
 import { Typo3UpgradeGuideEn, Typo3UpgradeGuideDe } from "./pages/typo3-upgrade-guide";
-import { Typo3SchemaGuideEn, Typo3SchemaGuideDe, Typo3SeoGuideEn, Typo3SeoGuideDe, Typo3SearchGuideEn, Typo3SearchGuideDe, Typo3PerformanceGuideEn, Typo3SecurityGuideEn, Typo3FormsGuideEn, Typo3MultilingualGuideEn, Typo3HeadlessGuideEn, Typo3LlmsGuideEn, Typo3ContentBlocksGuideEn, PhpAiAgentsGuideEn, Typo3TestingGuideEn, Typo3TestingGuideDe, Typo3A11yGuideEn, Typo3A11yGuideDe, Typo3SkillsGuideEn, Typo3SkillsGuideDe, AntigravityAlternativesGuide, Typo3AiExtensionsGuideEn, Typo3AiExtensionsGuideDe, DeepSeekHarnessGuide, TinyAsrGuide } from "./pages/typo3-series-guides";
+import { Typo3SchemaGuideEn, Typo3SchemaGuideDe, Typo3SeoGuideEn, Typo3SeoGuideDe, Typo3SearchGuideEn, Typo3SearchGuideDe, Typo3PerformanceGuideEn, Typo3SecurityGuideEn, Typo3FormsGuideEn, Typo3MultilingualGuideEn, Typo3HeadlessGuideEn, Typo3LlmsGuideEn, Typo3ContentBlocksGuideEn, PhpAiAgentsGuideEn, Typo3TestingGuideEn, Typo3TestingGuideDe, Typo3A11yGuideEn, Typo3A11yGuideDe, Typo3SkillsGuideEn, Typo3SkillsGuideDe, AntigravityAlternativesGuide, Typo3AiExtensionsGuideEn, Typo3AiExtensionsGuideDe, DeepSeekHarnessGuide, TinyAsrGuide, SeoSetupGuideEn, SeoSetupGuideDe, GscRegexGuideEn, GscRegexGuideDe } from "./pages/typo3-series-guides";
 import NotFound from "./pages/not-found";
 import Typo3McpGuide from "./pages/typo3-mcp-guide";
 import { Typo3RagGuideEn } from "./pages/typo3-rag-guide";
@@ -63,6 +63,10 @@ function Page({ path = "/" }: { path?: string }) {
   if (normalized === "/de/typo3-ki-extensions-plugins") return <Typo3AiExtensionsGuideDe />;
   if (normalized === "/lab/deepseek-harness-guide") return <DeepSeekHarnessGuide />;
   if (normalized === "/lab/tinyasr-vs-whisper-guide") return <TinyAsrGuide />;
+  if (normalized === "/lab/seo-aeo-geo-complete-setup") return <SeoSetupGuideEn />;
+  if (normalized === "/de/seo-aeo-geo-komplett-setup") return <SeoSetupGuideDe />;
+  if (normalized === "/lab/google-search-console-regex-long-tail-hack") return <GscRegexGuideEn />;
+  if (normalized === "/de/google-search-console-regex-long-tail") return <GscRegexGuideDe />;
   if (
     normalized === "/lab/custom-domain-email" ||
     normalized === "/lab/free-domain-email" ||
