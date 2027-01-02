@@ -31,6 +31,13 @@ Disallow: /404.html
 Disallow: /api/
 Disallow: /*.json$
 
+# ChatGPT user-triggered page fetches (separate from search indexing/training).
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /404.html
+Disallow: /api/
+Disallow: /*.json$
+
 User-agent: Claude-SearchBot
 Allow: /
 Disallow: /404.html

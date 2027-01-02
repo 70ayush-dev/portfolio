@@ -114,6 +114,9 @@ const profiles = [
   "https://pph.me/ayush404",
   "https://www.twine.net/ayush404",
   "https://www.malt.com/profile/ayushsingh3",
+  "https://www.xing.com/profile/Ayush_Singh090667",
+  "https://profile.codersrank.io/user/70ayush-dev/",
+  "https://sessionize.com/ayush-singh-dev",
 ];
 const person = {
   "@type": "Person",
@@ -919,12 +922,12 @@ for (const path of routes) {
 // source history), not build date. Update a route's date when its content
 // actually changes.
 const lastmod = {
-  "/": "2026-12-30",
+  "/": "2027-01-02",
   "/work/": "2026-12-30",
   "/lab/": "2026-12-28",
-  "/hire-typo3-developer/": "2027-01-01",
+  "/hire-typo3-developer/": "2027-01-02",
   "/de/": "2026-12-30",
-  "/de/typo3-entwickler/": "2027-01-01",
+  "/de/typo3-entwickler/": "2027-01-02",
   "/privacy/": "2026-12-30",
   "/de/datenschutz/": "2026-12-30",
   "/impressum/": "2026-12-30",

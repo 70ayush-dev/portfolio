@@ -29,6 +29,10 @@ export const hireFaqsDe: [string, string][] = [
     "PHP-Backend-Entwicklung für TYPO3 und andere CMS, REST-API-Anbindungen, Datenimport- und ETL-Pipelines, CRM-Backend-Module sowie KI-/RAG-Automatisierung rund um Website-Inhalte.",
   ],
   [
+    "Was kostet ein TYPO3-Freelancer bei Ayush Singh?",
+    "Persönliche Projektarbeit liegt bei 12–15 € pro Stunde, je nach Aufgabe verhandelbar. Der genaue Preis hängt von Umfang, TYPO3-Version und Zeitrahmen ab — senden Sie einfach eine kurze Projektbeschreibung für eine ehrliche Einschätzung.",
+  ],
+  [
     "Wie kontaktiere ich Ayush Singh für ein TYPO3- oder PHP-Projekt?",
     "Per E-Mail an hello@ayush404.in oder über LinkedIn (linkedin.com/in/ayush-singh-dev) — am besten mit kurzer Projektbeschreibung, TYPO3-Version, Zeitrahmen und gewünschtem Ergebnis.",
   ],
@@ -113,7 +117,8 @@ export function GermanHire() {
           Services. Persönliche Projektanfragen sind willkommen und werden
           im Einzelfall geprüft, getrennt von seinem Arbeitgeber — senden
           Sie einfach Umfang und Zeitrahmen Ihres
-          Projekts.
+          Projekts. Persönliche Projektarbeit: 12–15 € pro Stunde, je nach
+          Aufgabe verhandelbar.
         </BitsText>
         <BitsControl as="a" className="button primary" href={`mailto:${identity.email}`}>
           E-Mail: {identity.email} <Arrow />
