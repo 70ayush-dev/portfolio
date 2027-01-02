@@ -692,6 +692,24 @@
     ]
   },
   {
+    "id": "bing-webmaster-tools-ai-visibility",
+    "title": "Bing Webmaster Tools Setup: AI Citations & IndexNow",
+    "url": "https://ayush404.in/lab/bing-webmaster-tools-ai-visibility/",
+    "content": "Set up Bing Webmaster Tools for AI search visibility: import a verified site from Google Search Console (auto-verified, sitemaps included, data in about 48 hours), fix Recommendations such as long titles, missing meta descriptions, H1 problems and missing alt text, allow Bingbot and OAI-SearchBot, set up IndexNow with a key file at the site root and ping changed URLs on publish (200 means received, not indexed; Google does not participate), and read the AI Performance report: citations in Microsoft Copilot and Bing AI summaries per page with grounding queries, citations not clicks, ChatGPT not listed by Microsoft. OpenAI says ChatGPT search may share queries with Bing; placement is not guaranteed. German: /de/bing-webmaster-tools-ki-sichtbarkeit/.",
+    "keywords": [
+      "bing",
+      "webmaster tools",
+      "indexnow",
+      "ai performance",
+      "citations",
+      "copilot",
+      "chatgpt search",
+      "oai-searchbot",
+      "bingbot",
+      "search console import"
+    ]
+  },
+  {
     "id": "faq-0",
     "title": "Does Ayush provide SEO, AEO and GEO services?",
     "url": "https://ayush404.in/#faq",

@@ -507,6 +507,13 @@ export const problems = [
 ];
 export const experiments = [
   [
+    "Bing Webmaster Tools: Import, Recommendations, IndexNow, AI Citations",
+    "I connected ayush404.in to Bing on 1 Jan 2027: import from Search Console, fix Recommendations, IndexNow pings, and how to read the AI Performance citation report honestly.",
+    "NEW GUIDE",
+    "Bing / AI Search / SEO",
+    "/lab/bing-webmaster-tools-ai-visibility/",
+  ],
+  [
     "AS Freelancer Theme: TYPO3 v14 Portfolio Theme with Demo Import",
     "My own TYPO3 extension: activate as_freelancer_theme and a complete freelancer demo site imports itself — 7 pages, 35 elements, dark mode, local GSAP, no CDN. On TER, Packagist and GitHub.",
     "NEW EXTENSION",
