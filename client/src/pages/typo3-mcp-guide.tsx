@@ -214,7 +214,8 @@ export default function Typo3McpGuide() {
         <div className="guide-step-item" key={q}><span className="step-num">Q</span><div>
           <BitsText as="h3">{q}</BitsText><p>{a}</p></div></div>))}</div>
       <ShareBar />
-      <div className="guide-cta-box">
+      <p className="guide-body" style={{fontSize:"0.9em",opacity:0.85}}>Did this guide help? <a className="text-link" href="https://buymeacoffee.com/ayush404" target="_blank" rel="noopener noreferrer">☕ Buy Ayush a coffee</a></p>
+          <div className="guide-cta-box">
         <BitsText as="h2">Planning AI agents for your TYPO3 site?</BitsText>
         <p className="guide-body">I build TYPO3 extensions and AI integrations for European teams — currently as a PHP &amp; TYPO3 Developer at NET2TYPO Web Services; personal project enquiries are welcome, considered case by case and separate from my employer.</p>
         <p className="guide-body">More from the TYPO3 series: <a className="text-link" href="/lab/typo3-upgrade-migration/">TYPO3 upgrade &amp; migration</a> · <a className="text-link" href="/lab/typo3-schema-json-ld/">TYPO3 schema JSON-LD</a> · <a className="text-link" href="/lab/typo3-seo-aeo-geo/">TYPO3 SEO, AEO &amp; GEO</a> · <a className="text-link" href="/lab/typo3-search-console-indexnow/">Search Console, Bing, Yandex &amp; IndexNow</a> · <a className="text-link" href="/lab/typo3-crm-integration/">TYPO3 CRM integration</a></p>

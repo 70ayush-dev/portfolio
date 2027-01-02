@@ -380,6 +380,7 @@ export default function AntigravityFreeLlmGuide() {
             <a className="text-link" href="https://www.youtube.com/watch?v=N18i5MYJBWE" target="_blank" rel="noopener noreferrer">YouTube tutorial on this setup <ExternalLink size={14} /></a>
           </p>
           <ShareBar />
+          <p className="guide-body" style={{fontSize:"0.9em",opacity:0.85}}>Did this guide help? <a className="text-link" href="https://buymeacoffee.com/ayush404" target="_blank" rel="noopener noreferrer">☕ Buy Ayush a coffee</a></p>
           <div className="guide-cta-box">
             <BitsText as="h2">More hands-on guides</BitsText>
             <p>Browse the lab for the animated mascot build and the free custom-domain email setup.</p>

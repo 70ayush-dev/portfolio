@@ -458,6 +458,7 @@ export default function CloudflareEmailGuide() {
           </div>
 
           {/* CTA Box */}
+          <p className="guide-body" style={{fontSize:"0.9em",opacity:0.85}}>Did this guide help? <a className="text-link" href="https://buymeacoffee.com/ayush404" target="_blank" rel="noopener noreferrer">☕ Buy Ayush a coffee</a></p>
           <div className="guide-cta-box" style={{ marginTop: "64px" }}>
             <BitsText as="h3">Explore more platform engineering guides</BitsText>
             <p>

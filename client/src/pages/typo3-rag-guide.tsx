@@ -297,7 +297,8 @@ export function Typo3RagGuideEn() {
       <BitsText as="h2">Frequently asked questions.</BitsText>
       <FaqList faqs={RAG_FAQS_EN} />
       <ShareBar url={url} title={title} />
-      <div className="guide-cta-box">
+      <p className="guide-body" style={{fontSize:"0.9em",opacity:0.85}}>Did this guide help? <a className="text-link" href="https://buymeacoffee.com/ayush404" target="_blank" rel="noopener noreferrer">☕ Buy Ayush a coffee</a></p>
+          <div className="guide-cta-box">
         <BitsText as="h2">Want a chatbot that answers from your TYPO3 content?</BitsText>
         <p className="guide-body">I build TYPO3 extensions and AI/RAG integrations with citations and evaluation built in. See the <a className="text-link" href="/work/typo3-ai-chatbot/">TYPO3 AI chatbot case study</a>, browse <a className="text-link" href="/lab/">more lab guides</a>, or <a className="text-link" href="/hire-typo3-developer/">hire a TYPO3 developer</a> for your project. I currently work as a PHP &amp; TYPO3 Developer at NET2TYPO Web Services; personal project enquiries are welcome by email, considered case by case and separate from my employer.</p>
         <div className="guide-cta-actions">

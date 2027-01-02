@@ -321,7 +321,8 @@ export function Typo3CrmGuideEn() {
       <BitsText as="h2">Frequently asked questions.</BitsText>
       <FaqList faqs={CRM_FAQS_EN} />
       <ShareBar url="https://ayush404.in/lab/typo3-crm-integration/" title="TYPO3 CRM Integration: Complete Guide with Example Extension" />
-      <div className="guide-cta-box">
+      <p className="guide-body" style={{fontSize:"0.9em",opacity:0.85}}>Did this guide help? <a className="text-link" href="https://buymeacoffee.com/ayush404" target="_blank" rel="noopener noreferrer">☕ Buy Ayush a coffee</a></p>
+          <div className="guide-cta-box">
         <BitsText as="h2">Need a TYPO3 CRM integration?</BitsText>
         <p className="guide-body">I build TYPO3 extensions and CRM, ERP and DAM integrations for European teams. See the <a className="text-link" href="/work/crm-system/">TYPO3 CRM system case study</a>, read the <a className="text-link" href="/de/typo3-crm-schnittstelle/">German version of this guide</a>, or <a className="text-link" href="/hire-typo3-developer/">hire a TYPO3 developer</a> for your project.</p>
         <div className="guide-cta-actions">
@@ -427,6 +428,7 @@ export function Typo3CrmGuideDe() {
       <BitsText as="h2">Häufige Fragen.</BitsText>
       <FaqList faqs={CRM_FAQS_DE} />
       <ShareBar de url="https://ayush404.in/de/typo3-crm-schnittstelle/" title="TYPO3-CRM-Schnittstelle: Anleitung mit Beispiel-Extension" />
+      <p className="guide-body" style={{fontSize:"0.9em",opacity:0.85}}>Hat diese Anleitung geholfen? <a className="text-link" href="https://buymeacoffee.com/ayush404" target="_blank" rel="noopener noreferrer">☕ Ayush einen Kaffee spendieren</a></p>
       <div className="guide-cta-box">
         <BitsText as="h2">TYPO3-CRM-Schnittstelle geplant?</BitsText>
         <p className="guide-body">Ich entwickle TYPO3-Extensions und CRM-, ERP- und DAM-Schnittstellen für europäische Teams. Sehen Sie sich die <a className="text-link" href="/work/crm-system/">Fallstudie zum TYPO3-CRM-System</a> an, lesen Sie die <a className="text-link" href="/lab/typo3-crm-integration/">englische Version dieser Anleitung</a> oder <a className="text-link" href="/de/typo3-entwickler/">beauftragen Sie einen TYPO3-Entwickler</a> für Ihr Projekt.</p>

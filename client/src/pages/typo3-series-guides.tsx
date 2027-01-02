@@ -94,6 +94,7 @@ function GuidePage({ g }: { g: Guide }) {
           ? "Ayush Singh ist PHP- und TYPO3-Entwickler (TYPO3 v11–v14) aus Bhavnagar, Indien, seit Oktober 2023 bei NET2TYPO Web Services und arbeitet mit europäischen Kunden. B.Tech in Computer Science, Parul University (2018–2022). Diese Anleitungen kommen aus seiner eigenen Arbeit und seinen eigenen Tests — was er selbst nicht geprüft hat, steht auch so im Text."
           : "Ayush Singh is a PHP and TYPO3 developer (TYPO3 v11–v14) based in Bhavnagar, India, at NET2TYPO Web Services since October 2023, working with European clients. B.Tech in Computer Science, Parul University (2018–2022). These guides come from his own work and his own tests — where he has not verified something himself, the guide says so."}</p>
         <p className="guide-body"><a className="text-link" href="https://github.com/70ayush-dev">GitHub</a> · <a className="text-link" href="https://www.linkedin.com/in/ayush-singh-dev">LinkedIn</a> · <a className="text-link" href={g.de ? "/de/typo3-entwickler/" : "/hire-typo3-developer/"}>{g.de ? "Mit Ayush arbeiten" : "Work with Ayush"}</a></p>
+        <p className="guide-body" style={{fontSize:"0.9em",opacity:0.85}}>{g.de ? "Hat diese Anleitung geholfen? " : "Did this guide help? "}<a className="text-link" href="https://buymeacoffee.com/ayush404" target="_blank" rel="noopener noreferrer">☕ {g.de ? "Ayush einen Kaffee spendieren" : "Buy Ayush a coffee"}</a></p>
       </div>
       <ShareBar de={g.de} url={g.url} title={g.shareTitle} />
       <div className="guide-cta-box">

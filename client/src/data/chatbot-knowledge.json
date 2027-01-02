@@ -245,6 +245,434 @@
     ]
   },
   {
+    "id": "typo3-crm-integration",
+    "title": "TYPO3 CRM Integration Guide / TYPO3-CRM-Schnittstelle",
+    "url": "https://ayush404.in/lab/typo3-crm-integration/",
+    "content": "TYPO3 CRM integration step by step: cloneable example extension at github.com/70ayush-dev/typo3-crm-integration, queue-and-retry lead sync via REST APIs for HubSpot, Salesforce and custom CRMs, HMAC-signed webhooks, scheduler retries, ERP/DAM patterns and GDPR notes. German version: /de/typo3-crm-schnittstelle/.",
+    "keywords": [
+      "typo3",
+      "crm",
+      "integration",
+      "schnittstelle",
+      "erp",
+      "dam",
+      "hubspot",
+      "salesforce",
+      "webhook",
+      "scheduler",
+      "gdpr",
+      "dsgvo"
+    ]
+  },
+  {
+    "id": "typo3-upgrade-migration",
+    "title": "TYPO3 Upgrade & Migration Guide / TYPO3 Update & Migration",
+    "url": "https://ayush404.in/lab/typo3-upgrade-migration/",
+    "content": "TYPO3 upgrade from v11/v12 to v13/v14 LTS step by step: PHP 8.2-8.5 requirements, PHP-first overlap, extension audit with composer why-not, staged Composer update, upgrade wizards, database schema update, testing and go-live checklist. German version: /de/typo3-update-migration/.",
+    "keywords": [
+      "typo3",
+      "upgrade",
+      "migration",
+      "update",
+      "v11",
+      "v12",
+      "v13",
+      "v14",
+      "php",
+      "composer",
+      "wizard"
+    ]
+  },
+  {
+    "id": "typo3-schema-json-ld",
+    "title": "TYPO3 Schema JSON-LD Guide",
+    "url": "https://ayush404.in/lab/typo3-schema-json-ld/",
+    "content": "TYPO3 structured data with EXT:schema (brotkrueml/schema): Organization, WebSite, BreadcrumbList, Article, FAQPage JSON-LD, Admin Panel and Rich Results validation, rating markup caution. German: /de/typo3-schema-json-ld/.",
+    "keywords": [
+      "typo3",
+      "schema",
+      "json-ld",
+      "structured",
+      "data",
+      "ext:schema",
+      "faq"
+    ]
+  },
+  {
+    "id": "typo3-seo-aeo-geo",
+    "title": "TYPO3 SEO, AEO & GEO Guide",
+    "url": "https://ayush404.in/lab/typo3-seo-aeo-geo/",
+    "content": "TYPO3 SEO AEO GEO: core EXT:seo fields, canonical, hreflang, XML sitemap, cs_seo editor tools, EXT:schema structured data, llms.txt and citable content for search and AI engines. German: /de/typo3-seo-aeo-geo/.",
+    "keywords": [
+      "typo3",
+      "seo",
+      "aeo",
+      "geo",
+      "sitemap",
+      "hreflang",
+      "llms"
+    ]
+  },
+  {
+    "id": "typo3-mcp-server",
+    "title": "TYPO3 MCP Server Guide",
+    "url": "https://ayush404.in/lab/typo3-mcp-server/",
+    "content": "Connect AI agents to TYPO3 safely with an MCP server: read-only tools first, stage-only workspace drafts, least-privilege backend user, tool allowlist with no publish or delete tools, scoped revocable tokens, prompt-injection care and verification tests.",
+    "keywords": [
+      "typo3",
+      "mcp",
+      "model",
+      "context",
+      "protocol",
+      "ai",
+      "agent",
+      "workspace",
+      "draft"
+    ]
+  },
+  {
+    "id": "typo3-ai-chatbot-rag-citations",
+    "title": "TYPO3 AI Chatbot with RAG and Citations Guide",
+    "url": "https://ayush404.in/lab/typo3-ai-chatbot-rag-citations/",
+    "content": "TYPO3 AI chatbot with RAG and citations: chunk published content with source metadata, hybrid keyword-plus-vector retrieval with reranking, grounded answers, PHP citation and exact-number validation, honest fallback, verified-question evaluation and GDPR notes.",
+    "keywords": [
+      "typo3",
+      "ai",
+      "chatbot",
+      "rag",
+      "citations",
+      "retrieval",
+      "vector",
+      "hybrid",
+      "gdpr"
+    ]
+  },
+  {
+    "id": "typo3-llms-txt-guide",
+    "title": "TYPO3 llms.txt Guide",
+    "url": "https://ayush404.in/lab/typo3-llms-txt-guide/",
+    "content": "TYPO3 llms.txt guide: curated Markdown map at /llms.txt, static file or site-configuration static route or extension, validation of status content type and canonical links, llms-full.txt, honest evidence that Google Search ignores llms.txt.",
+    "keywords": [
+      "typo3",
+      "llms.txt",
+      "ai",
+      "search",
+      "visibility",
+      "llms-full",
+      "crawler"
+    ]
+  },
+  {
+    "id": "typo3-content-blocks-guide",
+    "title": "TYPO3 Content Blocks Guide",
+    "url": "https://ayush404.in/lab/typo3-content-blocks-guide/",
+    "content": "TYPO3 Content Blocks: editor-friendly content elements from one config.yaml plus Fluid template, generated TCA and wizard registration, field reuse, collections, backend previews, migration from hand-written TCA or Mask.",
+    "keywords": [
+      "typo3",
+      "content",
+      "blocks",
+      "elements",
+      "tca",
+      "fluid",
+      "editor",
+      "preview"
+    ]
+  },
+  {
+    "id": "headless-typo3-nuxt-vue",
+    "title": "Headless TYPO3 with Nuxt/Vue Guide",
+    "url": "https://ayush404.in/lab/headless-typo3-nuxt-vue/",
+    "content": "Headless TYPO3 with Nuxt/Vue: EXT:headless JSON API, SSR SSG rendering, SEO metadata in first HTML, protected editor workspace preview, layered caching routeRules and publish webhook invalidation.",
+    "keywords": [
+      "headless",
+      "typo3",
+      "nuxt",
+      "vue",
+      "api",
+      "json",
+      "preview",
+      "caching",
+      "seo"
+    ]
+  },
+  {
+    "id": "php-ai-agents-in-production",
+    "title": "PHP AI Agents in Production Guide",
+    "url": "https://ayush404.in/lab/php-ai-agents-in-production/",
+    "content": "PHP AI agents in production for TYPO3 and PHP developers: typed least-privilege tools, queued runs with timeouts retries and idempotency, guardrails enforced outside the model, prompt injection care, pre-call budget and cost control, audit logs and evaluation sets.",
+    "keywords": [
+      "php",
+      "ai",
+      "agents",
+      "production",
+      "tools",
+      "queues",
+      "guardrails",
+      "cost",
+      "typo3"
+    ]
+  },
+  {
+    "id": "typo3-multilingual-hreflang-guide",
+    "title": "TYPO3 Multilingual and hreflang Guide",
+    "url": "https://ayush404.in/lab/typo3-multilingual-hreflang-guide/",
+    "content": "TYPO3 multilingual hreflang English German EN DE site configuration languages fallback strict x-default canonical translated slugs metadata sitemap language menu doorway pages one tree translations.",
+    "keywords": [
+      "typo3",
+      "multilingual",
+      "hreflang",
+      "x-default",
+      "fallback",
+      "canonical",
+      "doorway",
+      "translation",
+      "deutsch"
+    ]
+  },
+  {
+    "id": "typo3-forms-spam-protection-gdpr",
+    "title": "TYPO3 Forms Spam Protection and GDPR",
+    "url": "https://ayush404.in/lab/typo3-forms-spam-protection-gdpr/",
+    "content": "TYPO3 forms spam protection GDPR honeypot time trap rate limit Powermail spam shield double opt-in consent legal basis privacy notice reCAPTCHA Friendly Captcha Turnstile data transfer submission retention deletion data minimisation.",
+    "keywords": [
+      "typo3",
+      "forms",
+      "spam",
+      "honeypot",
+      "gdpr",
+      "consent",
+      "double opt-in",
+      "powermail",
+      "captcha",
+      "retention"
+    ]
+  },
+  {
+    "id": "typo3-security-hardening-checklist",
+    "title": "TYPO3 Security Hardening Checklist for 2027",
+    "url": "https://ayush404.in/lab/typo3-security-hardening-checklist/",
+    "content": "TYPO3 security hardening checklist 2027: supported version security advisories patching, backend MFA requireMfa least privilege user groups login rate limit, Install Tool ENABLE_INSTALL_TOOL trustedHostsPattern displayErrors secrets, extensions composer audit, HTTPS HSTS CSP Content Security Policy headers, uploads fileadmin permissions, forms CSRF validation escaping, backups restore test monitoring Status Report.",
+    "keywords": [
+      "typo3",
+      "security",
+      "hardening",
+      "mfa",
+      "backend",
+      "csp",
+      "install tool",
+      "extensions",
+      "backups",
+      "checklist"
+    ]
+  },
+  {
+    "id": "typo3-performance-core-web-vitals",
+    "title": "TYPO3 Performance and Core Web Vitals Guide",
+    "url": "https://ayush404.in/lab/typo3-performance-core-web-vitals/",
+    "content": "TYPO3 performance and Core Web Vitals checklist: LCP INP CLS thresholds, field data vs Lighthouse, page cache TTFB no_cache USER_INT OPcache, hero image srcset WebP AVIF fetchpriority lazy loading, CLS dimensions aspect-ratio font-display, INP JavaScript third parties, CSS fonts, CDN Cache-Control headers.",
+    "keywords": [
+      "typo3",
+      "performance",
+      "core web vitals",
+      "cache",
+      "ttfb",
+      "lcp",
+      "cls",
+      "inp",
+      "images",
+      "speed"
+    ]
+  },
+  {
+    "id": "typo3-search-console-indexnow",
+    "title": "TYPO3 Search Console, Bing, Yandex & IndexNow",
+    "url": "https://ayush404.in/lab/typo3-search-console-indexnow/",
+    "content": "Connect TYPO3 to Google Search Console, Bing Webmaster, Yandex Webmaster, IndexNow key file and URL pings, and consent-first Google Analytics. German: /de/typo3-search-console-indexnow/.",
+    "keywords": [
+      "typo3",
+      "search",
+      "console",
+      "bing",
+      "yandex",
+      "indexnow",
+      "analytics"
+    ]
+  },
+  {
+    "id": "typo3-extension-testing-automation",
+    "title": "Automate TYPO3 Extension Testing Guide",
+    "url": "https://ayush404.in/lab/typo3-extension-testing-automation/",
+    "content": "Automate TYPO3 extension testing: vendor/bin/typo3 make:testenv friendsoftypo3/kickstarter scaffolding vs composer require typo3/testing-framework ^9.3.0 TYPO3 v13 v14 only, 8.x v12, 8.x TYPO3 v12 v13 PHPUnit 10 11, 9.x TYPO3 v13 v14 PHPUnit 11 12 13, unit tests pure logic, functional tests FunctionalTestCase CSV fixtures importCSVDataSet assertCSVDataSet, mocked external APIs, PHPStan cs-fixer Extension Scanner, DDEV, GitHub Actions TYPO3 PHP matrix, Playwright Codeception acceptance. German: /de/typo3-extension-tests-automatisieren/.",
+    "keywords": [
+      "typo3",
+      "make:testenv",
+      "kickstarter",
+      "testing",
+      "framework",
+      "phpunit",
+      "functional",
+      "unit",
+      "fixtures",
+      "ci",
+      "github actions",
+      "ddev"
+    ]
+  },
+  {
+    "id": "typo3-accessibility-bfsg-guide",
+    "title": "TYPO3 Accessibility & BFSG Guide",
+    "url": "https://ayush404.in/lab/typo3-accessibility-bfsg-guide/",
+    "content": "TYPO3 accessibility BFSG European Accessibility Act EAA since 28 June 2025 e-commerce consumer contract online shop booking microenterprise exemption fewer than 10 employees EUR 2 million WCAG 2.1 AA EN 301 549 WCAG 2.2 AA Fluid templates landmarks skip link keyboard focus contrast 4.5 form labels alt text axe WAVE Lighthouse pa11y a11y_by_default Annex 3 accessibility statement MLBF fines overlay widget not compliance. German: /de/typo3-barrierefreiheit-bfsg/.",
+    "keywords": [
+      "typo3",
+      "accessibility",
+      "bfsg",
+      "barrierefreiheit",
+      "eaa",
+      "wcag",
+      "en 301 549",
+      "axe",
+      "pa11y"
+    ]
+  },
+  {
+    "id": "antigravity-limit-free-llm-alternatives",
+    "title": "Antigravity Limit Over? Free LLM API Alternatives",
+    "url": "https://ayush404.in/lab/antigravity-limit-free-llm-alternatives/",
+    "content": "Antigravity limit finished? Best free LLM APIs for coding in 2027: Gemini, OpenRouter, Groq, Cerebras and GitHub Models, with limits and setup. Antigravity limit, free LLM API, Gemini API free tier, OpenRouter free models, Groq free tier, Cerebras free trial, GitHub Models retired, OpenCode, Cline, Continue",
+    "keywords": [
+      "Antigravity limit",
+      "free LLM API",
+      "Gemini API free tier",
+      "OpenRouter free models",
+      "Groq free tier",
+      "Cerebras free trial",
+      "GitHub Models retired",
+      "OpenCode"
+    ]
+  },
+  {
+    "id": "typo3-ai-agent-skills",
+    "title": "TYPO3 AI Agent Skills: AGENTS.md & SKILL.md Guide",
+    "url": "https://ayush404.in/lab/typo3-ai-agent-skills/",
+    "content": "TYPO3 skills for AI coding agents: AGENTS.md and SKILL.md examples for upgrades, extensions, TCA, Fluid and testing, plus MCP context that works. TYPO3 AI agent skills, AGENTS.md TYPO3, SKILL.md, Claude Code skills TYPO3, Cursor rules TYPO3, TYPO3 MCP, AI coding agent TYPO3",
+    "keywords": [
+      "TYPO3 AI agent skills",
+      "AGENTS.md TYPO3",
+      "SKILL.md",
+      "Claude Code skills TYPO3",
+      "Cursor rules TYPO3",
+      "TYPO3 MCP",
+      "AI coding agent TYPO3"
+    ]
+  },
+  {
+    "id": "typo3-ki-agent-skills",
+    "title": "TYPO3-KI-Agent-Skills: AGENTS.md & SKILL.md",
+    "url": "https://ayush404.in/de/typo3-ki-agent-skills/",
+    "content": "TYPO3-Skills für KI-Coding-Agenten: AGENTS.md- und SKILL.md-Beispiele für Updates, Extensions, TCA, Fluid und Tests, plus MCP-Kontext, der funktioniert. TYPO3 KI Agent Skills, AGENTS.md TYPO3, SKILL.md, Claude Code Skills TYPO3, TYPO3 MCP, KI Coding Agent TYPO3",
+    "keywords": [
+      "TYPO3 KI Agent Skills",
+      "AGENTS.md TYPO3",
+      "SKILL.md",
+      "Claude Code Skills TYPO3",
+      "TYPO3 MCP",
+      "KI Coding Agent TYPO3"
+    ]
+  },
+  {
+    "id": "typo3-ai-extensions-plugins",
+    "title": "TYPO3 AI Extensions & Plugins: The Real List 2027",
+    "url": "https://ayush404.in/lab/typo3-ai-extensions-plugins/",
+    "content": "Real TYPO3 AI extensions and plugins in 2027: MCP, chatbot/RAG, translation, alt text and content tools with install commands, costs and cautions. TYPO3 AI extensions, TYPO3 AI plugins, TYPO3 MCP extension, TYPO3 chatbot RAG, TYPO3 DeepL translation, TYPO3 alt text AI, ai-suite TYPO3, nr-llm",
+    "keywords": [
+      "TYPO3 AI extensions",
+      "TYPO3 AI plugins",
+      "TYPO3 MCP extension",
+      "TYPO3 chatbot RAG",
+      "TYPO3 DeepL translation",
+      "TYPO3 alt text AI",
+      "ai-suite TYPO3",
+      "nr-llm"
+    ]
+  },
+  {
+    "id": "typo3-ki-extensions-plugins",
+    "title": "TYPO3-KI-Extensions & Plugins: Die echte Liste 2027",
+    "url": "https://ayush404.in/de/typo3-ki-extensions-plugins/",
+    "content": "Echte TYPO3-KI-Extensions und Plugins 2027: MCP, Chatbot/RAG, Übersetzung, Alt-Text und Content-Tools mit Install-Befehlen, Kosten und Warnungen. TYPO3 KI Extensions, TYPO3 KI Plugins, TYPO3 MCP Extension, TYPO3 Chatbot RAG, TYPO3 DeepL Übersetzung, TYPO3 Alt-Text KI, ai-suite TYPO3",
+    "keywords": [
+      "TYPO3 KI Extensions",
+      "TYPO3 KI Plugins",
+      "TYPO3 MCP Extension",
+      "TYPO3 Chatbot RAG",
+      "TYPO3 DeepL Übersetzung",
+      "TYPO3 Alt-Text KI",
+      "ai-suite TYPO3"
+    ]
+  },
+  {
+    "id": "deepseek-harness-guide",
+    "title": "DeepSeek Harness (dsh): Setup, Cost & TYPO3 Use",
+    "url": "https://ayush404.in/lab/deepseek-harness-guide/",
+    "content": "DeepSeek Harness (dsh) guide: what DeepSeek AI open-source agent harness is, npx setup, API cost, MCP import, safety and TYPO3 use with skills. DeepSeek Harness, dsh, DeepSeek agent harness, deepseek-ai deepseek-harness, Cordis plugins, DeepSeek API cost, MCP import, TYPO3 AI agent",
+    "keywords": [
+      "DeepSeek Harness",
+      "dsh",
+      "DeepSeek agent harness",
+      "deepseek-ai deepseek-harness",
+      "Cordis plugins",
+      "DeepSeek API cost",
+      "MCP import",
+      "TYPO3 AI agent"
+    ]
+  },
+  {
+    "id": "tinyasr-vs-whisper-guide",
+    "title": "TinyASR vs Whisper: 35 MB Offline Speech Model Guide",
+    "url": "https://ayush404.in/lab/tinyasr-vs-whisper-guide/",
+    "content": "TinyASR vs Whisper compared: Telegram 35 MB offline speech packs for 75 languages incl Hindi, size, speed, WER, licence, self-hosting and TYPO3 use. TinyASR, Telegram TinyASR, TinyASR vs Whisper, offline speech recognition, Hindi speech to text, Whisper tiny base small medium large, self-hosted ASR, TYPO3 transcription",
+    "keywords": [
+      "TinyASR",
+      "Telegram TinyASR",
+      "TinyASR vs Whisper",
+      "offline speech recognition",
+      "Hindi speech to text",
+      "Whisper tiny base small medium large",
+      "self-hosted ASR",
+      "TYPO3 transcription"
+    ]
+  },
+  {
+    "id": "seo-aeo-geo-complete-setup",
+    "title": "SEO/AEO/GEO Setup: Search Console, Bing, Yandex, IndexNow",
+    "url": "https://ayush404.in/lab/seo-aeo-geo-complete-setup/",
+    "content": "Add your site to Google Search Console, Google Analytics, Microsoft Clarity, Bing Webmaster Tools, Yandex Webmaster and IndexNow step by step, consent-first. German: /de/seo-aeo-geo-komplett-setup/.",
+    "keywords": [
+      "search console",
+      "bing webmaster",
+      "yandex",
+      "indexnow",
+      "clarity",
+      "analytics",
+      "aeo",
+      "geo"
+    ]
+  },
+  {
+    "id": "google-search-console-regex-long-tail-hack",
+    "title": "Search Console Regex: Find Unanswered Long-Tail Questions",
+    "url": "https://ayush404.in/lab/google-search-console-regex-long-tail-hack/",
+    "content": "Regex filter for eight-plus-word queries in 16 months of Google Search Console data to find questions your page shows for but has not answered. German: /de/google-search-console-regex-long-tail/.",
+    "keywords": [
+      "search console regex",
+      "long tail",
+      "google seo hack",
+      "queries",
+      "16 months"
+    ]
+  },
+  {
     "id": "faq-0",
     "title": "Does Ayush provide SEO, AEO and GEO services?",
     "url": "https://ayush404.in/#faq",

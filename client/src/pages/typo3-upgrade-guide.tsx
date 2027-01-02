@@ -212,7 +212,8 @@ export function Typo3UpgradeGuideEn() {
       <BitsText as="h2">Frequently asked questions.</BitsText>
       <FaqList faqs={UPGRADE_FAQS_EN} />
       <ShareBar url="https://ayush404.in/lab/typo3-upgrade-migration/" title="TYPO3 Upgrade Guide: v11/v12 to v13/v14" />
-      <div className="guide-cta-box">
+      <p className="guide-body" style={{fontSize:"0.9em",opacity:0.85}}>Did this guide help? <a className="text-link" href="https://buymeacoffee.com/ayush404" target="_blank" rel="noopener noreferrer">☕ Buy Ayush a coffee</a></p>
+          <div className="guide-cta-box">
         <BitsText as="h2">Planning a TYPO3 upgrade?</BitsText>
         <p className="guide-body">I work on TYPO3 v11–v14 upgrades and migrations for European teams — currently as a PHP &amp; TYPO3 Developer at NET2TYPO Web Services; personal project enquiries are welcome, considered case by case and separate from my employer. See the <a className="text-link" href="/work/migration-assistant/">TYPO3 migration assistant case study</a>, read the <a className="text-link" href="/de/typo3-update-migration/">German version of this guide</a>, browse the <a className="text-link" href="/lab/">lab guides</a>, or <a className="text-link" href="/hire-typo3-developer/">hire a TYPO3 developer</a> for your project.</p>
         <div className="guide-cta-actions">
@@ -314,6 +315,7 @@ export function Typo3UpgradeGuideDe() {
       <BitsText as="h2">Häufige Fragen.</BitsText>
       <FaqList faqs={UPGRADE_FAQS_DE} />
       <ShareBar de url="https://ayush404.in/de/typo3-update-migration/" title="TYPO3 Update: Migration von v11/v12 auf v14" />
+      <p className="guide-body" style={{fontSize:"0.9em",opacity:0.85}}>Hat diese Anleitung geholfen? <a className="text-link" href="https://buymeacoffee.com/ayush404" target="_blank" rel="noopener noreferrer">☕ Ayush einen Kaffee spendieren</a></p>
       <div className="guide-cta-box">
         <BitsText as="h2">TYPO3-Update geplant?</BitsText>
         <p className="guide-body">Ich arbeite an TYPO3-Upgrades und -Migrationen von v11 bis v14 für europäische Teams — aktuell als PHP- &amp; TYPO3-Entwickler bei NET2TYPO Web Services; persönliche Projektanfragen sind willkommen, werden einzeln geprüft und sind von meinem Arbeitgeber getrennt. Sehen Sie sich die <a className="text-link" href="/work/migration-assistant/">Fallstudie zum TYPO3-Migrationsassistenten</a> an, lesen Sie die <a className="text-link" href="/lab/typo3-upgrade-migration/">englische Version dieser Anleitung</a> oder <a className="text-link" href="/de/typo3-entwickler/">beauftragen Sie einen TYPO3-Entwickler</a> für Ihr Projekt.</p>

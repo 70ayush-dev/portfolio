@@ -117,6 +117,7 @@ const profiles = [
   "https://www.xing.com/profile/Ayush_Singh090667",
   "https://profile.codersrank.io/user/70ayush-dev/",
   "https://sessionize.com/ayush-singh-dev",
+  "https://buymeacoffee.com/ayush404",
 ];
 const person = {
   "@type": "Person",
@@ -1115,6 +1116,7 @@ ${projects.map((p) => `- [${p.title}](${identity.url}/work/${p.slug}/): ${p.desc
 - [PeoplePerHour](https://pph.me/ayush404)
 - [Twine](https://www.twine.net/ayush404)
 - [Malt](https://www.malt.com/profile/ayushsingh3)
+- [Buy Me a Coffee](https://buymeacoffee.com/ayush404) — support Ayush's free guides
 
 This file provides a curated site overview. It does not set crawling permissions or training policies.
 `,
@@ -1131,6 +1133,7 @@ const fullKnowledgeMarkdown = `# Ayush Singh — Web Platform Engineering Knowle
 - Portfolio Website: ${identity.url}
 - GitHub: ${identity.github}
 - LinkedIn: ${identity.linkedin}
+- Buy Me a Coffee: https://buymeacoffee.com/ayush404
 - DEV Community: https://dev.to/ayush404
 - Hashnode: https://hashnode.com/@ayush404 (blog https://ayush404.hashnode.dev)
 - Peerlist: https://peerlist.io/ayush404

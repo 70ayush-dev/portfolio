@@ -536,6 +536,7 @@ export default function MascotGuide() {
             </div>
           </div>
 
+          <p className="guide-body" style={{fontSize:"0.9em",opacity:0.85}}>Did this guide help? <a className="text-link" href="https://buymeacoffee.com/ayush404" target="_blank" rel="noopener noreferrer">☕ Buy Ayush a coffee</a></p>
           <div className="guide-cta-box">
             <BitsText as="h3">Experience it right on this site</BitsText>
             <p>
