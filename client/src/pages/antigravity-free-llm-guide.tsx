@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Navigation, Footer, Arrow } from "../components/platform-layout";
 import { BitsText, BitsControl } from "../components/reactbits/experience";
+import { AuthorBox } from "../components/guide-extras";
 import { Copy, Check, ExternalLink, ShieldCheck, Link2, Share2, Sparkles, Zap, Layers } from "lucide-react";
 
 function CodeBlock({ title, code }: { title: string; code: string }) {
@@ -144,8 +145,7 @@ export default function AntigravityFreeLlmGuide() {
           </BitsText>
           <p className="guide-lead">
             Hit Antigravity’s usage limit mid-project? You can keep coding with free models like
-            Qwen, Llama, Nemotron and Mistral right inside Antigravity’s model picker. This complete
-            guide shows two easy ways: add your own free <strong>Gemini API key</strong> from Google
+            Qwen, Llama, Nemotron and Mistral right inside Antigravity’s model picker. This guide shows two ways: add your own free <strong>Gemini API key</strong> from Google
             AI Studio, or connect <strong>FreeLLMAPI + agy-byom</strong> to bring a whole list of
             free models from providers like Groq, OpenRouter and NVIDIA into Antigravity — with
             copy-paste commands for every step.
@@ -195,7 +195,7 @@ export default function AntigravityFreeLlmGuide() {
             <article className="guide-path-card">
               <span className="guide-path-badge"><Layers size={14} /> ONE ENDPOINT</span>
               <BitsText as="h3">One unified key</BitsText>
-              <p>FreeLLMAPI runs locally and gives you a single OpenAI-compatible endpoint with automatic fallback routing, so a rate limit on one provider simply moves your request to the next.</p>
+              <p>FreeLLMAPI runs locally and gives you a single OpenAI-compatible endpoint with automatic fallback routing, so a rate limit on one provider moves your request to the next.</p>
             </article>
             <article className="guide-path-card">
               <span className="guide-path-badge"><Zap size={14} /> IN THE PICKER</span>
@@ -215,7 +215,7 @@ export default function AntigravityFreeLlmGuide() {
           <div className="guide-step-tag">02 / OPTION 1 — QUICKEST START</div>
           <BitsText as="h2">Use your own Gemini API key.</BitsText>
           <p className="guide-body">
-            If your goal is simply “keep coding after the Antigravity quota ends”, this is the route
+            If your goal is “keep coding after the Antigravity quota ends”, this is the route
             Google documents. It uses Gemini models only, billed to your Gemini API account — which
             can be the free tier.
           </p>
@@ -381,6 +381,7 @@ export default function AntigravityFreeLlmGuide() {
           </p>
           <ShareBar />
           <p className="guide-body" style={{fontSize:"0.9em",opacity:0.85}}>Did this guide help? <a className="text-link" href="https://buymeacoffee.com/ayush404" target="_blank" rel="noopener noreferrer">☕ Buy Ayush a coffee</a></p>
+          <AuthorBox />
           <div className="guide-cta-box">
             <BitsText as="h2">More hands-on guides</BitsText>
             <p>Browse the lab for the animated mascot build and the free custom-domain email setup.</p>

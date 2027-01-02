@@ -8,6 +8,41 @@ type Section = { id: string; tag: string; title: string; body: string[]; code?: 
 type Guide = { badge: string; title: string; lead: string; meta: string; url: string; shareTitle: string; prompt: string; sections: Section[]; faqs: [string,string][]; ctaTitle: string; cta: string; de?: boolean; updated?: string; links?: [string, string][] };
 const CLUSTER_EN: [string,string][] = [["TYPO3 upgrade & migration","/lab/typo3-upgrade-migration/"],["TYPO3 schema JSON-LD","/lab/typo3-schema-json-ld/"],["TYPO3 SEO, AEO & GEO","/lab/typo3-seo-aeo-geo/"],["Search Console, Bing, Yandex & IndexNow","/lab/typo3-search-console-indexnow/"],["TYPO3 CRM integration","/lab/typo3-crm-integration/"],["TYPO3 performance & Core Web Vitals","/lab/typo3-performance-core-web-vitals/"],["TYPO3 security hardening","/lab/typo3-security-hardening-checklist/"],["TYPO3 forms spam & GDPR","/lab/typo3-forms-spam-protection-gdpr/"],["TYPO3 multilingual & hreflang","/lab/typo3-multilingual-hreflang-guide/"],["TYPO3 MCP server","/lab/typo3-mcp-server/"],["TYPO3 AI chatbot RAG","/lab/typo3-ai-chatbot-rag-citations/"],["TYPO3 llms.txt","/lab/typo3-llms-txt-guide/"],["TYPO3 Content Blocks","/lab/typo3-content-blocks-guide/"],["Headless TYPO3 Nuxt/Vue","/lab/headless-typo3-nuxt-vue/"],["PHP AI agents in production","/lab/php-ai-agents-in-production/"],["AS Freelancer Theme for TYPO3 v14","/lab/as-freelancer-theme-typo3/"],["TYPO3 extension testing automation","/lab/typo3-extension-testing-automation/"],["TYPO3 accessibility & BFSG","/lab/typo3-accessibility-bfsg-guide/"],["TYPO3 AI agent skills","/lab/typo3-ai-agent-skills/"],["TYPO3 AI extensions & plugins","/lab/typo3-ai-extensions-plugins/"],["Antigravity limit: free LLM alternatives","/lab/antigravity-limit-free-llm-alternatives/"],["DeepSeek Harness (dsh)","/lab/deepseek-harness-guide/"],["TinyASR vs Whisper","/lab/tinyasr-vs-whisper-guide/"],["SEO/AEO/GEO complete setup","/lab/seo-aeo-geo-complete-setup/"],["Search Console regex hack","/lab/google-search-console-regex-long-tail-hack/"],["Free LLM models in Antigravity","/lab/antigravity-free-llm-models/"]];
 const CLUSTER_DE: [string,string][] = [["TYPO3-Update & Migration","/de/typo3-update-migration/"],["TYPO3 Schema JSON-LD","/de/typo3-schema-json-ld/"],["TYPO3 SEO, AEO & GEO","/de/typo3-seo-aeo-geo/"],["Search Console, Bing, Yandex & IndexNow","/de/typo3-search-console-indexnow/"],["TYPO3-CRM-Schnittstelle","/de/typo3-crm-schnittstelle/"],["AS Freelancer Theme für TYPO3 v14","/de/as-freelancer-theme-typo3/"],["TYPO3-Extension-Tests automatisieren","/de/typo3-extension-tests-automatisieren/"],["TYPO3 Barrierefreiheit & BFSG","/de/typo3-barrierefreiheit-bfsg/"],["TYPO3-KI-Agent-Skills","/de/typo3-ki-agent-skills/"],["TYPO3-KI-Extensions & Plugins","/de/typo3-ki-extensions-plugins/"],["SEO/AEO/GEO Komplett-Setup","/de/seo-aeo-geo-komplett-setup/"],["Search-Console-Regex","/de/google-search-console-regex-long-tail/"]];
+// Curated related guides per page (same language, 4-6 links) instead of
+// linking the whole cluster from every footer.
+const RELATED: Record<string, string[]> = {
+ "/lab/typo3-schema-json-ld/": ["/lab/typo3-seo-aeo-geo/","/lab/typo3-llms-txt-guide/","/lab/seo-aeo-geo-complete-setup/","/lab/typo3-multilingual-hreflang-guide/","/lab/google-search-console-regex-long-tail-hack/"],
+ "/de/typo3-schema-json-ld/": ["/de/typo3-seo-aeo-geo/","/de/seo-aeo-geo-komplett-setup/","/de/typo3-search-console-indexnow/","/de/google-search-console-regex-long-tail/","/de/typo3-update-migration/"],
+ "/lab/typo3-seo-aeo-geo/": ["/lab/typo3-schema-json-ld/","/lab/typo3-llms-txt-guide/","/lab/seo-aeo-geo-complete-setup/","/lab/typo3-search-console-indexnow/","/lab/google-search-console-regex-long-tail-hack/","/lab/typo3-performance-core-web-vitals/"],
+ "/de/typo3-seo-aeo-geo/": ["/de/typo3-schema-json-ld/","/de/seo-aeo-geo-komplett-setup/","/de/typo3-search-console-indexnow/","/de/google-search-console-regex-long-tail/","/de/typo3-barrierefreiheit-bfsg/"],
+ "/lab/typo3-search-console-indexnow/": ["/lab/seo-aeo-geo-complete-setup/","/lab/google-search-console-regex-long-tail-hack/","/lab/typo3-seo-aeo-geo/","/lab/typo3-llms-txt-guide/","/lab/typo3-schema-json-ld/"],
+ "/de/typo3-search-console-indexnow/": ["/de/seo-aeo-geo-komplett-setup/","/de/google-search-console-regex-long-tail/","/de/typo3-seo-aeo-geo/","/de/typo3-schema-json-ld/","/de/typo3-update-migration/"],
+ "/lab/typo3-performance-core-web-vitals/": ["/lab/typo3-seo-aeo-geo/","/lab/headless-typo3-nuxt-vue/","/lab/typo3-security-hardening-checklist/","/lab/typo3-upgrade-migration/","/lab/typo3-accessibility-bfsg-guide/"],
+ "/lab/typo3-security-hardening-checklist/": ["/lab/typo3-upgrade-migration/","/lab/typo3-forms-spam-protection-gdpr/","/lab/typo3-performance-core-web-vitals/","/lab/typo3-extension-testing-automation/","/lab/typo3-crm-integration/"],
+ "/lab/typo3-forms-spam-protection-gdpr/": ["/lab/typo3-crm-integration/","/lab/typo3-security-hardening-checklist/","/lab/typo3-accessibility-bfsg-guide/","/lab/typo3-multilingual-hreflang-guide/","/lab/typo3-content-blocks-guide/"],
+ "/lab/typo3-multilingual-hreflang-guide/": ["/lab/typo3-seo-aeo-geo/","/lab/typo3-schema-json-ld/","/lab/typo3-content-blocks-guide/","/lab/typo3-accessibility-bfsg-guide/","/lab/headless-typo3-nuxt-vue/"],
+ "/lab/headless-typo3-nuxt-vue/": ["/lab/typo3-content-blocks-guide/","/lab/typo3-performance-core-web-vitals/","/lab/typo3-seo-aeo-geo/","/lab/typo3-multilingual-hreflang-guide/","/lab/as-freelancer-theme-typo3/"],
+ "/lab/typo3-llms-txt-guide/": ["/lab/typo3-seo-aeo-geo/","/lab/typo3-schema-json-ld/","/lab/seo-aeo-geo-complete-setup/","/lab/typo3-ai-chatbot-rag-citations/","/lab/typo3-search-console-indexnow/"],
+ "/lab/typo3-content-blocks-guide/": ["/lab/as-freelancer-theme-typo3/","/lab/headless-typo3-nuxt-vue/","/lab/typo3-multilingual-hreflang-guide/","/lab/typo3-extension-testing-automation/","/lab/typo3-accessibility-bfsg-guide/"],
+ "/lab/php-ai-agents-in-production/": ["/lab/typo3-ai-agent-skills/","/lab/typo3-mcp-server/","/lab/typo3-ai-chatbot-rag-citations/","/lab/deepseek-harness-guide/","/lab/typo3-ai-extensions-plugins/"],
+ "/lab/typo3-extension-testing-automation/": ["/lab/typo3-upgrade-migration/","/lab/typo3-ai-agent-skills/","/lab/typo3-security-hardening-checklist/","/lab/typo3-content-blocks-guide/","/lab/as-freelancer-theme-typo3/"],
+ "/de/typo3-extension-tests-automatisieren/": ["/de/typo3-update-migration/","/de/typo3-ki-agent-skills/","/de/as-freelancer-theme-typo3/","/de/typo3-barrierefreiheit-bfsg/","/de/typo3-crm-schnittstelle/"],
+ "/lab/typo3-accessibility-bfsg-guide/": ["/lab/typo3-forms-spam-protection-gdpr/","/lab/typo3-content-blocks-guide/","/lab/typo3-multilingual-hreflang-guide/","/lab/typo3-performance-core-web-vitals/","/lab/as-freelancer-theme-typo3/"],
+ "/de/typo3-barrierefreiheit-bfsg/": ["/de/as-freelancer-theme-typo3/","/de/typo3-seo-aeo-geo/","/de/typo3-extension-tests-automatisieren/","/de/typo3-update-migration/","/de/seo-aeo-geo-komplett-setup/"],
+ "/lab/typo3-ai-agent-skills/": ["/lab/typo3-mcp-server/","/lab/php-ai-agents-in-production/","/lab/deepseek-harness-guide/","/lab/typo3-ai-extensions-plugins/","/lab/antigravity-limit-free-llm-alternatives/"],
+ "/de/typo3-ki-agent-skills/": ["/de/typo3-ki-extensions-plugins/","/de/typo3-extension-tests-automatisieren/","/de/typo3-update-migration/","/de/typo3-crm-schnittstelle/","/de/as-freelancer-theme-typo3/"],
+ "/lab/antigravity-limit-free-llm-alternatives/": ["/lab/antigravity-free-llm-models/","/lab/deepseek-harness-guide/","/lab/typo3-ai-agent-skills/","/lab/php-ai-agents-in-production/","/lab/tinyasr-vs-whisper-guide/"],
+ "/lab/typo3-ai-extensions-plugins/": ["/lab/typo3-mcp-server/","/lab/typo3-ai-chatbot-rag-citations/","/lab/typo3-ai-agent-skills/","/lab/php-ai-agents-in-production/","/lab/typo3-multilingual-hreflang-guide/"],
+ "/de/typo3-ki-extensions-plugins/": ["/de/typo3-ki-agent-skills/","/de/typo3-crm-schnittstelle/","/de/typo3-update-migration/","/de/as-freelancer-theme-typo3/","/de/seo-aeo-geo-komplett-setup/"],
+ "/lab/deepseek-harness-guide/": ["/lab/typo3-ai-agent-skills/","/lab/antigravity-limit-free-llm-alternatives/","/lab/php-ai-agents-in-production/","/lab/typo3-mcp-server/","/lab/tinyasr-vs-whisper-guide/"],
+ "/lab/tinyasr-vs-whisper-guide/": ["/lab/php-ai-agents-in-production/","/lab/typo3-ai-extensions-plugins/","/lab/deepseek-harness-guide/","/lab/antigravity-limit-free-llm-alternatives/","/lab/typo3-ai-chatbot-rag-citations/"],
+ "/lab/seo-aeo-geo-complete-setup/": ["/lab/typo3-search-console-indexnow/","/lab/google-search-console-regex-long-tail-hack/","/lab/typo3-seo-aeo-geo/","/lab/typo3-llms-txt-guide/","/lab/typo3-schema-json-ld/"],
+ "/de/seo-aeo-geo-komplett-setup/": ["/de/typo3-search-console-indexnow/","/de/google-search-console-regex-long-tail/","/de/typo3-seo-aeo-geo/","/de/typo3-schema-json-ld/","/de/typo3-barrierefreiheit-bfsg/"],
+ "/lab/google-search-console-regex-long-tail-hack/": ["/lab/seo-aeo-geo-complete-setup/","/lab/typo3-search-console-indexnow/","/lab/typo3-seo-aeo-geo/","/lab/typo3-crm-integration/","/lab/typo3-schema-json-ld/"],
+ "/de/google-search-console-regex-long-tail/": ["/de/seo-aeo-geo-komplett-setup/","/de/typo3-search-console-indexnow/","/de/typo3-seo-aeo-geo/","/de/typo3-crm-schnittstelle/","/de/typo3-schema-json-ld/"],
+ "/lab/as-freelancer-theme-typo3/": ["/lab/typo3-content-blocks-guide/","/lab/typo3-accessibility-bfsg-guide/","/lab/typo3-seo-aeo-geo/","/lab/typo3-extension-testing-automation/","/lab/headless-typo3-nuxt-vue/"],
+ "/de/as-freelancer-theme-typo3/": ["/de/typo3-barrierefreiheit-bfsg/","/de/typo3-seo-aeo-geo/","/de/typo3-extension-tests-automatisieren/","/de/typo3-update-migration/","/de/seo-aeo-geo-komplett-setup/"],
+};
 function CodeBlock({ title, code }: { title: string; code: string }) {
   const [copied, setCopied] = useState(false);
   return (
@@ -58,7 +93,10 @@ function FaqList({ faqs }: { faqs: [string,string][] }) {
 }
 function GuidePage({ g }: { g: Guide }) {
   const toc: [string,string][] = [["ai-prompt", g.de ? "Schnellweg: KI-Prompt" : "Fast way: AI prompt"], ...g.sections.map((s): [string,string] => [s.id, s.title]), ["faq","FAQ"]];
-  const cluster = (g.de ? CLUSTER_DE : CLUSTER_EN).filter(([,u]) => !g.url.endsWith(u));
+  const clusterAll = g.de ? CLUSTER_DE : CLUSTER_EN;
+  const selfPath = new URL(g.url).pathname;
+  const relatedPaths = RELATED[selfPath] ?? clusterAll.map(([,u]) => u).filter((u) => u !== selfPath).slice(0, 5);
+  const cluster = relatedPaths.map((u) => clusterAll.find(([,cu]) => cu === u)).filter((x): x is [string,string] => Boolean(x));
   return (<><Navigation /><main id="main" className="guide-page">
     <header className="guide-hero">
       <div className="guide-hero-badge"><span>{g.badge}</span><span>TYPO3 SERIES · EN + DEUTSCH</span></div>
@@ -104,7 +142,7 @@ function GuidePage({ g }: { g: Guide }) {
       <div className="guide-cta-box">
         <BitsText as="h2">{g.ctaTitle}</BitsText>
         <p className="guide-body">{g.cta}</p>
-        <p className="guide-body">{g.de ? "Mehr aus der TYPO3-Serie: " : "More from the TYPO3 series: "}{cluster.map(([label,u],i) => (<span key={u}>{i>0 ? " · " : ""}<a className="text-link" href={u}>{label}</a></span>))}</p>
+        <p className="guide-body">{g.de ? "Passende Anleitungen: " : "Related guides: "}{cluster.map(([label,u],i) => (<span key={u}>{i>0 ? " · " : ""}<a className="text-link" href={u}>{label}</a></span>))}</p>
         <div className="guide-cta-actions">
           <BitsControl as="a" className="button primary" href={g.de ? "/de/typo3-entwickler/" : "/hire-typo3-developer/"}>{g.de ? "TYPO3-Entwickler beauftragen" : "Hire a TYPO3 Developer"} <Arrow /></BitsControl>
           <BitsControl as="a" className="text-link" href="/lab/">{g.de ? "Alle Lab-Anleitungen" : "All lab guides"} <Arrow /></BitsControl>
@@ -131,7 +169,7 @@ export const SCHEMA_FAQS_DE: [string,string][] = [
 ];
 const schemaEn: Guide = {
  badge: "LAB FIELDGUIDE · TYPO3 SCHEMA", title: "TYPO3 schema JSON-LD, done properly.",
- lead: "Structured data tells search engines and AI answer systems what your TYPO3 pages actually are — an organisation, an article, a FAQ, a product. This guide adds schema.org JSON-LD to TYPO3 with the existing EXT:schema extension (brotkrueml/schema), covers the types that matter first, and shows how to test everything before it ships.",
+ lead: "Structured data tells search engines and AI answer systems what your TYPO3 pages are — an organisation, an article, a FAQ, a product. This guide adds schema.org JSON-LD to TYPO3 with the existing EXT:schema extension (brotkrueml/schema), covers the types that matter first, and shows how to test everything before it ships.",
  meta: "TYPO3 · schema.org · JSON-LD · EXT:schema", url: "https://ayush404.in/lab/typo3-schema-json-ld/", shareTitle: "TYPO3 Schema JSON-LD Guide with EXT:schema",
  prompt: promptFor("https://ayush404.in/lab/typo3-schema-json-ld/", "Then add schema.org JSON-LD structured data to my TYPO3 website following the guide.", ""),
  sections: [
@@ -167,7 +205,7 @@ const schemaEn: Guide = {
 };
 const schemaDe: Guide = {
  de:true, badge:"LAB-ANLEITUNG · TYPO3 SCHEMA", title:"TYPO3 Schema JSON-LD, sauber umgesetzt.",
- lead:"Strukturierte Daten sagen Suchmaschinen und KI-Antwortsystemen, was Ihre TYPO3-Seiten wirklich sind — eine Organisation, ein Artikel, eine FAQ, ein Produkt. Diese Anleitung fügt schema.org JSON-LD mit der vorhandenen EXT:schema (brotkrueml/schema) hinzu, behandelt die wichtigsten Typen zuerst und zeigt, wie Sie alles vor dem Go-live testen.",
+ lead:"Strukturierte Daten sagen Suchmaschinen und KI-Antwortsystemen, was Ihre TYPO3-Seiten sind — eine Organisation, ein Artikel, eine FAQ, ein Produkt. Diese Anleitung fügt schema.org JSON-LD mit der vorhandenen EXT:schema (brotkrueml/schema) hinzu, behandelt die wichtigsten Typen zuerst und zeigt, wie Sie alles vor dem Go-live testen.",
  meta:"TYPO3 · schema.org · JSON-LD · EXT:schema", url:"https://ayush404.in/de/typo3-schema-json-ld/", shareTitle:"TYPO3 Schema JSON-LD Anleitung mit EXT:schema",
  prompt: promptFor("https://ayush404.in/de/typo3-schema-json-ld/", "", "Füge dann schema.org JSON-LD strukturierte Daten zu meiner TYPO3-Website hinzu, nach dieser Anleitung.", true),
  sections: [
@@ -780,7 +818,7 @@ export const LLMS_FAQS_EN: [string,string][] = [
 const llmsEn: Guide = {
  badge:"TYPO3 LLMS.TXT · AI SEARCH VISIBILITY", updated:"31 Dec 2026",
  title:"TYPO3 llms.txt Guide: Add It Correctly, and What It Really Does",
- lead:"llms.txt is back in every SEO conversation, so here is the honest TYPO3 version: what the file is, three clean ways to add it, how to curate and validate it — and what Google and AI crawlers actually do with it, which is less than the hype suggests and still worth ten minutes.",
+ lead:"llms.txt keeps coming up in SEO conversations. For TYPO3: what the file is, three clean ways to add it, how to curate and validate it, and what Google and AI crawlers actually do with it — less than the hype suggests, still worth ten minutes.",
  meta:"Format · Static route · Validation · Honest evidence",
  url:"https://ayush404.in/lab/typo3-llms-txt-guide/",
  shareTitle:"TYPO3 llms.txt Guide — Ayush Singh",
@@ -839,7 +877,7 @@ export const CONTENTBLOCKS_FAQS_EN: [string,string][] = [
 const contentBlocksEn: Guide = {
  badge:"TYPO3 CONTENT BLOCKS · EDITOR-FRIENDLY ELEMENTS", updated:"31 Dec 2026",
  title:"TYPO3 Content Blocks Guide: Editor-Friendly Elements Without Extension Bloat",
- lead:"Every custom content element used to mean TCA, SQL, wizard registration and preview code scattered across an extension. Content Blocks collapses that into one config.yaml and a Fluid template per element — here is how to build an element library editors actually enjoy, and where its limits are.",
+ lead:"Every custom content element used to mean TCA, SQL, wizard registration and preview code scattered across an extension. Content Blocks collapses that into one config.yaml and a Fluid template per element — here is how to build an element library, and where its limits are.",
  meta:"config.yaml · Field reuse · Fluid · Backend preview",
  url:"https://ayush404.in/lab/typo3-content-blocks-guide/",
  shareTitle:"TYPO3 Content Blocks Guide — Ayush Singh",
@@ -1472,7 +1510,7 @@ export const ALT_FAQS_EN: [string,string][] = [
 const altEn: Guide = {
  badge:"AI CODING · FREE APIs", updated:"1 Jan 2027",
  title:"Antigravity Limit Over? Free LLM API Alternatives",
- lead:"Antigravity quota finished mid-project is now a normal Tuesday. The good news: several genuinely free LLM APIs can keep you coding — Gemini from AI Studio, OpenRouter :free models, Groq — and they plug into Antigravity via agy-byom or into OpenCode, Cline, Roo Code and Continue directly. The bad news: free tiers shrank through 2026, GitHub Models retired completely, and Cerebras is trial-only. Here is the honest January 2027 table, with limits, setup commands and which tool each API fits.",
+ lead:"Antigravity quota finished mid-project is now a normal Tuesday. Several genuinely free LLM APIs can keep you coding — Gemini from AI Studio, OpenRouter :free models, Groq — and they plug into Antigravity via agy-byom or into OpenCode, Cline, Roo Code and Continue directly. The bad news: free tiers shrank through 2026, GitHub Models retired completely, and Cerebras is trial-only. Here is the honest January 2027 table, with limits, setup commands and which tool each API fits.",
  meta:"Gemini · OpenRouter · Groq · honest limits",
  url:"https://ayush404.in/lab/antigravity-limit-free-llm-alternatives/",
  shareTitle:"Antigravity Limit Over? Free LLM API Alternatives — Ayush Singh",
@@ -1640,7 +1678,7 @@ export const DSH_FAQS_EN: [string,string][] = [
 const dshEn: Guide = {
  badge:"AI AGENTS · DEEPSEEK HARNESS", updated:"1 Jan 2027",
  title:"DeepSeek Harness (dsh): Setup, Cost & TYPO3 Use",
- lead:"DeepSeek Harness — command dsh — is DeepSeek AI's official open-source agent harness: not just another coding chat, but a plugin-first runtime where the model adapter, tools, skills, sessions, sandbox and even the agent loop are replaceable Cordis plugins. It is MIT licensed, runs a local Web UI with one npx command, imports MCP servers, and pairs with DeepSeek's cheap Flash and V4-Pro APIs. It is also an explicit developer preview. Here is what it actually is in January 2027, how to set it up safely, what it costs, and how a TYPO3 developer can use it without handing it production.",
+ lead:"DeepSeek Harness — command dsh — is DeepSeek AI's official open-source agent harness: a plugin-first runtime where the model adapter, tools, skills, sessions, sandbox and even the agent loop are replaceable Cordis plugins. It is MIT licensed, runs a local Web UI with one npx command, imports MCP servers, and pairs with DeepSeek's cheap Flash and V4-Pro APIs. It is also an explicit developer preview. Here is what it actually is in January 2027, how to set it up safely, what it costs, and how a TYPO3 developer can use it without handing it production.",
  meta:"dsh · Everything is a plugin · MCP · TYPO3",
  url:"https://ayush404.in/lab/deepseek-harness-guide/",
  shareTitle:"DeepSeek Harness (dsh) Guide — Ayush Singh",
@@ -1863,7 +1901,7 @@ const regexEn: Guide = {
     callout:"Want even longer questions? Change {7,} to {9,} for ten-plus words. On a small site that list may be empty, which is also information — go back to eight." },
   { id:"read", tag:"03 / READING THE LIST", title:"Sort by impressions. Then look at which page Google chose.",
     body:["Sort the filtered table by impressions, descending. For each query that looks like a real question, click it and open the Pages tab: that shows which of your pages Google has been showing. This page choice matters more than the query itself. It tells you where Google thinks the answer belongs.",
-    "On my site the pattern repeated three ways. Sometimes the right page was showing and simply lacked the answer — easy fix, add a section. Sometimes a neighbouring page was showing because the real answer page did not exist yet — that is a new guide waiting to be written, with demand already proven. And sometimes the query was a fluke match, unrelated to anything I do. Those I ignore. Chasing every impression is how a focused site turns into a junk drawer."],
+    "On my site the pattern repeated three ways. Sometimes the right page was showing and lacked the answer. Adding a section fixed that. Sometimes a neighbouring page was showing because the real answer page did not exist yet — that is a new guide waiting to be written, with demand already proven. And sometimes the query was a fluke match, unrelated to anything I do. Those I ignore. Chasing every impression is how a focused site turns into a junk drawer."],
     steps:[["Impressions, weak position","Google shows you, far down. The answer is missing or buried."],["Impressions, decent position, no clicks","Your title or snippet does not promise the answer. Fix the title, add the answer up top."],["Clicks already","People found you and came. Make the answer better and more complete."],["Unrelated fluke","Ignore it. Not every impression deserves a page."]] },
   { id:"answer", tag:"04 / ADDING THE ANSWER", title:"Write the answer a person would give, not a keyword paragraph.",
     body:["Here is where people ruin it. They take the query, stuff it into a heading, and write three vague sentences under it. That is exactly the low-value, search-first content Google's spam policies describe, and readers can smell it. Instead: answer the question in the first two sentences, plainly. Then add what only you can add — how you did it, what broke, what you would do differently, the exact setting or command. On my email guide that meant a proper routing-versus-hosting explanation and the alternative people kept asking about, written from the setup I actually run.",

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Navigation, Footer, Arrow } from "../components/platform-layout";
 import { BitsText, BitsControl } from "../components/reactbits/experience";
+import { AuthorBox } from "../components/guide-extras";
 import { Copy, Check, Link2, Share2, Sparkles, Layers, Zap, ShieldCheck } from "lucide-react";
 
 function CodeBlock({ title, code }: { title: string; code: string }) {
@@ -129,7 +130,7 @@ export function Typo3UpgradeGuideEn() {
     <header className="guide-hero">
       <div className="guide-hero-badge"><span>LAB FIELDGUIDE · TYPO3 v11–v14</span><span>UPGRADE · MIGRATION · COMPOSER</span></div>
       <BitsText as="h1" className="guide-title">TYPO3 upgrade, <em>without the drama.</em></BitsText>
-      <p className="guide-lead">A <strong>TYPO3 upgrade</strong> from v11 or v12 to <strong>v13 or v14 LTS</strong> is a migration project, not a button click — but it becomes predictable when you audit first, update PHP before TYPO3, and rehearse everything on staging. This guide shows the order that works: version and PHP requirements, extension audit, Composer update, upgrade wizards, database compare, testing and a calm go-live checklist.</p>
+      <p className="guide-lead">A <strong>TYPO3 upgrade</strong> from v11 or v12 to <strong>v13 or v14 LTS</strong> is a migration project. It becomes predictable when you audit first, update PHP before TYPO3, and rehearse everything on staging. This guide shows the order that works: version and PHP requirements, extension audit, Composer update, upgrade wizards, database compare, testing and a calm go-live checklist.</p>
       <div className="guide-meta-strip"><span>Engineering fieldguide by Ayush Singh</span><span>·</span><span>TYPO3 · PHP · Composer · Upgrade Wizards</span><span>·</span><span>Updated 30 Dec 2026</span></div>
       <ShareBar url="https://ayush404.in/lab/typo3-upgrade-migration/" title="TYPO3 Upgrade Guide: v11/v12 to v13/v14" />
     </header>
@@ -213,6 +214,7 @@ export function Typo3UpgradeGuideEn() {
       <FaqList faqs={UPGRADE_FAQS_EN} />
       <ShareBar url="https://ayush404.in/lab/typo3-upgrade-migration/" title="TYPO3 Upgrade Guide: v11/v12 to v13/v14" />
       <p className="guide-body" style={{fontSize:"0.9em",opacity:0.85}}>Did this guide help? <a className="text-link" href="https://buymeacoffee.com/ayush404" target="_blank" rel="noopener noreferrer">☕ Buy Ayush a coffee</a></p>
+          <AuthorBox />
           <div className="guide-cta-box">
         <BitsText as="h2">Planning a TYPO3 upgrade?</BitsText>
         <p className="guide-body">I work on TYPO3 v11–v14 upgrades and migrations for European teams — currently as a PHP &amp; TYPO3 Developer at NET2TYPO Web Services; personal project enquiries are welcome, considered case by case and separate from my employer. See the <a className="text-link" href="/work/migration-assistant/">TYPO3 migration assistant case study</a>, read the <a className="text-link" href="/de/typo3-update-migration/">German version of this guide</a>, browse the <a className="text-link" href="/lab/">lab guides</a>, or <a className="text-link" href="/hire-typo3-developer/">hire a TYPO3 developer</a> for your project.</p>
@@ -232,7 +234,7 @@ export function Typo3UpgradeGuideDe() {
     <header className="guide-hero">
       <div className="guide-hero-badge"><span>LAB-ANLEITUNG · TYPO3 v11–v14</span><span>UPDATE · MIGRATION · COMPOSER</span></div>
       <BitsText as="h1" className="guide-title">TYPO3-Update, <em>ohne Drama.</em></BitsText>
-      <p className="guide-lead">Ein <strong>TYPO3-Update</strong> von v11 oder v12 auf <strong>v13 oder v14 LTS</strong> ist ein Migrationsprojekt, kein Klick — aber es wird planbar, wenn Sie zuerst prüfen, PHP vor TYPO3 aktualisieren und alles auf einer Staging-Umgebung proben. Diese Anleitung zeigt die Reihenfolge, die funktioniert: Versions- und PHP-Anforderungen, Extension-Audit, Composer-Update, Upgrade-Wizards, Datenbankvergleich, Tests und eine ruhige Go-live-Checkliste.</p>
+      <p className="guide-lead">Ein <strong>TYPO3-Update</strong> von v11 oder v12 auf <strong>v13 oder v14 LTS</strong> ist ein Migrationsprojekt. Es wird planbar, wenn Sie zuerst prüfen, PHP vor TYPO3 aktualisieren und alles auf einer Staging-Umgebung proben. Diese Anleitung zeigt die Reihenfolge, die funktioniert: Versions- und PHP-Anforderungen, Extension-Audit, Composer-Update, Upgrade-Wizards, Datenbankvergleich, Tests und eine ruhige Go-live-Checkliste.</p>
       <div className="guide-meta-strip"><span>Anleitung von Ayush Singh</span><span>·</span><span>TYPO3 · PHP · Composer · Upgrade-Wizards</span><span>·</span><span>Aktualisiert 30. Dez. 2026</span></div>
       <ShareBar de url="https://ayush404.in/de/typo3-update-migration/" title="TYPO3 Update: Migration von v11/v12 auf v14" />
     </header>
@@ -316,6 +318,7 @@ export function Typo3UpgradeGuideDe() {
       <FaqList faqs={UPGRADE_FAQS_DE} />
       <ShareBar de url="https://ayush404.in/de/typo3-update-migration/" title="TYPO3 Update: Migration von v11/v12 auf v14" />
       <p className="guide-body" style={{fontSize:"0.9em",opacity:0.85}}>Hat diese Anleitung geholfen? <a className="text-link" href="https://buymeacoffee.com/ayush404" target="_blank" rel="noopener noreferrer">☕ Ayush einen Kaffee spendieren</a></p>
+      <AuthorBox de />
       <div className="guide-cta-box">
         <BitsText as="h2">TYPO3-Update geplant?</BitsText>
         <p className="guide-body">Ich arbeite an TYPO3-Upgrades und -Migrationen von v11 bis v14 für europäische Teams — aktuell als PHP- &amp; TYPO3-Entwickler bei NET2TYPO Web Services; persönliche Projektanfragen sind willkommen, werden einzeln geprüft und sind von meinem Arbeitgeber getrennt. Sehen Sie sich die <a className="text-link" href="/work/migration-assistant/">Fallstudie zum TYPO3-Migrationsassistenten</a> an, lesen Sie die <a className="text-link" href="/lab/typo3-upgrade-migration/">englische Version dieser Anleitung</a> oder <a className="text-link" href="/de/typo3-entwickler/">beauftragen Sie einen TYPO3-Entwickler</a> für Ihr Projekt.</p>

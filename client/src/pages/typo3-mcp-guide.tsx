@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Navigation, Footer, Arrow } from "../components/platform-layout";
 import { BitsText, BitsControl } from "../components/reactbits/experience";
+import { AuthorBox } from "../components/guide-extras";
 import { Copy, Check, Link2, Share2, ShieldCheck } from "lucide-react";
 
 export const MCP_FAQS_EN: [string, string][] = [
@@ -215,6 +216,7 @@ export default function Typo3McpGuide() {
           <BitsText as="h3">{q}</BitsText><p>{a}</p></div></div>))}</div>
       <ShareBar />
       <p className="guide-body" style={{fontSize:"0.9em",opacity:0.85}}>Did this guide help? <a className="text-link" href="https://buymeacoffee.com/ayush404" target="_blank" rel="noopener noreferrer">☕ Buy Ayush a coffee</a></p>
+          <AuthorBox />
           <div className="guide-cta-box">
         <BitsText as="h2">Planning AI agents for your TYPO3 site?</BitsText>
         <p className="guide-body">I build TYPO3 extensions and AI integrations for European teams — currently as a PHP &amp; TYPO3 Developer at NET2TYPO Web Services; personal project enquiries are welcome, considered case by case and separate from my employer.</p>

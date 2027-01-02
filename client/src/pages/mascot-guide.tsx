@@ -7,6 +7,7 @@ import {
   Tags,
 } from "../components/platform-layout";
 import { BitsText, BitsControl } from "../components/reactbits/experience";
+import { AuthorBox, GuideShareBar, GuideToc } from "../components/guide-extras";
 import AnimatedMascot, { MascotMood } from "../components/animated-mascot";
 import {
   Copy,
@@ -171,10 +172,12 @@ export default function MascotGuide() {
             <span>·</span>
             <span>Theme-Matched: AMOLED &amp; Warm Paper</span>
           </div>
+          <GuideShareBar url="https://ayush404.in/lab/mascot/" title="Make Your Own Animated Mascot: Free SVG Guide" />
         </header>
+        <GuideToc items={[["preview","Interactive preview"],["what-you-make","What you will make"],["template","The mascot template"],["build-studio","Build it in the studio"],["step-4","Code integration"],["reactions","Interactive reactions"],["cloudflare-ai","Free Cloudflare AI"],["specs-credits","Specifications & credits"]]} />
 
         {/* Interactive Mood Sandbox */}
-        <section className="section guide-sandbox-section">
+        <section className="section guide-sandbox-section" id="preview">
           <SectionHeading
             title="Interactive Character Preview"
             text="Test the live procedural SVG mascot below. Switch between ready moods to inspect the eye physics, breathing rhythm, and reaction dynamics."
@@ -211,7 +214,7 @@ export default function MascotGuide() {
         </section>
 
         {/* 01: What you'll make */}
-        <section className="section guide-section">
+        <section className="section guide-section" id="what-you-make">
           <div className="guide-step-tag">01 / WHAT YOU’LL MAKE</div>
           <BitsText as="h2">A little character that lives on your website.</BitsText>
           <p className="guide-body">
@@ -253,7 +256,7 @@ export default function MascotGuide() {
         </section>
 
         {/* 02: Mascot Template Prompt */}
-        <section className="section guide-section">
+        <section className="section guide-section" id="template">
           <div className="guide-step-tag">02 / THE MASCOT TEMPLATE</div>
           <BitsText as="h2">Plan it first. Two minutes.</BitsText>
           <p className="guide-body">
@@ -274,7 +277,7 @@ export default function MascotGuide() {
         </section>
 
         {/* 03: Build it in the Studio */}
-        <section className="section guide-section">
+        <section className="section guide-section" id="build-studio">
           <div className="guide-step-tag">03 / BUILD IT IN THE STUDIO</div>
           <BitsText as="h2">Build it in Avatar Lab.</BitsText>
           <p className="guide-body">
@@ -360,7 +363,7 @@ export default function MascotGuide() {
         </section>
 
         {/* 05: Make it react to visitors */}
-        <section className="section guide-section">
+        <section className="section guide-section" id="reactions">
           <div className="guide-step-tag">05 / INTERACTIVE REACTIONS</div>
           <BitsText as="h2">Make it react to visitors.</BitsText>
           <p className="guide-body">
@@ -436,7 +439,7 @@ export default function MascotGuide() {
         </section>
 
         {/* 06: Free Cloudflare AI Companion Integration */}
-        <section className="section guide-section">
+        <section className="section guide-section" id="cloudflare-ai">
           <div className="guide-step-tag">06 / FREE CLOUDFLARE AI INTEGRATION</div>
           <BitsText as="h2">Turn your mascot into a grounded AI companion.</BitsText>
           <p className="guide-body">
@@ -498,7 +501,7 @@ export default function MascotGuide() {
         </section>
 
         {/* 07: Good to know & Credits */}
-        <section className="section guide-section">
+        <section className="section guide-section" id="specs-credits">
           <div className="guide-step-tag">07 / SPECIFICATIONS &amp; CREDITS</div>
           <BitsText as="h2">Engineering details.</BitsText>
 
@@ -537,6 +540,8 @@ export default function MascotGuide() {
           </div>
 
           <p className="guide-body" style={{fontSize:"0.9em",opacity:0.85}}>Did this guide help? <a className="text-link" href="https://buymeacoffee.com/ayush404" target="_blank" rel="noopener noreferrer">☕ Buy Ayush a coffee</a></p>
+          <GuideShareBar url="https://ayush404.in/lab/mascot/" title="Make Your Own Animated Mascot: Free SVG Guide" />
+          <AuthorBox />
           <div className="guide-cta-box">
             <BitsText as="h3">Experience it right on this site</BitsText>
             <p>

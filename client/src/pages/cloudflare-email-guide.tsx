@@ -6,6 +6,7 @@ import {
   SectionHeading,
 } from "../components/platform-layout";
 import { BitsText, BitsControl } from "../components/reactbits/experience";
+import { AuthorBox, GuideShareBar, GuideToc } from "../components/guide-extras";
 import {
   Copy,
   Check,
@@ -98,7 +99,7 @@ export default function CloudflareEmailGuide() {
           </BitsText>
           <p className="guide-lead">
             Stop paying $6–$10/month for Google Workspace or Microsoft 365 just for a professional address.
-            Receive incoming emails at <code>hello@yourdomain.com</code> in your personal Gmail and send two-way replies with 100% deliverability for $0/year.
+            Receive incoming emails at <code>hello@yourdomain.com</code> in your personal Gmail and send two-way replies from that address for $0/year.
           </p>
           <div className="guide-meta-strip">
             <span>Engineering fieldguide by Ayush Singh</span>
@@ -107,14 +108,16 @@ export default function CloudflareEmailGuide() {
             <span>·</span>
             <span>Theme-Matched: AMOLED &amp; Warm Paper</span>
           </div>
+          <GuideShareBar url="https://ayush404.in/lab/custom-domain-email/" title="Free Custom Domain Email with Cloudflare and Gmail" />
         </header>
+        <GuideToc items={[["architecture","Why pay per mailbox?"],["setup-tracker","Setup tracker"],["incoming-routing","Incoming routing"],["outgoing-sending","Outgoing sending"],["deliverability","Deliverability & security"],["faq","Troubleshooting & FAQs"]]} />
 
         {/* Value & Architecture Comparison */}
-        <section className="section guide-section">
+        <section className="section guide-section" id="architecture">
           <div className="guide-step-tag">01 / ARCHITECTURE &amp; COST BENEFIT</div>
           <BitsText as="h2">Why pay $72/year per mailbox?</BitsText>
           <p className="guide-body">
-            Paid email suites charge per user per month. Cloudflare provides enterprise edge mail routing for free, handling spam filtering and TLS termination before forwarding to your trusted Gmail account.
+            Paid email suites charge per user per month. Cloudflare provides mail routing for free, handling spam filtering and TLS termination before forwarding to your trusted Gmail account.
           </p>
 
           <div className="guide-paths-grid">
@@ -145,7 +148,7 @@ export default function CloudflareEmailGuide() {
         </section>
 
         {/* Interactive Progress Checklist */}
-        <section className="section guide-section">
+        <section className="section guide-section" id="setup-tracker">
           <div className="guide-step-tag">02 / INTERACTIVE SETUP TRACKER</div>
           <BitsText as="h2">Step-by-step checklist.</BitsText>
           <p className="guide-body">
@@ -198,7 +201,7 @@ export default function CloudflareEmailGuide() {
         </section>
 
         {/* Step 1: Cloudflare Email Routing Activation */}
-        <section className="section guide-section">
+        <section className="section guide-section" id="incoming-routing">
           <div className="guide-step-tag">03 / INCOMING ROUTING CONFIGURATION</div>
           <BitsText as="h2">1. Enable Cloudflare Email Routing.</BitsText>
           <p className="guide-body">
@@ -287,7 +290,7 @@ export default function CloudflareEmailGuide() {
         </section>
 
         {/* Step 2: Send Mail As Configuration */}
-        <section className="section guide-section">
+        <section className="section guide-section" id="outgoing-sending">
           <div className="guide-step-tag">04 / OUTGOING TWO-WAY SENDING</div>
           <BitsText as="h2">2. Send from hello@yourdomain.com inside Gmail.</BitsText>
           <p className="guide-body">
@@ -349,7 +352,7 @@ export default function CloudflareEmailGuide() {
         </section>
 
         {/* Step 3: Anti-Spam, SPF, DKIM, & DMARC */}
-        <section className="section guide-section">
+        <section className="section guide-section" id="deliverability">
           <div className="guide-step-tag">05 / DELIVERABILITY &amp; SECURITY</div>
           <BitsText as="h2">3. Hardening SPF &amp; DMARC for 10/10 Inboxing.</BitsText>
           <p className="guide-body">
@@ -363,7 +366,7 @@ export default function CloudflareEmailGuide() {
                   <th scope="col">Record</th>
                   <th scope="col">Name</th>
                   <th scope="col">Value</th>
-                  <th scope="col">Why it's essential</th>
+                  <th scope="col">Why it matters</th>
                 </tr>
               </thead>
               <tbody>
@@ -395,7 +398,7 @@ export default function CloudflareEmailGuide() {
         </section>
 
         {/* Frequently Asked Questions */}
-        <section className="section guide-section">
+        <section className="section guide-section" id="faq">
           <div className="guide-step-tag">06 / TROUBLESHOOTING &amp; FAQS</div>
           <BitsText as="h2">Common questions.</BitsText>
 
@@ -452,13 +455,15 @@ export default function CloudflareEmailGuide() {
             <div className="spec-item">
               <BitsText as="h3">How do I test my deliverability?</BitsText>
               <p>
-                Send a test email from your Gmail (selecting your custom domain address) to <a href="https://www.mail-tester.com" target="_blank" rel="noopener noreferrer" className="text-link">mail-tester.com <ExternalLink size={14} /></a>. With the combined SPF and DMARC records above, you will score a perfect 10/10.
+                Send a test email from your Gmail (selecting your custom domain address) to <a href="https://www.mail-tester.com" target="_blank" rel="noopener noreferrer" className="text-link">mail-tester.com <ExternalLink size={14} /></a>. With the combined SPF and DMARC records above, you should score 10/10.
               </p>
             </div>
           </div>
 
           {/* CTA Box */}
           <p className="guide-body" style={{fontSize:"0.9em",opacity:0.85}}>Did this guide help? <a className="text-link" href="https://buymeacoffee.com/ayush404" target="_blank" rel="noopener noreferrer">☕ Buy Ayush a coffee</a></p>
+          <GuideShareBar url="https://ayush404.in/lab/custom-domain-email/" title="Free Custom Domain Email with Cloudflare and Gmail" />
+          <AuthorBox />
           <div className="guide-cta-box" style={{ marginTop: "64px" }}>
             <BitsText as="h3">Explore more platform engineering guides</BitsText>
             <p>

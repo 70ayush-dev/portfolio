@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Navigation, Footer, Arrow } from "../components/platform-layout";
 import { BitsText, BitsControl } from "../components/reactbits/experience";
+import { AuthorBox } from "../components/guide-extras";
 import { Copy, Check, Link2, Share2, Sparkles, Layers, Zap, ShieldCheck } from "lucide-react";
 
 export const RAG_FAQS_EN: [string, string][] = [
@@ -258,7 +259,7 @@ export function Typo3RagGuideEn() {
       <CodeBlock title="Classes/Domain/ContentChunk.php" code={CODE.chunk} />
       <p className="guide-body"><strong>The grounded prompt</strong> gives the model numbered sources and three non-negotiable rules: cite every claim, copy numbers verbatim, and say so when the answer is not in the sources.</p>
       <CodeBlock title="Classes/Service/GroundedPromptBuilder.php" code={CODE.prompt} />
-      <p className="guide-body"><strong>The validator</strong> is the part most demos skip. It checks in plain PHP that every citation points at a passage that was really retrieved and that every number in the answer exists verbatim in the retrieved text. Failures fall back to the honest “could not find” response with the closest source.</p>
+      <p className="guide-body"><strong>The validator</strong> is the part most demos skip. It checks in plain PHP that every citation points at a passage that was retrieved and that every number in the answer exists verbatim in the retrieved text. Failures fall back to the honest “could not find” response with the closest source.</p>
       <CodeBlock title="Classes/Service/CitationValidator.php" code={CODE.validator} />
     </section>
 
@@ -298,6 +299,7 @@ export function Typo3RagGuideEn() {
       <FaqList faqs={RAG_FAQS_EN} />
       <ShareBar url={url} title={title} />
       <p className="guide-body" style={{fontSize:"0.9em",opacity:0.85}}>Did this guide help? <a className="text-link" href="https://buymeacoffee.com/ayush404" target="_blank" rel="noopener noreferrer">☕ Buy Ayush a coffee</a></p>
+          <AuthorBox />
           <div className="guide-cta-box">
         <BitsText as="h2">Want a chatbot that answers from your TYPO3 content?</BitsText>
         <p className="guide-body">I build TYPO3 extensions and AI/RAG integrations with citations and evaluation built in. See the <a className="text-link" href="/work/typo3-ai-chatbot/">TYPO3 AI chatbot case study</a>, browse <a className="text-link" href="/lab/">more lab guides</a>, or <a className="text-link" href="/hire-typo3-developer/">hire a TYPO3 developer</a> for your project. I currently work as a PHP &amp; TYPO3 Developer at NET2TYPO Web Services; personal project enquiries are welcome by email, considered case by case and separate from my employer.</p>
