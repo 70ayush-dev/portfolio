@@ -41,6 +41,8 @@ import {
   setupFaqsDe,
   regexFaqs,
   regexFaqsDe,
+  freelancerFaqs,
+  freelancerFaqsDe,
 } from "../.prerender/entry-server.js";
 const template = await readFile("dist/index.html", "utf8");
 const escape = (text) =>
@@ -97,6 +99,8 @@ const routes = [
   "/de/seo-aeo-geo-komplett-setup/",
   "/lab/google-search-console-regex-long-tail-hack/",
   "/de/google-search-console-regex-long-tail/",
+  "/lab/as-freelancer-theme-typo3/",
+  "/de/as-freelancer-theme-typo3/",
   ...projects.map((p) => `/work/${p.slug}/`),
   "/404.html",
 ];
@@ -219,6 +223,8 @@ for (const path of routes) {
     "/de/seo-aeo-geo-komplett-setup/": { de:true, date:"2027-01-01", title:"SEO/AEO/GEO-Setup: Search Console, Bing, Yandex, IndexNow", desc:"Website bei Google Search Console, Analytics, Microsoft Clarity, Bing und Yandex Webmaster und IndexNow anmelden, Schritt für Schritt aus meinem Setup.", crumb:"SEO, AEO & GEO Komplett-Setup", kw:"Website Google Search Console anmelden, Bing Webmaster Tools Import, Yandex Webmaster Verifizierung, IndexNow einrichten, Microsoft Clarity, Google Analytics Consent", how:"Website bei Search Console, Analytics, Clarity, Bing, Yandex und IndexNow anmelden", faqs:setupFaqsDe, steps:[["Search Console zuerst","Domain-Property per DNS-TXT, sitemap.xml einreichen, Suchanfragen lesen."],["Analytics und Clarity","GA4- und Clarity-IDs, nur nach Consent laden."],["Bing und Yandex","Bing importiert aus der Search Console; Yandex per Meta-Tag."],["IndexNow","Key-Datei hosten, geänderte URLs beim Veröffentlichen melden."]] },
     "/lab/google-search-console-regex-long-tail-hack/": { de:false, date:"2027-01-01", title:"Search Console Regex: Find Unanswered Long-Tail Questions", desc:"Use one regex on 16 months of Google Search Console data to find eight-plus-word questions your page already shows for, then add the missing answer.", crumb:"Search Console Regex Hack", kw:"Search Console regex, long tail queries regex, Google Search Console hack, 16 months queries, unanswered questions SEO, regex 8 words", how:"How to find unanswered long-tail questions in Google Search Console with regex", faqs:regexFaqs, steps:[["Set 16 months","Performance report, longest range Search Console offers."],["Apply the regex","Query custom regex filter for eight-plus-word queries."],["Check the page","Pages tab shows where Google thinks the answer belongs."],["Add the answer","Plain answer first, your own experience after, then request indexing."]] },
     "/de/google-search-console-regex-long-tail/": { de:true, date:"2027-01-01", title:"Search-Console-Regex: Unbeantwortete Long-Tail-Fragen finden", desc:"Mit einer Regex 16 Monate Search-Console-Daten nach Fragen mit acht plus Wörtern filtern, für die Ihre Seite schon erscheint, und die Antwort ergänzen.", crumb:"Search-Console-Regex", kw:"Search Console Regex, Long Tail Suchanfragen, Google Search Console Hack, 16 Monate Suchanfragen, unbeantwortete Fragen SEO", how:"Unbeantwortete Long-Tail-Fragen in der Google Search Console mit Regex finden", faqs:regexFaqsDe, steps:[["16 Monate einstellen","Leistungsbericht, längster Zeitraum der Search Console."],["Regex anwenden","Benutzerdefinierter Regex-Filter für Anfragen mit acht plus Wörtern."],["Seite prüfen","Tab Seiten zeigt, wohin die Antwort laut Google gehört."],["Antwort ergänzen","Klare Antwort zuerst, eigene Erfahrung danach, Indexierung anfordern."]] },
+    "/lab/as-freelancer-theme-typo3/": { de:false, date:"2027-01-02", title:"AS Freelancer Theme: TYPO3 v14 Portfolio Theme + Demo Import", desc:"AS Freelancer Theme (as_freelancer_theme) for TYPO3 v14: demo import, 7 pages, 35 elements, dark mode, local GSAP, no CDN. Free on TER and Packagist.", crumb:"AS Freelancer Theme for TYPO3 v14", kw:"TYPO3 theme, TYPO3 freelancer theme, as_freelancer_theme, AS Freelancer Theme, TYPO3 v14 theme, TYPO3 portfolio theme, TYPO3 site set, TYPO3 demo content, Camino theme", how:"How to install the AS Freelancer Theme in TYPO3 v14", faqs:freelancerFaqs, steps:[["Install the extension","composer require as-labs/as-freelancer-theme, or download as_freelancer_theme from TER, then run vendor/bin/typo3 extension:setup."],["Check the demo import","First activation imports 7 pages with 35 content elements plus a site configuration with the as/as-freelancer-theme set assigned."],["Replace the dummy content","Edit name, role, email, socials and SEO defaults in Site Settings, then swap the placeholder pages and elements for your own."],["Test before go-live","Check the Sites module for duplicate site configurations and test MySQL/MariaDB, the German frontend and the contact form on staging."]] },
+    "/de/as-freelancer-theme-typo3/": { de:true, date:"2027-01-02", title:"AS Freelancer Theme: TYPO3-v14-Portfolio-Theme + Demo-Import", desc:"AS Freelancer Theme (as_freelancer_theme) für TYPO3 v14: Demo-Import im Camino-Stil, 7 Seiten, 35 Elemente, Dark Mode, lokales GSAP, kein CDN. Gratis im TER.", crumb:"AS Freelancer Theme für TYPO3 v14", kw:"TYPO3 Theme, TYPO3 Freelancer Theme, as_freelancer_theme, AS Freelancer Theme, TYPO3 v14 Theme, TYPO3 Portfolio Theme, TYPO3 Site-Set, TYPO3 Demo-Inhalte, Camino Theme", how:"AS Freelancer Theme in TYPO3 v14 installieren", faqs:freelancerFaqsDe, steps:[["Extension installieren","composer require as-labs/as-freelancer-theme oder as_freelancer_theme aus dem TER laden, dann vendor/bin/typo3 extension:setup ausführen."],["Demo-Import prüfen","Die erste Aktivierung importiert 7 Seiten mit 35 Inhaltselementen plus eine Site-Konfiguration mit zugewiesenem Set as/as-freelancer-theme."],["Dummy-Inhalte ersetzen","Name, Rolle, E-Mail, Socials und SEO-Standards in den Site Settings ändern, dann Platzhalter-Seiten und -Elemente durch eigene ersetzen."],["Vor Go-live testen","Sites-Modul auf doppelte Site-Konfigurationen prüfen und MySQL/MariaDB, deutsches Frontend und Kontaktformular auf Staging testen."]] },
   }[path];
   const isWorkHub = path === "/work/";
   const isLabHub = path === "/lab/";
@@ -402,6 +408,8 @@ for (const path of routes) {
         { "@type": "ListItem", position: 28, name: "SEO, AEO & GEO Komplett-Setup Anleitung", url: identity.url + "/de/seo-aeo-geo-komplett-setup/" },
         { "@type": "ListItem", position: 29, name: "Search Console Regex Long-Tail Hack", url: identity.url + "/lab/google-search-console-regex-long-tail-hack/" },
         { "@type": "ListItem", position: 30, name: "Search-Console-Regex Long-Tail Anleitung", url: identity.url + "/de/google-search-console-regex-long-tail/" },
+        { "@type": "ListItem", position: 31, name: "AS Freelancer Theme for TYPO3 v14", url: identity.url + "/lab/as-freelancer-theme-typo3/" },
+        { "@type": "ListItem", position: 32, name: "AS Freelancer Theme für TYPO3 v14 Anleitung", url: identity.url + "/de/as-freelancer-theme-typo3/" },
       ],
     });
   if (project)
@@ -899,6 +907,8 @@ for (const path of routes) {
     "/de/seo-aeo-geo-komplett-setup/": [["en", "/lab/seo-aeo-geo-complete-setup/"], ["de", "/de/seo-aeo-geo-komplett-setup/"], ["x-default", "/lab/seo-aeo-geo-complete-setup/"]],
     "/lab/google-search-console-regex-long-tail-hack/": [["en", "/lab/google-search-console-regex-long-tail-hack/"], ["de", "/de/google-search-console-regex-long-tail/"], ["x-default", "/lab/google-search-console-regex-long-tail-hack/"]],
     "/de/google-search-console-regex-long-tail/": [["en", "/lab/google-search-console-regex-long-tail-hack/"], ["de", "/de/google-search-console-regex-long-tail/"], ["x-default", "/lab/google-search-console-regex-long-tail-hack/"]],
+    "/lab/as-freelancer-theme-typo3/": [["en", "/lab/as-freelancer-theme-typo3/"], ["de", "/de/as-freelancer-theme-typo3/"], ["x-default", "/lab/as-freelancer-theme-typo3/"]],
+    "/de/as-freelancer-theme-typo3/": [["en", "/lab/as-freelancer-theme-typo3/"], ["de", "/de/as-freelancer-theme-typo3/"], ["x-default", "/lab/as-freelancer-theme-typo3/"]],
     "/privacy/": [["en", "/privacy/"], ["de", "/de/datenschutz/"], ["x-default", "/privacy/"]],
     "/de/datenschutz/": [["en", "/privacy/"], ["de", "/de/datenschutz/"], ["x-default", "/privacy/"]],
   }[path] || [];
@@ -970,8 +980,10 @@ const lastmod = {
   "/de/seo-aeo-geo-komplett-setup/": "2027-01-01",
   "/lab/google-search-console-regex-long-tail-hack/": "2027-01-01",
   "/de/google-search-console-regex-long-tail/": "2027-01-01",
+  "/lab/as-freelancer-theme-typo3/": "2027-01-02",
+  "/de/as-freelancer-theme-typo3/": "2027-01-02",
 
-  "/lab/": "2027-01-01",
+  "/lab/": "2027-01-02",
   ...Object.fromEntries(projects.map((p) => [`/work/${p.slug}/`, "2026-12-30"])),
 };
 await writeFile(
@@ -1023,6 +1035,8 @@ ${routes
         "/de/seo-aeo-geo-komplett-setup/": [["en", "/lab/seo-aeo-geo-complete-setup/"], ["de", "/de/seo-aeo-geo-komplett-setup/"], ["x-default", "/lab/seo-aeo-geo-complete-setup/"]],
         "/lab/google-search-console-regex-long-tail-hack/": [["en", "/lab/google-search-console-regex-long-tail-hack/"], ["de", "/de/google-search-console-regex-long-tail/"], ["x-default", "/lab/google-search-console-regex-long-tail-hack/"]],
         "/de/google-search-console-regex-long-tail/": [["en", "/lab/google-search-console-regex-long-tail-hack/"], ["de", "/de/google-search-console-regex-long-tail/"], ["x-default", "/lab/google-search-console-regex-long-tail-hack/"]],
+        "/lab/as-freelancer-theme-typo3/": [["en", "/lab/as-freelancer-theme-typo3/"], ["de", "/de/as-freelancer-theme-typo3/"], ["x-default", "/lab/as-freelancer-theme-typo3/"]],
+        "/de/as-freelancer-theme-typo3/": [["en", "/lab/as-freelancer-theme-typo3/"], ["de", "/de/as-freelancer-theme-typo3/"], ["x-default", "/lab/as-freelancer-theme-typo3/"]],
         "/privacy/": [["en", "/privacy/"], ["de", "/de/datenschutz/"], ["x-default", "/privacy/"]],
         "/de/datenschutz/": [["en", "/privacy/"], ["de", "/de/datenschutz/"], ["x-default", "/privacy/"]],
       }[r] || [];
@@ -1090,6 +1104,8 @@ This is Ayush's professional portfolio. Project pages describe engineering work 
 - [SEO, AEO & GEO Komplett-Setup](${identity.url}/de/seo-aeo-geo-komplett-setup/): Website bei Search Console, Analytics, Clarity, Bing, Yandex und IndexNow anmelden auf Deutsch.
 - [Search Console Regex Long-Tail Hack](${identity.url}/lab/google-search-console-regex-long-tail-hack/): One regex over 16 months of Search Console data finds eight-plus-word questions a page already shows for but has not answered. German: /de/google-search-console-regex-long-tail/.
 - [Search-Console-Regex Long-Tail](${identity.url}/de/google-search-console-regex-long-tail/): Long-Tail-Fragen in der Search Console mit Regex finden auf Deutsch.
+- [AS Freelancer Theme for TYPO3 v14](${identity.url}/lab/as-freelancer-theme-typo3/): Ayush's own open-source TYPO3 v14 freelancer portfolio theme (extension key as_freelancer_theme, Composer as-labs/as-freelancer-theme) with Camino-style demo import (7 pages, 35 elements), 8 content elements plus Section/Grid containers, dark mode, local GSAP/Lenis with no CDN, EN/DE XLF labels, schema and llms.txt. TER: https://extensions.typo3.org/extension/as_freelancer_theme Packagist: https://packagist.org/packages/as-labs/as-freelancer-theme GitHub: https://github.com/70ayush-dev/as_freelancer_theme German: /de/as-freelancer-theme-typo3/.
+- [AS Freelancer Theme für TYPO3 v14](${identity.url}/de/as-freelancer-theme-typo3/): Ayushs eigenes Open-Source-TYPO3-v14-Freelancer-Portfolio-Theme (as_freelancer_theme, Composer as-labs/as-freelancer-theme) mit Demo-Import, Dark Mode und ohne CDN, auf Deutsch.
 
 ## Case studies
 
@@ -1224,6 +1240,7 @@ ${p.decisions ? `- Key Decisions:\n${p.decisions.map((d) => `  * ${d.title}: ${d
 - TinyASR vs Whisper: 35 MB Offline Speech Model Guide: ${identity.url}/lab/tinyasr-vs-whisper-guide/ — TinyASR vs Whisper compared: Telegram 35 MB offline speech packs for 75 languages incl Hindi, size, speed, WER, licence, self-hosting and TYPO3 use. Keywords: TinyASR, Telegram TinyASR, TinyASR vs Whisper, offline speech recognition, Hindi speech to text, Whisper tiny base small medium large, self-hosted ASR, TYPO3 transcription.
 - SEO, AEO & GEO Complete Setup: ${identity.url}/lab/seo-aeo-geo-complete-setup/ — Search Console domain verification, consent-first GA4 and Clarity, Bing import, Yandex meta tag, IndexNow key file and pings. German: ${identity.url}/de/seo-aeo-geo-komplett-setup/.
 - Search Console Regex Long-Tail Hack: ${identity.url}/lab/google-search-console-regex-long-tail-hack/ — regex for eight-plus-word queries over 16 months, page-choice check, adding the missing answer from first-hand experience. German: ${identity.url}/de/google-search-console-regex-long-tail/.
+- AS Freelancer Theme for TYPO3 v14: ${identity.url}/lab/as-freelancer-theme-typo3/ — Ayush's open-source TYPO3 v14 freelancer portfolio theme, extension key as_freelancer_theme, Composer package as-labs/as-freelancer-theme (Packagist https://packagist.org/packages/as-labs/as-freelancer-theme), TER https://extensions.typo3.org/extension/as_freelancer_theme, GitHub https://github.com/70ayush-dev/as_freelancer_theme. Camino-style demo import 7 pages/35 elements, 8 custom elements plus Section/Grid containers, site settings, EN/DE XLF, dark mode, GSAP/ScrollTrigger/Lenis local no CDN, split minified CSS, Person/ProfessionalService/FAQ/Breadcrumb schema, llms.txt endpoint, WCAG 2.2 AA/BFSG oriented. Tested TYPO3 14.3.14 SQLite; MySQL/MariaDB, German frontend and contact form not yet fully tested. German: ${identity.url}/de/as-freelancer-theme-typo3/.
 - TYPO3-Freelancer beauftragen (Deutsch): ${identity.url}/de/typo3-entwickler/ — TYPO3 v11-v14 Extensions, Upgrades, CRM-Schnittstellen, PHP-Entwicklung aus Indien, remote für Deutschland/Europa, FAQ und Kontakt auf Deutsch. English: /hire-typo3-developer/.
 - TYPO3 extension testing automation: ${identity.url}/lab/typo3-extension-testing-automation/ (EN), ${identity.url}/de/typo3-extension-tests-automatisieren/ (DE) — typo3/testing-framework 8.x for TYPO3 v12/v13, 9.x for v13/v14, PHPUnit unit tests, FunctionalTestCase CSV fixtures importCSVDataSet, make:testenv kickstarter scaffolding, mocked APIs, PHPStan, DDEV, GitHub Actions matrix.
 - TYPO3 multilingual and hreflang: ${identity.url}/lab/typo3-multilingual-hreflang-guide/ — one page tree, site config languages en/de, languageId, base /de/, strict fallback, reciprocal hreflang x-default, self-referencing canonical, translated slugs and metadata, sitemap alternates, language menu, doorway pages location variants.
@@ -1336,6 +1353,7 @@ const ragChunks = [
   { id:"tinyasr-vs-whisper-guide", title:"TinyASR vs Whisper: 35 MB Offline Speech Model Guide", url:`${identity.url}/lab/tinyasr-vs-whisper-guide/`, content:"TinyASR vs Whisper compared: Telegram 35 MB offline speech packs for 75 languages incl Hindi, size, speed, WER, licence, self-hosting and TYPO3 use. TinyASR, Telegram TinyASR, TinyASR vs Whisper, offline speech recognition, Hindi speech to text, Whisper tiny base small medium large, self-hosted ASR, TYPO3 transcription", keywords:["TinyASR", "Telegram TinyASR", "TinyASR vs Whisper", "offline speech recognition", "Hindi speech to text", "Whisper tiny base small medium large", "self-hosted ASR", "TYPO3 transcription"] },
   { id:"seo-aeo-geo-complete-setup", title:"SEO/AEO/GEO Setup: Search Console, Bing, Yandex, IndexNow", url:`${identity.url}/lab/seo-aeo-geo-complete-setup/`, content:"Add your site to Google Search Console, Google Analytics, Microsoft Clarity, Bing Webmaster Tools, Yandex Webmaster and IndexNow step by step, consent-first. German: /de/seo-aeo-geo-komplett-setup/.", keywords:["search console","bing webmaster","yandex","indexnow","clarity","analytics","aeo","geo"] },
   { id:"google-search-console-regex-long-tail-hack", title:"Search Console Regex: Find Unanswered Long-Tail Questions", url:`${identity.url}/lab/google-search-console-regex-long-tail-hack/`, content:"Regex filter for eight-plus-word queries in 16 months of Google Search Console data to find questions your page shows for but has not answered. German: /de/google-search-console-regex-long-tail/.", keywords:["search console regex","long tail","google seo hack","queries","16 months"] },
+  { id:"as-freelancer-theme-typo3", title:"AS Freelancer Theme for TYPO3 v14", url:`${identity.url}/lab/as-freelancer-theme-typo3/`, content:"AS Freelancer Theme is Ayush Singh's open-source TYPO3 v14 freelancer portfolio theme, extension key as_freelancer_theme. Install with composer require as-labs/as-freelancer-theme (Packagist https://packagist.org/packages/as-labs/as-freelancer-theme), from TER https://extensions.typo3.org/extension/as_freelancer_theme, source https://github.com/70ayush-dev/as_freelancer_theme. Camino-style demo import: 7 pages, 35 content elements, site set as/as-freelancer-theme, 8 custom elements plus Section/Grid containers, Site Settings, EN/DE XLF labels, dark mode, GSAP ScrollTrigger Lenis bundled locally no CDN no Google Fonts, split minified CSS, schema JSON-LD, llms.txt endpoint, WCAG BFSG oriented. Tested TYPO3 14.3.14 SQLite; MySQL MariaDB, German frontend and contact form not yet fully tested. German guide: /de/as-freelancer-theme-typo3/.", keywords:["typo3","theme","freelancer","as_freelancer_theme","portfolio","site set","demo import","camino","dark mode","packagist","ter"] },
   ...faqs.map(([q, a], idx) => ({
     id: `faq-${idx}`,
     title: q,

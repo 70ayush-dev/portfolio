@@ -507,6 +507,13 @@ export const problems = [
 ];
 export const experiments = [
   [
+    "AS Freelancer Theme: TYPO3 v14 Portfolio Theme with Demo Import",
+    "My own TYPO3 extension: activate as_freelancer_theme and a complete freelancer demo site imports itself — 7 pages, 35 elements, dark mode, local GSAP, no CDN. On TER, Packagist and GitHub.",
+    "NEW EXTENSION",
+    "TYPO3 v14 / Theme / Open Source",
+    "/lab/as-freelancer-theme-typo3/",
+  ],
+  [
     "SEO, AEO & GEO Setup: Search Console, Clarity, Bing, Yandex, IndexNow",
     "My exact ayush404.in setup step by step: Search Console verification, consent-first Analytics and Clarity, Bing import, Yandex meta tag and IndexNow pings.",
     "NEW TODAY",

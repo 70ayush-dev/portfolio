@@ -673,6 +673,25 @@
     ]
   },
   {
+    "id": "as-freelancer-theme-typo3",
+    "title": "AS Freelancer Theme for TYPO3 v14",
+    "url": "https://ayush404.in/lab/as-freelancer-theme-typo3/",
+    "content": "AS Freelancer Theme is Ayush Singh's open-source TYPO3 v14 freelancer portfolio theme, extension key as_freelancer_theme. Install with composer require as-labs/as-freelancer-theme (Packagist https://packagist.org/packages/as-labs/as-freelancer-theme), from TER https://extensions.typo3.org/extension/as_freelancer_theme, source https://github.com/70ayush-dev/as_freelancer_theme. Camino-style demo import: 7 pages, 35 content elements, site set as/as-freelancer-theme, 8 custom elements plus Section/Grid containers, Site Settings, EN/DE XLF labels, dark mode, GSAP ScrollTrigger Lenis bundled locally no CDN no Google Fonts, split minified CSS, schema JSON-LD, llms.txt endpoint, WCAG BFSG oriented. Tested TYPO3 14.3.14 SQLite; MySQL MariaDB, German frontend and contact form not yet fully tested. German guide: /de/as-freelancer-theme-typo3/.",
+    "keywords": [
+      "typo3",
+      "theme",
+      "freelancer",
+      "as_freelancer_theme",
+      "portfolio",
+      "site set",
+      "demo import",
+      "camino",
+      "dark mode",
+      "packagist",
+      "ter"
+    ]
+  },
+  {
     "id": "faq-0",
     "title": "Does Ayush provide SEO, AEO and GEO services?",
     "url": "https://ayush404.in/#faq",
