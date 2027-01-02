@@ -123,6 +123,34 @@ export default function HirePage() {
         </AnimatedSection>
 
         <AnimatedSection className="case-section">
+          <BitsText as="h2">How I work, pricing and timelines</BitsText>
+          <BitsText as="p">
+            My process is simple because I learned it the hard way on my own
+            projects: first I audit what is actually there, then I show a
+            short plan before touching anything, work on staging or a copy,
+            and verify the result live before calling it done. The mistake I
+            used to make was jumping straight into code — on my own site
+            that once meant publishing pages Google could see but had no
+            reason to index. What I learned: check the data first. After I
+            added the answers Search Console showed people were already
+            searching for, this site went from 751 impressions and 6 clicks
+            to 976 impressions and 19 clicks in the same export window, with
+            one guide reaching the first page. That before-and-after is from
+            my own Search Console, not a client story I cannot share.
+          </BitsText>
+          <BitsText as="p">
+            Personal project work is priced at €12–15 per hour, negotiable
+            task-wise depending on scope — a small TYPO3 fix is usually a
+            few hours, an extension or integration is estimated in writing
+            before starting. Tools I use daily: TYPO3, PHP, Composer,
+            Extbase and Fluid, MySQL, Git, Vue/Nuxt, and Search Console for
+            anything search-related. If I were starting this site again, I
+            would write fewer, deeper guides from real work instead of many
+            similar ones — honest experience ages better than volume.
+          </BitsText>
+        </AnimatedSection>
+
+        <AnimatedSection className="case-section">
           <BitsText as="h2">Location &amp; remote work</BitsText>
           <BitsText as="p">
             Based in Bhavnagar, Gujarat, India, Ayush works remotely with
